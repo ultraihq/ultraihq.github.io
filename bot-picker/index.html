@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Grok Bot Should You Build First? | @UltrAimerica</title>
-<meta name="description" content="Free 5-question picker from Russell A Kaplan Jr (@UltrAimerica). Answer on your phone and get a starter Grok Bot plus a runner-up from the 9 free templates on this site. No sign-in.">
+<meta name="description" content="Free 5-question picker from Russell A Kaplan Jr (@UltrAimerica). Answer on your phone and get a starter Grok Bot plus a runner-up from the 10 free templates on this site. No sign-in.">
 <link rel="canonical" href="https://ultraimerica.github.io/bot-picker/">
 <meta property="og:title" content="Which Grok Bot Should You Build First? | @UltrAimerica">
-<meta property="og:description" content="A 30-second, 5-question picker that recommends a starter Grok Bot and a runner-up from the 9 free templates on this site.">
+<meta property="og:description" content="A 30-second, 5-question picker that recommends a starter Grok Bot and a runner-up from the 10 free templates on this site.">
 <meta property="og:url" content="https://ultraimerica.github.io/bot-picker/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UltrAimerica Free Tools">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Which Grok Bot Should You Build First? | @UltrAimerica">
-<meta name="twitter:description" content="A 30-second, 5-question picker that recommends a starter Grok Bot and a runner-up from the 9 free templates on this site.">
+<meta name="twitter:description" content="A 30-second, 5-question picker that recommends a starter Grok Bot and a runner-up from the 10 free templates on this site.">
 <meta name="twitter:creator" content="@UltrAimerica">
 <meta name="theme-color" content="#0B1F3A">
 <script type="application/ld+json">
@@ -22,7 +22,7 @@
   "@type": "WebApplication",
   "name": "Which Grok Bot Should You Build First?",
   "url": "https://ultraimerica.github.io/bot-picker/",
-  "description": "Free 5-question picker that recommends a starter Grok Bot template and a runner-up from the 9 free templates on ultraimerica.github.io.",
+  "description": "Free 5-question picker that recommends a starter Grok Bot template and a runner-up from the 10 free templates on ultraimerica.github.io.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
@@ -79,6 +79,7 @@
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
   footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
   :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
   .note{font-size:14px;color:var(--muted)}
   [hidden]{display:none!important}
@@ -92,7 +93,7 @@
     <p class="eyebrow">Free tool</p>
     <h1>Which Grok Bot should you build first?</h1>
     <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
-    <p class="sub">Five tap questions, about 30 seconds. You get one starter bot and one runner-up from the 9 free templates on this site. Nothing here posts, buys, or sends for you.</p>
+    <p class="sub">Five tap questions, about 30 seconds. You get one starter bot and one runner-up from the 10 free templates on this site. Nothing here posts, buys, or sends for you.</p>
   </div>
 </header>
 <main class="wrap">
@@ -122,8 +123,9 @@
 </main>
 <footer>
   <div class="wrap">
-    <p>Recommendations use only the 9 free Grok Bot templates on this site. None of them post to X for you.</p>
+    <p>Recommendations use only the 10 free Grok Bot templates on this site. None of them post to X for you.</p>
     <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week — follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
   </div>
 </footer>
 <script>
@@ -137,13 +139,15 @@
     "return-tracker": {name:"Return Tracker", anchor:"../#template-return-tracker", url:"https://x.ai/bot/60QOGMbR5kcZWvU6DgxPS", why:"Best first bot if return windows keep sneaking up on you."},
     "price-drop": {name:"Price Drop Watcher", anchor:"../#template-price-drop", url:"https://x.ai/bot/X1rgjaELQFSwjXFBjqSD8", why:"Best first bot if you are waiting on a real price drop or a restock."},
     "job-hunt": {name:"Job Hunt Desk", anchor:"../#template-job-hunt", url:"https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG", why:"Best first bot if applications and follow-ups are the pile you keep losing."},
-    "trip-planner": {name:"Trip Planner", anchor:"../#template-trip-planner", url:"https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no", why:"Best first bot if a trip is coming and you want a day-by-day plan and packing list."}
+    "trip-planner": {name:"Trip Planner", anchor:"../#template-trip-planner", url:"https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no", why:"Best first bot if a trip is coming and you want a day-by-day plan and packing list."},
+    "phone-build": {name:"Phone-Only Grok Build Starter Bot", anchor:"../#template-phone-build", url:"../#template-phone-build", why:"Best first bot if you want 3 short questions and a phone-only walkthrough for shipping your first public mini-app with Grok Build."}
   };
   var QUESTIONS = [
     {id:"goal", title:"What do you want help with first?", choices:[
       {label:"Growing on X", scores:{"reply-scout":3,"clip-picker":2,"ai-news":2}},
       {label:"Money and admin", scores:{"money-snapshot":3,"return-tracker":2,"price-drop":2,"lease-reader":2}},
-      {label:"Work or travel", scores:{"job-hunt":3,"trip-planner":3}}
+      {label:"Work or travel", scores:{"job-hunt":3,"trip-planner":3}},
+      {label:"Shipping a first mini-app", scores:{"phone-build":4}}
     ]},
     {id:"time", title:"How much time can you give a bot each day?", choices:[
       {label:"Under 10 minutes", scores:{"return-tracker":2,"price-drop":2,"money-snapshot":2,"reply-scout":1}},
@@ -161,7 +165,7 @@
       {label:"A mix of both", scores:{"reply-scout":2,"clip-picker":1,"job-hunt":1,"ai-news":1}}
     ]},
     {id:"setup", title:"How comfortable are you with setup?", choices:[
-      {label:"Keep it simple", scores:{"return-tracker":2,"price-drop":2,"money-snapshot":2}},
+      {label:"Keep it simple", scores:{"return-tracker":2,"price-drop":2,"money-snapshot":2,"phone-build":2}},
       {label:"I can paste a few details", scores:{"reply-scout":2,"ai-news":2,"job-hunt":2,"trip-planner":1}},
       {label:"I can connect sources and lists", scores:{"clip-picker":2,"lease-reader":2,"reply-scout":1}}
     ]}

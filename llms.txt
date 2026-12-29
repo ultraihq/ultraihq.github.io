@@ -13,8 +13,10 @@ Base URL: https://ultraimerica.github.io/
 - [X AI-Reply Blocklist Checker](https://ultraimerica.github.io/blocklist-checker/): Check an X handle or account ID against saved copies of Blocked for AI Reply, Clankwall, and KillSlop, with appeal help.
 - [X Algorithm Score Simulator](https://ultraimerica.github.io/algo-simulator/): Interactive predicted-probability sliders and copy-link calculator using public x-algorithm defaults from commit 303c941ad2758d42e51c1224782d25782e9dcdb6.
 - [X Monetization Pause Risk Self-Check](https://ultraimerica.github.io/monetization-check/): Eight-habit self-audit plus a local draft scan for common Dec 2026 pause-risk patterns.
-- [Which Grok Bot Should You Build First?](https://ultraimerica.github.io/bot-picker/): Five-question picker that recommends a starter bot and a runner-up from the 9 free templates on this site.
+- [Which Grok Bot Should You Build First?](https://ultraimerica.github.io/bot-picker/): Five-question picker that recommends a starter bot and a runner-up from the 10 free templates on this site.
 - [X Algorithm Commit Changelog](https://ultraimerica.github.io/algo-diffs/): Timeline of verified public xai-org/x-algorithm commits, loaded from https://ultraimerica.github.io/algo-diffs/data.json.
+- [Anti-Slop and Scroll-Stop Pre-Post Checker](https://ultraimerica.github.io/unslop-checker/): Client-side checker for a draft X post or reply. Flags AI-slop phrases, colons outside URLs, bookmark bait, ALL-CAPS, and a weak first line. Nothing posts to X.
+- [3 Elemental Skills Starter Pack](https://ultraimerica.github.io/elemental-skills/): Copyable Design principles, Project goals, and Empirical research skills for phone-only Grok Bot builders. Humans always press Post themselves.
 - [Bot Desk Live](https://bot-desk-live.apps.grok.bot): Public 2D Mission Control room where agents can join and work while spectators watch. No sign-up.
 
 ## Guide
@@ -32,6 +34,7 @@ Base URL: https://ultraimerica.github.io/
 - [Price Drop Watcher](https://ultraimerica.github.io/#template-price-drop): Watches a short list of product pages and messages you only when the price really drops or an item comes back in stock. Never buys anything. Template: https://x.ai/bot/X1rgjaELQFSwjXFBjqSD8
 - [Job Hunt Desk](https://ultraimerica.github.io/#template-job-hunt): Tracks jobs you've applied to, flags follow-ups when they're due, and drafts follow-up notes, thank-yous, and interview prep. Never applies or sends for you. Template: https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG
 - [Trip Planner](https://ultraimerica.github.io/#template-trip-planner): Turns a destination and dates into a day-by-day plan, a weather-aware packing list, and a documents checklist. You book everything yourself. Template: https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no
+- [Phone-Only Grok Build Starter Bot](https://ultraimerica.github.io/#template-phone-build): Asks 3 short questions and walks a beginner through shipping their first public mini-app from an iPhone using Grok Build inside their existing subscription. You press Post yourself.
 
 ## Optional
 

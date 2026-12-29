@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free AI Tools, Grok Bot Templates, and X Growth Guide | @UltrAimerica</title>
-<meta name="description" content="Free tools from Russell A Kaplan Jr (@UltrAimerica): blocklist checker, algorithm simulator, monetization self-check, bot picker, algorithm changelog, free Grok Bot templates, and his 10-week X growth guide.">
+<meta name="description" content="Free tools from Russell A Kaplan Jr (@UltrAimerica): blocklist checker, anti-slop checker, elemental skills, algorithm simulator, monetization self-check, bot picker, algorithm changelog, free Grok Bot templates, and his 10-week X growth guide.">
 <link rel="canonical" href="https://ultraimerica.github.io/">
 <meta property="og:title" content="Free AI Tools, Grok Bot Templates, and X Growth Guide | @UltrAimerica">
 <meta property="og:description" content="Free X tools, Grok Bot templates, and a 10-week X growth guide from Russell A Kaplan Jr (@UltrAimerica).">
@@ -22,7 +22,7 @@
   "@type": "WebSite",
   "name": "UltrAimerica Free Tools",
   "url": "https://ultraimerica.github.io/",
-  "description": "Free tools from Russell A Kaplan Jr (@UltrAimerica), including the X AI-Reply Blocklist Checker, algorithm tools, free Grok Bot templates, and a 10-week X growth guide.",
+  "description": "Free tools from Russell A Kaplan Jr (@UltrAimerica), including the X AI-Reply Blocklist Checker, anti-slop checker, elemental skills, algorithm tools, free Grok Bot templates, and a 10-week X growth guide.",
   "inLanguage": "en",
   "publisher": {
     "@type": "Person",
@@ -79,7 +79,7 @@
   .card .cat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
   .card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
   .card p{margin:0 0 12px;color:var(--muted);font-size:15px;flex:1}
-  .card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .free{font-size:12px;font-weight:700;color:var(--navy);background:#EEF1F6;border-radius:999px;padding:3px 10px}
   .empty{color:var(--muted);padding:18px 0}
   .help{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 28px}
@@ -145,7 +145,7 @@
       <a class="card" href="./bot-picker/">
         <span class="cat">Grok Bot</span>
         <h3>Which Grok Bot Should You Build First?</h3>
-        <p>A 30-second, 5-question picker that recommends a starter bot and a runner-up from the 9 free templates on this site.</p>
+        <p>A 30-second, 5-question picker that recommends a starter bot and a runner-up from the 10 free templates on this site.</p>
         <span class="meta"><span class="free">Free tool</span><span class="open">Open &rarr;</span></span>
       </a>
       <a class="card" href="./algo-diffs/">
@@ -153,6 +153,18 @@
         <h3>X Algorithm Commit Changelog</h3>
         <p>Verified public x-algorithm commits and key ranking defaults, loaded from a JSON file for later updates.</p>
         <span class="meta"><span class="free">Free tool</span><span class="open">Open &rarr;</span></span>
+      </a>
+      <a class="card" href="./unslop-checker/">
+        <span class="cat">X Growth</span>
+        <h3>Anti-Slop and Scroll-Stop Checker</h3>
+        <p>Paste a draft X post on your phone and flag stock AI filler, colons, bookmark bait, ALL-CAPS, and a weak first line.</p>
+        <span class="meta"><span class="free">Free tool</span><span class="open">Open &rarr;</span></span>
+      </a>
+      <a class="card" href="./elemental-skills/">
+        <span class="cat">Grok Bot</span>
+        <h3>3 Elemental Skills Starter Pack</h3>
+        <p>Copy Design principles, Project goals, and Empirical research into your own Grok Bot from your phone.</p>
+        <span class="meta"><span class="free">Free pack</span><span class="open">Open &rarr;</span></span>
       </a>
       <a class="card" href="https://bot-desk-live.apps.grok.bot" rel="noopener">
         <span class="cat">Live room</span>
@@ -182,6 +194,7 @@
         <button class="chip" type="button" data-cat="x" aria-pressed="false">X Growth</button>
         <button class="chip" type="button" data-cat="money" aria-pressed="false">Money &amp; Admin</button>
         <button class="chip" type="button" data-cat="work" aria-pressed="false">Work &amp; Travel</button>
+        <button class="chip" type="button" data-cat="build" aria-pressed="false">Build</button>
       </div>
     </div>
     <div id="grid" class="grid"></div>
@@ -197,6 +210,7 @@
         <li><a href="https://x.ai/bot/X1rgjaELQFSwjXFBjqSD8">Price Drop Watcher</a></li>
         <li><a href="https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG">Job Hunt Desk</a></li>
         <li><a href="https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no">Trip Planner</a></li>
+        <li><a id="template-phone-build-ns" href="#template-phone-build">Phone-Only Grok Build Starter Bot</a></li>
       </ul>
     </noscript>
   </section>
@@ -226,7 +240,10 @@
     {id:"template-job-hunt", name:"Job Hunt Desk", cat:"work", label:"Work & Travel", url:"https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG",
      desc:"Tracks jobs you've applied to, flags follow-ups when they're due, and drafts follow-up notes, thank-yous, and interview prep. Never applies or sends for you."},
     {id:"template-trip-planner", name:"Trip Planner", cat:"work", label:"Work & Travel", url:"https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no",
-     desc:"Turns a destination and dates into a day-by-day plan, a weather-aware packing list, and a documents checklist. You book everything yourself."}
+     desc:"Turns a destination and dates into a day-by-day plan, a weather-aware packing list, and a documents checklist. You book everything yourself."},
+    {id:"template-phone-build", name:"Phone-Only Grok Build Starter Bot", cat:"build", label:"Build", url:"",
+     desc:"Asks 3 short questions and walks a beginner through shipping their first public mini-app from an iPhone using Grok Build inside their existing subscription. You press Post yourself.",
+     prompt:"You are my Phone-Only Grok Build Starter Bot.\n\nAsk me these 3 short questions, one at a time:\n1. What tiny public mini-app should I ship first?\n2. Who is it for, and what should they be able to do on a phone in under a minute?\n3. What is the one screen I must get right before I share the link?\n\nThen walk me through shipping it from my iPhone using Grok Build inside my existing subscription.\n- Keep the first version to one page.\n- Make it work at 390px wide.\n- Give me the exact next tap after each step.\n- Stop and wait for my answer before moving on.\n\nDo not post, reply, or send anything to X. I press Post myself."}
   ];
   var grid = document.getElementById("grid");
   var empty = document.getElementById("empty");
@@ -244,6 +261,14 @@
       return okCat && okTerm;
     });
     grid.innerHTML = list.map(function(b){
+      if(b.prompt){
+        return '<div class="card" id="' + esc(b.id) + '">' +
+          '<span class="cat">' + esc(b.label) + '</span>' +
+          '<h3>' + esc(b.name) + '</h3>' +
+          '<p>' + esc(b.desc) + '</p>' +
+          '<span class="meta"><span class="free">Free template</span><button class="chip copy-tpl" type="button" data-prompt="' + esc(b.id) + '">Copy starter prompt</button></span>' +
+          '</div>';
+      }
       return '<a class="card" id="' + esc(b.id) + '" href="' + b.url + '" rel="noopener">' +
         '<span class="cat">' + esc(b.label) + '</span>' +
         '<h3>' + esc(b.name) + '</h3>' +
@@ -262,6 +287,32 @@
     });
   });
   q.addEventListener("input", render);
+  grid.addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.getAttribute || t.getAttribute("data-prompt") === null) return;
+    var id = t.getAttribute("data-prompt");
+    var bot = BOTS.filter(function(b){ return b.id === id; })[0];
+    if(!bot || !bot.prompt) return;
+    var done = function(ok){ t.textContent = ok ? "Copied" : "Copy failed"; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = bot.prompt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(bot.prompt).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(err){ fallback(); }
+  });
   render();
 })();
 </script>

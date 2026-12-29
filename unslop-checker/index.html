@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Anti-Slop and Scroll-Stop Pre-Post Checker | @UltrAimerica</title>
+<meta name="description" content="Free client-side checker from Russell A Kaplan Jr (@UltrAimerica). Paste a draft X post or reply on your phone and flag AI-slop phrases, colons, bookmark bait, ALL-CAPS, and a weak first line. No sign-in, nothing posts to X.">
+<link rel="canonical" href="https://ultraimerica.github.io/unslop-checker/">
+<meta property="og:title" content="Free Anti-Slop and Scroll-Stop Pre-Post Checker | @UltrAimerica">
+<meta property="og:description" content="Paste a draft X post on your phone and get instant slop, formatting, and first-line checks. Free, no sign-in, nothing posts to X.">
+<meta property="og:url" content="https://ultraimerica.github.io/unslop-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Anti-Slop and Scroll-Stop Pre-Post Checker | @UltrAimerica">
+<meta name="twitter:description" content="Paste a draft X post on your phone and get instant slop, formatting, and first-line checks. Free, no sign-in, nothing posts to X.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Anti-Slop and Scroll-Stop Pre-Post Checker",
+  "url": "https://ultraimerica.github.io/unslop-checker/",
+  "description": "Free client-side checker that flags AI-slop phrases, colons outside URLs, bookmark bait, ALL-CAPS shouting, and a weak first line in a draft X post or reply.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2{font-size:18px;margin:0 0 8px}
+  label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  textarea{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;resize:vertical;font-family:inherit}
+  textarea:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-family:inherit;cursor:pointer}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .band{font-size:26px;font-weight:800;margin:0 0 8px;color:var(--navy)}
+  .band.flag{color:var(--red-ink)}
+  .band.ok{color:#0B6B3A}
+  .chk{list-style:none;padding:0;margin:0}
+  .chk li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+  .chk .ic{flex:0 0 26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:#E9E5DC;color:var(--navy)}
+  .chk li.flag .ic{background:var(--red);color:#fff}
+  .chk li.look .ic{background:#F3D9A4;color:#5A3A00}
+  .chk .ct{font-weight:700;color:var(--navy)}
+  .chk .cd{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .preview{background:var(--bg);border-radius:12px;padding:12px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .preview mark{background:#FADADF;color:var(--ink);border-radius:3px;padding:0 2px}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){ h1{font-size:36px} .stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Anti-Slop and Scroll-Stop Pre-Post Checker</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Paste a draft X post or reply on your phone. This page flags stock AI filler, messy formatting, and a weak first line. Free, no sign-in, and nothing posts to X.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>What this checks</h2>
+    <p class="muted">Everything runs in this browser. There are no API calls, no login, and nothing is sent anywhere. The flags are writing hints, not proof that a person or a model wrote the draft. You still press Post yourself.</p>
+  </div>
+
+  <div class="panel">
+    <label for="draft">Draft post or reply</label>
+    <textarea id="draft" rows="8" placeholder="Paste a draft X post or reply here"></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="loadExample">Load example post</button>
+      <button class="btn" type="button" id="copyClean">Copy clean text</button>
+      <button class="btn btn-ghost" type="button" id="clearDraft">Clear</button>
+    </div>
+    <p class="note" id="copyNote" role="status"></p>
+    <noscript><p class="note">This checker needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="charCount">0</span><span class="l">Characters</span></div>
+    <div class="stat"><span class="n" id="colonCount">0</span><span class="l">Colons outside URLs</span></div>
+    <div class="stat"><span class="n" id="slopCount">0</span><span class="l">Slop phrases</span></div>
+    <div class="stat"><span class="n" id="paraCount">0</span><span class="l">Paragraphs</span></div>
+  </div>
+
+  <h2>Check results</h2>
+  <div class="result" id="result" aria-live="polite">
+    <p class="muted" style="margin:0">Paste a draft or tap Load example post to see the checks.</p>
+  </div>
+  <div class="preview" id="preview" hidden></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Unofficial writing check. It does not read your X account and it does not post, reply, or send anything.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week — follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var SLOP = [
+    "here's the thing","heres the thing","here’s the thing",
+    "game changer","game-changer",
+    "let that sink in",
+    "dive in","let's dive in","lets dive in","let’s dive in",
+    "unlock","unlocks","unlocking",
+    "delve","delves","delving",
+    "landscape",
+    "navigate","navigating",
+    "leverage","leveraging","leverages",
+    "elevate","elevating",
+    "seamless","seamlessly",
+    "robust",
+    "harness","harnessing",
+    "supercharge","supercharged",
+    "revolutionize","revolutionise","revolutionizing",
+    "paradigm shift",
+    "at the end of the day",
+    "plot twist",
+    "read that again",
+    "guardrails","guardrail",
+    "quality gate",
+    "worth grabbing",
+    "prompt adherence"
+  ];
+  var BAIT = ["bookmark this","save this","save for later","don't forget to bookmark","dont forget to bookmark","do not forget to bookmark"];
+  var WEAK = ["here's a summary","here is a summary","heres a summary","thread:","a thread","in this thread","let me explain","quick thread","some thoughts","hot take:","unpopular opinion:"];
+  var EXAMPLE = [
+    "Here's a summary of the launch.",
+    "",
+    "Here's the thing: this update is a game changer. Let that sink in.",
+    "",
+    "It's not a checklist, it's a paradigm shift. Bookmark this.",
+    "",
+    "THIS WILL CHANGE EVERYTHING."
+  ].join("\n");
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function stripUrls(text){
+    return text.replace(/https?:\/\/[^\s]+/gi, " ");
+  }
+
+  function countColons(text){
+    return (stripUrls(text).match(/:/g) || []).length;
+  }
+
+  function findPhrases(lower, list){
+    var hits = [];
+    list.forEach(function(p){
+      var re = new RegExp("\\b" + escapeRe(p).replace(/\\ /g, "\\s+") + "\\b", "i");
+      if(re.test(lower) && hits.indexOf(p) < 0) hits.push(p);
+    });
+    return hits;
+  }
+
+  function findNotXY(text){
+    var re = /\b(?:it(?:'s|’s| is)|this(?: is|'s|’s)|that(?: is|'s|’s))\s+not\s+[^,.!?\n]{1,70}[,.]?\s+(?:it(?:'s|’s| is)|this(?: is|'s|’s)|that(?: is|'s|’s))\b/i;
+    var m = text.match(re);
+    return m ? m[0] : "";
+  }
+
+  function shoutHits(text){
+    var words = text.match(/\b[A-Z]{4,}\b/g) || [];
+    var skip = {NASA:1,HTML:1,JSON:1,HTTP:1,HTTPS:1,USA:1,FAQ:1,GROK:1,XAI:1};
+    return words.filter(function(w){ return !skip[w]; });
+  }
+
+  function paragraphs(text){
+    return text.replace(/\r/g,"").split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function firstLine(text){
+    var lines = text.replace(/\r/g,"").split("\n");
+    for(var i=0;i<lines.length;i++){
+      if(lines[i].trim()) return lines[i].trim();
+    }
+    return "";
+  }
+
+  function concreteScore(line){
+    var score = 0;
+    if(/\d/.test(line)) score += 1;
+    if(/[@#][A-Za-z0-9_]+/.test(line)) score += 1;
+    if(/\b[A-Z][a-z]{2,}\b/.test(line)) score += 1;
+    if(/\b(shipped|posted|built|fixed|cut|saved|paid|lost|won|opened|closed|iphone|phone)\b/i.test(line)) score += 1;
+    return score;
+  }
+
+  function analyze(text){
+    var raw = text.replace(/\r/g,"");
+    var trimmed = raw.trim();
+    var lower = trimmed.toLowerCase();
+    var slop = findPhrases(lower, SLOP);
+    var notxy = findNotXY(trimmed);
+    if(notxy) slop.push("it's not X, it's Y");
+    var bait = findPhrases(lower, BAIT);
+    var colons = countColons(trimmed);
+    var shouts = shoutHits(trimmed);
+    var letters = trimmed.replace(/[^A-Za-z]/g, "");
+    var caps = trimmed.replace(/[^A-Z]/g, "");
+    var capsRatio = letters.length ? caps.length / letters.length : 0;
+    var paras = paragraphs(trimmed);
+    var line1 = firstLine(trimmed);
+    var weak = WEAK.filter(function(w){ return line1.toLowerCase().indexOf(w) === 0 || line1.toLowerCase() === w.replace(/:$/,""); });
+    var checks = [];
+    function add(id, title, level, detail){ checks.push({id:id, title:title, level:level, detail:detail}); }
+
+    add("slop", "AI-slop phrases", slop.length >= 2 ? "flag" : slop.length === 1 ? "look" : "ok",
+      slop.length ? "Found: " + slop.join(", ") + "." : "No stock AI filler from the watch list.");
+
+    add("colons", "Colons outside URLs", colons >= 2 ? "flag" : colons === 1 ? "look" : "ok",
+      colons ? colons + " colon" + (colons === 1 ? "" : "s") + " outside URLs. Swap them for a period or a new sentence." : "No colons outside URLs.");
+
+    add("bait", "Bookmark or save bait", bait.length ? "flag" : "ok",
+      bait.length ? "Found: " + bait.join(", ") + ". Lead with the useful point instead." : "No bookmark or save bait.");
+
+    var shoutLevel = (shouts.length >= 2 || (letters.length >= 20 && capsRatio >= 0.45)) ? "flag" : shouts.length === 1 ? "look" : "ok";
+    add("caps", "ALL-CAPS shouting", shoutLevel,
+      shoutLevel === "ok" ? "No ALL-CAPS shouting." : (shouts.length ? "Shouty words: " + shouts.slice(0,6).join(", ") + "." : "A large share of the letters are uppercase."));
+
+    var len = trimmed.length;
+    var lenLevel = !len ? "look" : len > 25000 ? "flag" : len > 280 ? "look" : "ok";
+    add("chars", "Character count", lenLevel,
+      !len ? "Paste a draft to count characters." : len + " characters. A standard X post is 280. Longer posts need a longer-post plan.");
+
+    var longPara = paras.filter(function(p){ return p.length > 220 || (p.match(/[.!?]+/g) || []).length > 4; });
+    var scanLevel = !trimmed ? "look" : (paras.length === 1 && trimmed.length > 280) || longPara.length ? "flag" : paras.length > 6 ? "look" : "ok";
+    add("scan", "Paragraph scannability", scanLevel,
+      !trimmed ? "Paste a draft to check paragraph breaks." : longPara.length ? "One or more paragraphs are a wall of text. Break them up for a phone screen." : paras.length + " paragraph" + (paras.length === 1 ? "" : "s") + ".");
+
+    var lineLevel = "ok";
+    var lineDetail = "Line 1 is short enough to scan.";
+    if(!line1){
+      lineLevel = "look";
+      lineDetail = "Add a first line.";
+    } else if(weak.length){
+      lineLevel = "flag";
+      lineDetail = "Line 1 opens with a weak meta line: \"" + line1 + "\". Start with the concrete point.";
+    } else if(line1.length > 120){
+      lineLevel = "flag";
+      lineDetail = "Line 1 is " + line1.length + " characters. Keep the opener short enough to read in one glance.";
+    } else if(line1.length > 90 || concreteScore(line1) === 0){
+      lineLevel = "look";
+      lineDetail = line1.length > 90
+        ? "Line 1 is " + line1.length + " characters. A tighter first line usually stops the scroll better."
+        : "Line 1 is light on concrete detail. Add a number, name, or specific result.";
+    }
+    add("line1", "First-line scroll-stop", lineLevel, lineDetail);
+
+    return {
+      text: trimmed,
+      chars: len,
+      colons: colons,
+      slop: slop,
+      paras: paras.length,
+      checks: checks,
+      flags: checks.filter(function(c){ return c.level !== "ok"; }).length
+    };
+  }
+
+  function cleanText(text){
+    var urls = [];
+    var out = text.replace(/https?:\/\/[^\s]+/gi, function(u){
+      urls.push(u);
+      return " URLTOKEN" + (urls.length - 1) + " ";
+    });
+    SLOP.forEach(function(p){
+      var re = new RegExp("\\b" + escapeRe(p).replace(/\\ /g, "\\s+") + "\\b", "ig");
+      out = out.replace(re, "");
+    });
+    out = out.replace(/\b(?:it(?:'s|’s| is)|this(?: is|'s|’s)|that(?: is|'s|’s))\s+not\s+[^,.!?\n]{1,70}[,.]?\s+(?:it(?:'s|’s| is)|this(?: is|'s|’s)|that(?: is|'s|’s))\b/ig, "");
+    BAIT.forEach(function(p){
+      var re = new RegExp("\\b" + escapeRe(p).replace(/\\ /g, "\\s+") + "\\b[.!]?", "ig");
+      out = out.replace(re, "");
+    });
+    out = out.replace(/\b[A-Z]{4,}\b/g, function(w){
+      if({NASA:1,HTML:1,JSON:1,HTTP:1,HTTPS:1,USA:1,FAQ:1,GROK:1,XAI:1}[w]) return w;
+      return w.charAt(0) + w.slice(1).toLowerCase();
+    });
+    out = out.replace(/:/g, ".");
+    out = out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/[ ]{2,}/g, " ").replace(/\s+([,.!?])/g, "$1");
+    urls.forEach(function(u, i){ out = out.replace("URLTOKEN" + i, u); });
+    return out.trim();
+  }
+
+  function highlight(text, phrases){
+    var urls = [];
+    var protectedText = text.replace(/https?:\/\/[^\s]+/gi, function(u){
+      urls.push(u);
+      return "URLTOKEN" + (urls.length - 1);
+    });
+    var out = esc(protectedText);
+    phrases.forEach(function(p){
+      if(p === "it's not X, it's Y") return;
+      try{
+        var re = new RegExp(escapeRe(esc(p)), "ig");
+        out = out.replace(re, function(m){ return "<mark>" + m + "</mark>"; });
+      }catch(e){}
+    });
+    out = out.replace(/:/g, "<mark>:</mark>");
+    urls.forEach(function(u, i){ out = out.replace("URLTOKEN" + i, esc(u)); });
+    return out;
+  }
+
+  function render(){
+    var text = $("draft").value;
+    var result = $("result");
+    var preview = $("preview");
+    if(!text.trim()){
+      $("stats").hidden = true;
+      preview.hidden = true;
+      result.innerHTML = '<p class="muted" style="margin:0">Paste a draft or tap Load example post to see the checks.</p>';
+      return;
+    }
+    var a = analyze(text);
+    $("stats").hidden = false;
+    $("charCount").textContent = String(a.chars);
+    $("colonCount").textContent = String(a.colons);
+    $("slopCount").textContent = String(a.slop.length);
+    $("paraCount").textContent = String(a.paras);
+    var band = a.flags === 0 ? "ok" : "flag";
+    var label = a.flags === 0 ? "Looks ready for a phone read" : a.flags + " check" + (a.flags === 1 ? "" : "s") + " to fix before you post";
+    result.innerHTML = '<p class="band ' + band + '">' + esc(label) + '</p>' +
+      '<ul class="chk">' + a.checks.map(function(c){
+        var ic = c.level === "flag" ? "!" : c.level === "look" ? "?" : "\u2713";
+        return '<li class="' + c.level + '"><span class="ic" aria-hidden="true">' + ic + '</span><span><span class="ct">' + esc(c.title) + '</span> <span class="muted">(' + (c.level === "flag" ? "flag" : c.level === "look" ? "worth a look" : "looks fine") + ')</span><span class="cd">' + esc(c.detail) + '</span></span></li>';
+      }).join("") + "</ul>";
+    preview.hidden = false;
+    preview.innerHTML = highlight(a.text, a.slop.concat(BAIT));
+  }
+
+  function copyValue(text, okMsg){
+    var note = $("copyNote");
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the cleaned text to copy it."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+
+  $("draft").addEventListener("input", render);
+  $("loadExample").addEventListener("click", function(){
+    $("draft").value = EXAMPLE;
+    $("copyNote").textContent = "Example post loaded.";
+    render();
+  });
+  $("copyClean").addEventListener("click", function(){
+    var text = $("draft").value.trim();
+    if(!text){ $("copyNote").textContent = "Paste a draft first."; return; }
+    copyValue(cleanText(text), "Clean text copied.");
+  });
+  $("clearDraft").addEventListener("click", function(){
+    $("draft").value = "";
+    $("copyNote").textContent = "";
+    render();
+    $("draft").focus();
+  });
+})();
+</script>
+</body>
+</html>
