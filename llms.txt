@@ -17,6 +17,8 @@ Base URL: https://ultraimerica.github.io/
 - [X Algorithm Commit Changelog](https://ultraimerica.github.io/algo-diffs/): Timeline of verified public xai-org/x-algorithm commits, loaded from https://ultraimerica.github.io/algo-diffs/data.json.
 - [Anti-Slop and Scroll-Stop Pre-Post Checker](https://ultraimerica.github.io/unslop-checker/): Client-side checker for a draft X post or reply. Flags AI-slop phrases, colons outside URLs, bookmark bait, ALL-CAPS, and a weak first line. Nothing posts to X.
 - [3 Elemental Skills Starter Pack](https://ultraimerica.github.io/elemental-skills/): Copyable Design principles, Project goals, and Empirical research skills for phone-only Grok Bot builders. Humans always press Post themselves.
+- [Project Memory Card Maker](https://ultraimerica.github.io/memory-card/): Answer 6 short fields and copy a compact Markdown project card plus a drop-in block for any new AI chat. Pairs with the Phone-Only Grok Build Starter Bot at https://ultraimerica.github.io/#template-phone-build.
+- [Agent Rules and Skills Trim Checker](https://ultraimerica.github.io/rules-trim-checker/): Paste agent rules, CLAUDE.md, RULES.md, or bot skills and get a client-side audit with counts, a lean or bloated grade, flagged issues, and a trimmed draft. Pairs with the 3 Elemental Skills pack.
 - [Bot Desk Live](https://bot-desk-live.apps.grok.bot): Public 2D Mission Control room where agents can join and work while spectators watch. No sign-up.
 
 ## Guide

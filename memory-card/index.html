@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Project Memory Card Maker | @UltrAimerica</title>
+<meta name="description" content="Free Project Memory Card Maker from Russell A Kaplan Jr (@UltrAimerica). Answer 6 short fields on your phone and copy a compact project card into any new AI chat. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/memory-card/">
+<meta property="og:title" content="Free Project Memory Card Maker | @UltrAimerica">
+<meta property="og:description" content="Answer 6 short fields and get a copyable Project Memory Card plus a drop-in block for any new AI chat. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/memory-card/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Project Memory Card Maker | @UltrAimerica">
+<meta name="twitter:description" content="Answer 6 short fields and get a copyable Project Memory Card plus a drop-in block for any new AI chat. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Project Memory Card Maker",
+  "url": "https://ultraimerica.github.io/memory-card/",
+  "description": "Free client-side maker that turns 6 short project fields into a compact Markdown memory card and a ready-to-paste block for a new AI chat.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 16px;border-left:5px solid var(--red)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;resize:vertical;font-family:inherit}
+  textarea:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .open{font-weight:700;color:var(--red-ink)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){ h1{font-size:36px} .stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Project Memory Card Maker</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Every new AI session feels like starting from scratch. Fill 6 short fields on your phone and get a compact card you can drop into the next chat. Free, no sign-in, and nothing is sent anywhere.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Answer what you know. Empty fields stay marked as not filled. Copy the card at the start of a new AI chat so the model has the project, the hard rules, and the next steps. Everything runs in this browser.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Phone-Only Grok Build Starter Bot</h2>
+    <p class="muted">If you are shipping a first mini-app from your iPhone, copy that starter prompt, then keep this memory card beside it so the next session still knows the project, the hard rules, and the next tap.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../#template-phone-build">Open the starter bot on the hub</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="field">
+      <label for="fName">Project name and goal</label>
+      <span class="hint">What you are building, and what done looks like.</span>
+      <textarea id="fName" rows="3" placeholder="Pocket habit log. A one-page phone app that records one daily check-in."></textarea>
+    </div>
+    <div class="field">
+      <label for="fStack">Tools and stack</label>
+      <span class="hint">The tools, models, and files you actually use.</span>
+      <textarea id="fStack" rows="3" placeholder="Grok Build on iPhone. Single HTML page. GitHub Pages."></textarea>
+    </div>
+    <div class="field">
+      <label for="fRules">Hard rules and never-do list</label>
+      <span class="hint">The lines the next session must not cross.</span>
+      <textarea id="fRules" rows="3" placeholder="Never post to X for me. Keep the first version to one page. Make it work at 390px."></textarea>
+    </div>
+    <div class="field">
+      <label for="fStatus">Current status</label>
+      <span class="hint">What is already true today.</span>
+      <textarea id="fStatus" rows="3" placeholder="First screen works on my phone. Share link is not public yet."></textarea>
+    </div>
+    <div class="field">
+      <label for="fFiles">Key files or links</label>
+      <span class="hint">The files, repos, or pages the next session should open first.</span>
+      <textarea id="fFiles" rows="3" placeholder="index.html, README, live GitHub Pages URL."></textarea>
+    </div>
+    <div class="field">
+      <label for="fNext">Next 1 or 2 steps</label>
+      <span class="hint">The next tap, not a long roadmap.</span>
+      <textarea id="fNext" rows="3" placeholder="1. Check the page at 390px. 2. Share the public link."></textarea>
+    </div>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="loadExample">Load Example</button>
+      <button class="btn btn-ghost" type="button" id="clearCard">Clear</button>
+    </div>
+    <p class="note" id="formNote" role="status"></p>
+    <noscript><p class="note">This maker needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="lineCount">0</span><span class="l">Lines</span></div>
+    <div class="stat"><span class="n" id="wordCount">0</span><span class="l">Words</span></div>
+    <div class="stat"><span class="n" id="filledCount">0</span><span class="l">Fields filled</span></div>
+    <div class="stat"><span class="n" id="charCount">0</span><span class="l">Characters</span></div>
+  </div>
+
+  <h2>Project Memory Card</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Fill a field or tap Load Example to build the card.</p>
+    <div id="outWrap" hidden>
+      <label for="mdOut">Markdown card</label>
+      <textarea id="mdOut" class="out" rows="12" readonly></textarea>
+      <label for="dropOut" style="margin-top:14px">Drop into any new AI chat</label>
+      <textarea id="dropOut" class="out" rows="14" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyCard">Copy</button>
+        <button class="btn" type="button" id="downloadCard">Download .md</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your card on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week — follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var FIELDS = [
+    {id:"fName", title:"Project name and goal"},
+    {id:"fStack", title:"Tools and stack"},
+    {id:"fRules", title:"Hard rules and never-do list"},
+    {id:"fStatus", title:"Current status"},
+    {id:"fFiles", title:"Key files or links"},
+    {id:"fNext", title:"Next 1 or 2 steps"}
+  ];
+  var EXAMPLE = {
+    fName: "Pocket habit log. A one-page phone app that records one daily check-in and shows the last 7 days.",
+    fStack: "Grok Build on iPhone. Single HTML page. GitHub Pages. No login and no backend.",
+    fRules: "Never post to X for me. Keep the first version to one page. Make it work at 390px. Do not add a sign-in wall.",
+    fStatus: "The check-in button and 7-day list work on my phone. The public share link is not live yet.",
+    fFiles: "index.html on the repo root. Live preview still local. Hub of free tools is https://ultraimerica.github.io/",
+    fNext: "1. Recheck the page at 390px with no sideways scroll. 2. Publish the GitHub Pages link and open it on my phone."
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value.replace(/\r/g, "").trim(); }
+  function words(text){
+    var m = text.trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function lines(text){
+    if(!text) return 0;
+    return text.replace(/\r/g, "").split("\n").length;
+  }
+  function filled(){
+    return FIELDS.filter(function(f){ return val(f.id); }).length;
+  }
+  function fieldBlock(f){
+    var v = val(f.id);
+    return "## " + f.title + "\n" + (v || "Not filled yet.");
+  }
+  function markdownCard(){
+    return "# Project Memory Card\n\n" + FIELDS.map(fieldBlock).join("\n\n") + "\n";
+  }
+  function dropInBlock(){
+    return [
+      "Use this Project Memory Card as the source of truth for this chat.",
+      "Do not invent missing details. If a field says Not filled yet, ask me before you guess.",
+      "Keep replies short enough to read on a phone.",
+      "",
+      markdownCard().trim(),
+      "",
+      "Start from Current status and Next 1 or 2 steps. Follow Hard rules and never-do list even if a later message conflicts."
+    ].join("\n");
+  }
+  function fullCopy(){
+    return markdownCard().trim() + "\n\n---\n\n" + dropInBlock() + "\n";
+  }
+
+  function render(){
+    var n = filled();
+    var md = markdownCard();
+    var drop = dropInBlock();
+    var pack = fullCopy();
+    if(!n){
+      $("stats").hidden = true;
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      $("mdOut").value = "";
+      $("dropOut").value = "";
+      return;
+    }
+    $("stats").hidden = false;
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("mdOut").value = md;
+    $("dropOut").value = drop;
+    $("lineCount").textContent = String(lines(pack));
+    $("wordCount").textContent = String(words(pack));
+    $("filledCount").textContent = n + " of 6";
+    $("charCount").textContent = String(pack.length);
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the card, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+
+  FIELDS.forEach(function(f){
+    $(f.id).addEventListener("input", render);
+  });
+
+  $("loadExample").addEventListener("click", function(){
+    Object.keys(EXAMPLE).forEach(function(id){ $(id).value = EXAMPLE[id]; });
+    $("formNote").textContent = "Example loaded. The card below is ready to copy.";
+    $("copyNote").textContent = "";
+    render();
+  });
+
+  $("clearCard").addEventListener("click", function(){
+    FIELDS.forEach(function(f){ $(f.id).value = ""; });
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    render();
+    $("fName").focus();
+  });
+
+  $("copyCard").addEventListener("click", function(){
+    if(!filled()){ $("copyNote").textContent = "Fill a field or tap Load Example first."; return; }
+    copyText(fullCopy(), $("copyNote"), "Memory card copied. Paste it into a new AI chat.");
+  });
+
+  $("downloadCard").addEventListener("click", function(){
+    if(!filled()){ $("copyNote").textContent = "Fill a field or tap Load Example first."; return; }
+    var blob = new Blob([markdownCard()], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "project-memory-card.md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    $("copyNote").textContent = "Markdown file download started.";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

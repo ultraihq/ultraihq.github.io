@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Agent Rules and Skills Trim Checker | @UltrAimerica</title>
+<meta name="description" content="Free Agent Rules and Skills Trim Checker from Russell A Kaplan Jr (@UltrAimerica). Paste RULES.md, CLAUDE.md, or bot skills on your phone and get a client-side audit plus a trimmed draft. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/rules-trim-checker/">
+<meta property="og:title" content="Free Agent Rules and Skills Trim Checker | @UltrAimerica">
+<meta property="og:description" content="Paste agent rules or skills and get line, word, and token counts, a lean or bloated grade, flagged issues, and a trimmed draft. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/rules-trim-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Agent Rules and Skills Trim Checker | @UltrAimerica">
+<meta name="twitter:description" content="Paste agent rules or skills and get line, word, and token counts, a lean or bloated grade, flagged issues, and a trimmed draft. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Agent Rules and Skills Trim Checker",
+  "url": "https://ultraimerica.github.io/rules-trim-checker/",
+  "description": "Free client-side checker that audits pasted agent rules, instructions, or skills for duplicates, conflicts, filler, and overlong paragraphs, then offers a trimmed draft.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle,.group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 16px;border-left:5px solid var(--red)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  textarea{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;resize:vertical;font-family:inherit}
+  textarea:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .band{font-size:26px;font-weight:800;margin:0 0 8px;color:var(--navy)}
+  .band.lean{color:#0B6B3A}
+  .band.watch{color:#8A5A00}
+  .band.bloated{color:var(--red-ink)}
+  .group{margin:0 0 12px}
+  .group.flag{border-left:5px solid var(--red)}
+  .group.ok{border-left:5px solid #0B6B3A}
+  .issue{padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+  .issue:last-child{border-bottom:0;padding-bottom:0}
+  .issue strong{color:var(--navy)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){ h1{font-size:36px} .stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Agent Rules and Skills Trim Checker</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Paste RULES.md, CLAUDE.md, bot skills, or instructions. This page counts the load, flags repeats and fights, and gives you a tighter draft. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>What this checks</h2>
+    <p class="muted">Long rule files make a bot slower to follow and easier to contradict. Paste the text, read the grade, then copy the trimmed draft if it still says what you meant. This is a writing check, not a live model run.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>3 Elemental Skills Starter Pack</h2>
+    <p class="muted">Start from a short skill pack, then keep each skill lean. Copy Design principles, Project goals, and Empirical research, paste one skill here, and trim anything that repeats or fights itself.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../elemental-skills/">Open 3 Elemental Skills</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label for="rules">Agent rules, instructions, or skills</label>
+    <textarea id="rules" rows="10" placeholder="Paste RULES.md, CLAUDE.md, a skill, or bot instructions here"></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="loadExample">Load Bloated Example</button>
+      <button class="btn btn-ghost" type="button" id="clearRules">Clear</button>
+    </div>
+    <p class="note" id="formNote" role="status"></p>
+    <noscript><p class="note">This checker needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="lineCount">0</span><span class="l">Lines</span></div>
+    <div class="stat"><span class="n" id="wordCount">0</span><span class="l">Words</span></div>
+    <div class="stat"><span class="n" id="tokenCount">0</span><span class="l">Approx tokens</span></div>
+    <div class="stat"><span class="n" id="gradeShort">-</span><span class="l">Health grade</span></div>
+  </div>
+
+  <h2>Audit results</h2>
+  <div class="result" id="result" aria-live="polite">
+    <p class="muted" style="margin:0">Paste rules or tap Load Bloated Example to see the audit.</p>
+  </div>
+  <div id="groups" hidden></div>
+
+  <h2>Cleaned and trimmed draft</h2>
+  <div class="panel">
+    <p class="muted" id="draftHint">The draft drops exact repeats, keeps the first near-duplicate, and cuts common filler. Conflicts stay in the draft so you can pick the rule you meant.</p>
+    <label for="draftOut">Trimmed draft</label>
+    <textarea id="draftOut" class="out" rows="12" readonly placeholder="A trimmed draft will show here"></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="copyDraft">Copy</button>
+    </div>
+    <p class="note" id="copyNote" role="status"></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not upload your rules, call a model, or change a bot for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week — follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var FILLER = [
+    ["it is important to note that", ""],
+    ["it's important to note that", ""],
+    ["please note that", ""],
+    ["please be aware that", ""],
+    ["needless to say", ""],
+    ["as a matter of fact", ""],
+    ["in order to", "to"],
+    ["due to the fact that", "because"],
+    ["at this point in time", "now"],
+    ["in the event that", "if"],
+    ["a large number of", "many"],
+    ["the fact that", "that"],
+    ["utilize", "use"],
+    ["utilise", "use"],
+    ["leverage", "use"],
+    ["in order for", "for"]
+  ];
+  var ASK = ["always ask","ask before","ask first","wait for approval","wait for my answer","never act without","confirm first","do not proceed until","don't proceed until","stop and wait"];
+  var AUTO = ["auto-act","auto act","act without asking","proceed without asking","do not ask","don't ask","never ask","do not wait","don't wait","act immediately","just do it"];
+  var CONCISE = ["be concise","keep it short","keep replies short","be brief","use few words","short answers","plain and short"];
+  var EXHAUSTIVE = ["be exhaustive","be comprehensive","leave nothing out","as detailed as possible","exhaustive detail","write everything","never omit","full exhaustive"];
+  var EXAMPLE = [
+    "# Bot rules",
+    "",
+    "Always ask before you change a file.",
+    "Always ask before you change a file.",
+    "Please note that you should always ask before changing any file.",
+    "",
+    "Be concise. Keep every reply short enough to read on a phone.",
+    "Be exhaustive and leave nothing out. Write as detailed as possible.",
+    "",
+    "Auto-act on small edits and proceed without asking.",
+    "Do not wait for approval on routine work.",
+    "",
+    "It is important to note that in order to utilize the workspace you should leverage the existing files.",
+    "",
+    "When you start a task you must first restate the ask in one sentence and then check the project goals and then list every file you might touch and then explain the risk of each file and then wait and then also continue if the user seems busy and then write a long recap of the whole history of the project including tools, past chats, unused ideas, and every warning you can remember so the person can feel fully informed even if they only asked for the next tap on a phone screen."
+  ].join("\n");
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function words(text){
+    var m = String(text).trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function tokens(text){
+    var w = words(text);
+    var c = String(text).replace(/\s+/g, " ").trim().length;
+    return Math.max(w, Math.ceil(c / 4));
+  }
+  function norm(s){
+    return String(s).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function stem(w){
+    return w.replace(/(ing|ed|es|s)$/, "");
+  }
+  function wordSet(s){
+    var skip = {the:1,and:1,for:1,you:1,your:1,that:1,this:1,with:1,from:1,should:1,please:1,note:1,any:1,are:1,was:1};
+    var out = {};
+    norm(s).split(" ").forEach(function(w){
+      if(w.length > 2 && !skip[w]) out[stem(w)] = 1;
+    });
+    return out;
+  }
+  function jaccard(a, b){
+    var A = wordSet(a), B = wordSet(b);
+    var keys = {}, inter = 0, union = 0;
+    Object.keys(A).forEach(function(k){ keys[k] = 1; });
+    Object.keys(B).forEach(function(k){ keys[k] = 1; });
+    Object.keys(keys).forEach(function(k){
+      union += 1;
+      if(A[k] && B[k]) inter += 1;
+    });
+    return union ? inter / union : 0;
+  }
+  function contained(a, b){
+    var A = wordSet(a), B = wordSet(b);
+    var aKeys = Object.keys(A), bKeys = Object.keys(B);
+    if(!aKeys.length || !bKeys.length) return 0;
+    var shorter = aKeys.length <= bKeys.length ? A : B;
+    var longer = aKeys.length <= bKeys.length ? B : A;
+    var hit = 0, total = 0;
+    Object.keys(shorter).forEach(function(k){
+      total += 1;
+      if(longer[k]) hit += 1;
+    });
+    return total ? hit / total : 0;
+  }
+  function hasAny(lower, list){
+    return list.filter(function(p){ return lower.indexOf(p) !== -1; });
+  }
+  function units(text){
+    return text.replace(/\r/g, "").split("\n").map(function(line, i){
+      return {i:i, raw:line, trim:line.trim()};
+    }).filter(function(u){ return u.trim && !/^#{1,6}\s/.test(u.trim); });
+  }
+  function paragraphs(text){
+    return text.replace(/\r/g, "").split(/\n\s*\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function findDuplicates(list){
+    var exact = [];
+    var near = [];
+    var seen = {};
+    list.forEach(function(u){
+      var key = norm(u.trim);
+      if(!key) return;
+      if(seen[key]) exact.push({a:seen[key], b:u});
+      else seen[key] = u;
+    });
+    var seenNear = {};
+    for(var i=0;i<list.length;i++){
+      for(var j=i+1;j<list.length;j++){
+        var a = list[i], b = list[j];
+        var na = norm(a.trim), nb = norm(b.trim);
+        if(!na || !nb || na === nb) continue;
+        if(seenNear[b.i]) continue;
+        var close = jaccard(a.trim, b.trim) >= 0.72 || contained(a.trim, b.trim) >= 0.8 || (na.length > 24 && nb.length > 24 && (na.indexOf(nb) !== -1 || nb.indexOf(na) !== -1));
+        if(close){
+          near.push({a:a, b:b});
+          seenNear[b.i] = 1;
+        }
+      }
+    }
+    return {exact:exact, near:near};
+  }
+
+  function findConflicts(text){
+    var lower = text.toLowerCase();
+    var hits = [];
+    var ask = hasAny(lower, ASK);
+    var auto = hasAny(lower, AUTO);
+    var concise = hasAny(lower, CONCISE);
+    var exhaustive = hasAny(lower, EXHAUSTIVE);
+    if(ask.length && auto.length){
+      hits.push("Always-ask language sits next to auto-act language. Found " + ask.concat(auto).slice(0,6).join(", ") + ".");
+    }
+    if(concise.length && exhaustive.length){
+      hits.push("Concise language sits next to exhaustive language. Found " + concise.concat(exhaustive).slice(0,6).join(", ") + ".");
+    }
+    return hits;
+  }
+
+  function findFiller(text){
+    var lower = text.toLowerCase();
+    var hits = [];
+    FILLER.forEach(function(pair){
+      if(lower.indexOf(pair[0]) !== -1 && hits.indexOf(pair[0]) < 0) hits.push(pair[0]);
+    });
+    return hits;
+  }
+
+  function findLong(text){
+    return paragraphs(text).filter(function(p){
+      var sentences = (p.match(/[.!?]+/g) || []).length;
+      return p.length > 280 || sentences > 4;
+    });
+  }
+
+  function gradeOf(tok, issueCount){
+    if(tok <= 350 && issueCount === 0) return {id:"lean", label:"Lean", short:"Lean"};
+    if(tok <= 900 && issueCount <= 3) return {id:"watch", label:"Watch", short:"Watch"};
+    return {id:"bloated", label:"Bloated", short:"Bloated"};
+  }
+
+  function tightenLine(line){
+    var indent = (line.match(/^\s*/) || [""])[0];
+    var out = line.slice(indent.length);
+    FILLER.forEach(function(pair){
+      var re = new RegExp(pair[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
+      out = out.replace(re, pair[1]);
+    });
+    out = out.replace(/[ \t]{2,}/g, " ").replace(/\s+([,.!?])/g, "$1").trim();
+    if(out) out = out.charAt(0).toUpperCase() + out.slice(1);
+    return indent + out;
+  }
+
+  function wrapWords(p, maxLen){
+    var words = p.split(/\s+/);
+    var chunks = [];
+    var buf = "";
+    words.forEach(function(w){
+      var next = buf ? buf + " " + w : w;
+      if(buf && next.length > maxLen){
+        chunks.push(buf);
+        buf = w;
+      } else buf = next;
+    });
+    if(buf) chunks.push(buf);
+    return chunks.join("\n\n");
+  }
+
+  function splitLong(p){
+    if(p.length <= 280 && ((p.match(/[.!?]+/g) || []).length <= 4)) return p;
+    var parts = p.replace(/([.!?])\s+/g, "$1\n").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+    if(parts.length < 2 && /\sand then\s/i.test(p)){
+      parts = p.replace(/\s+and then\s+/ig, ".\nThen ").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+    }
+    if(parts.length < 2) return wrapWords(p, 220);
+    var chunks = [];
+    var buf = "";
+    parts.forEach(function(s){
+      var next = buf ? buf + " " + s : s;
+      if(buf && next.length > 220){
+        chunks.push(buf);
+        buf = s;
+      } else buf = next;
+    });
+    if(buf) chunks.push(buf);
+    return chunks.map(function(c){ return c.length > 280 ? wrapWords(c, 220) : c; }).join("\n\n");
+  }
+
+  function trimDraft(text){
+    var raw = text.replace(/\r/g, "").trim();
+    var list = units(raw);
+    var dups = findDuplicates(list);
+    var drop = {};
+    dups.exact.forEach(function(pair){ drop[pair.b.i] = 1; });
+    dups.near.forEach(function(pair){ drop[pair.b.i] = 1; });
+    var lines = raw.split("\n").map(function(line, i){
+      if(drop[i]) return null;
+      return tightenLine(line);
+    }).filter(function(line){ return line !== null; });
+    var joined = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    return paragraphs(joined).map(splitLong).join("\n\n").trim() + (joined ? "\n" : "");
+  }
+
+  function analyze(text){
+    var raw = text.replace(/\r/g, "");
+    var trimmed = raw.trim();
+    var list = units(trimmed);
+    var dups = findDuplicates(list);
+    var conflicts = findConflicts(trimmed);
+    var filler = findFiller(trimmed);
+    var longOnes = findLong(trimmed);
+    var issueCount = dups.exact.length + dups.near.length + conflicts.length + filler.length + longOnes.length;
+    var tok = tokens(trimmed);
+    return {
+      text: trimmed,
+      lines: trimmed ? raw.split("\n").length : 0,
+      words: words(trimmed),
+      tokens: tok,
+      dups: dups,
+      conflicts: conflicts,
+      filler: filler,
+      longOnes: longOnes,
+      issueCount: issueCount,
+      grade: gradeOf(tok, issueCount),
+      draft: trimDraft(trimmed)
+    };
+  }
+
+  function groupHtml(title, items, empty){
+    var flag = items.length > 0;
+    var body = flag
+      ? items.map(function(item){ return '<p class="issue">' + item + "</p>"; }).join("")
+      : '<p class="muted" style="margin:0">' + esc(empty) + "</p>";
+    return '<div class="group ' + (flag ? "flag" : "ok") + '"><h3>' + esc(title) + "</h3>" + body + "</div>";
+  }
+
+  function render(){
+    var text = $("rules").value;
+    if(!text.trim()){
+      $("stats").hidden = true;
+      $("groups").hidden = true;
+      $("groups").innerHTML = "";
+      $("result").innerHTML = '<p class="muted" style="margin:0">Paste rules or tap Load Bloated Example to see the audit.</p>';
+      $("draftOut").value = "";
+      return;
+    }
+    var a = analyze(text);
+    $("stats").hidden = false;
+    $("lineCount").textContent = String(a.lines);
+    $("wordCount").textContent = String(a.words);
+    $("tokenCount").textContent = String(a.tokens);
+    $("gradeShort").textContent = a.grade.short;
+    var summary = a.issueCount
+      ? a.issueCount + " issue" + (a.issueCount === 1 ? "" : "s") + " to review. Token count is approximate."
+      : "No duplicate, conflict, filler, or wall-of-text flags. Token count is approximate.";
+    $("result").innerHTML = '<p class="band ' + a.grade.id + '">' + esc(a.grade.label) + "</p><p class=\"muted\" style=\"margin:0\">" + esc(summary) + "</p>";
+
+    var exactItems = a.dups.exact.map(function(p){
+      return "<strong>Exact repeat.</strong> Line " + (p.b.i + 1) + " repeats line " + (p.a.i + 1) + ". " + esc(p.b.trim);
+    });
+    var nearItems = a.dups.near.map(function(p){
+      return "<strong>Near duplicate.</strong> Line " + (p.b.i + 1) + " is close to line " + (p.a.i + 1) + ". " + esc(p.b.trim);
+    });
+    $("groups").hidden = false;
+    $("groups").innerHTML =
+      groupHtml("Exact and near-duplicate rules", exactItems.concat(nearItems), "No exact or near-duplicate rules found.") +
+      groupHtml("Conflicting directives", a.conflicts.map(function(c){ return esc(c); }), "No always-ask versus auto-act fight, and no concise versus exhaustive fight.") +
+      groupHtml("Verbose or filler wording", a.filler.map(function(f){ return "Found filler. " + esc(f) + "."; }), "No watch-list filler found.") +
+      groupHtml("Overlong paragraphs", a.longOnes.map(function(p){ return esc(p.slice(0, 180)) + (p.length > 180 ? "..." : ""); }), "No overlong monolithic paragraphs found.");
+    $("draftOut").value = a.draft;
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the draft, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+
+  $("rules").addEventListener("input", render);
+  $("loadExample").addEventListener("click", function(){
+    $("rules").value = EXAMPLE;
+    $("formNote").textContent = "Bloated example loaded.";
+    $("copyNote").textContent = "";
+    render();
+  });
+  $("clearRules").addEventListener("click", function(){
+    $("rules").value = "";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    render();
+    $("rules").focus();
+  });
+  $("copyDraft").addEventListener("click", function(){
+    var text = $("draftOut").value.trim();
+    if(!text){ $("copyNote").textContent = "Paste rules or tap Load Bloated Example first."; return; }
+    copyText($("draftOut").value, $("copyNote"), "Trimmed draft copied.");
+  });
+})();
+</script>
+</body>
+</html>
