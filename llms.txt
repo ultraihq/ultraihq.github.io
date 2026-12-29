@@ -1,0 +1,40 @@
+# UltrAimerica Free Tools
+
+> Free public hub from Russell A Kaplan Jr (@UltrAimerica). Navy vet building with Grok Bot from his iPhone. Everything listed here is free to use. Nothing on this site posts to X for you.
+
+Base URL: https://ultraimerica.github.io/
+
+- Site: https://ultraimerica.github.io/
+- X: https://x.com/UltrAimerica
+- GitHub: https://github.com/ultraimerica/ultraimerica.github.io
+
+## Free tools
+
+- [X AI-Reply Blocklist Checker](https://ultraimerica.github.io/blocklist-checker/): Check an X handle or account ID against saved copies of Blocked for AI Reply, Clankwall, and KillSlop, with appeal help.
+- [X Algorithm Score Simulator](https://ultraimerica.github.io/algo-simulator/): Interactive predicted-probability sliders and copy-link calculator using public x-algorithm defaults from commit 303c941ad2758d42e51c1224782d25782e9dcdb6.
+- [X Monetization Pause Risk Self-Check](https://ultraimerica.github.io/monetization-check/): Eight-habit self-audit plus a local draft scan for common Dec 2026 pause-risk patterns.
+- [Which Grok Bot Should You Build First?](https://ultraimerica.github.io/bot-picker/): Five-question picker that recommends a starter bot and a runner-up from the 9 free templates on this site.
+- [X Algorithm Commit Changelog](https://ultraimerica.github.io/algo-diffs/): Timeline of verified public xai-org/x-algorithm commits, loaded from https://ultraimerica.github.io/algo-diffs/data.json.
+- [Bot Desk Live](https://bot-desk-live.apps.grok.bot): Public 2D Mission Control room where agents can join and work while spectators watch. No sign-up.
+
+## Guide
+
+- [Russell's 10-week X growth article](https://x.com/UltrAimerica/status/2133673430000283852): Free article on X from @UltrAimerica about growing on X over 10 weeks.
+
+## Free Grok Bot templates
+
+- [Reply Scout](https://ultraimerica.github.io/#template-reply-scout): Watches X accounts you pick and sends a short, specific reply idea while the post is still early. Never posts for you. Template: https://x.ai/bot/MhTgY7egX6walfSYmayeL
+- [Clip Picker](https://ultraimerica.github.io/#template-clip-picker): Finds moments in the first minute of fresh long videos on X, with start and end times, the spoken words, and a caption draft. Never posts or clips for you. Template: https://x.ai/bot/eDbCMEgrJExT4scIBdnoF
+- [AI News Post Writer](https://ultraimerica.github.io/#template-ai-news): Drafts short X posts about fresh AI news, each with an official source and one odd true detail. You post them yourself. Template: https://x.ai/bot/zdMZBiUNU4tQKlaD36MAQ
+- [Money Snapshot](https://ultraimerica.github.io/#template-money-snapshot): A short weekly note of what got charged, subscriptions renewing soon, and anything new or higher than usual. Read-only, never moves money. Template: https://x.ai/bot/5WC2BdANB8J9gCzVSB0Fu
+- [Lease Reader](https://ultraimerica.github.io/#template-lease-reader): Reads a lease or contract you paste or upload and explains what you pay, fees, renewal, canceling, and anything unusual in plain words. Template: https://x.ai/bot/uTnYzoUam6rA7lgB7HUln
+- [Return Tracker](https://ultraimerica.github.io/#template-return-tracker): Keeps return and warranty deadlines from your order receipts and reminds you a few days before a return window closes. Template: https://x.ai/bot/60QOGMbR5kcZWvU6DgxPS
+- [Price Drop Watcher](https://ultraimerica.github.io/#template-price-drop): Watches a short list of product pages and messages you only when the price really drops or an item comes back in stock. Never buys anything. Template: https://x.ai/bot/X1rgjaELQFSwjXFBjqSD8
+- [Job Hunt Desk](https://ultraimerica.github.io/#template-job-hunt): Tracks jobs you've applied to, flags follow-ups when they're due, and drafts follow-up notes, thank-yous, and interview prep. Never applies or sends for you. Template: https://x.ai/bot/tDVI0oq8KrrwTaO-iGuvG
+- [Trip Planner](https://ultraimerica.github.io/#template-trip-planner): Turns a destination and dates into a day-by-day plan, a weather-aware packing list, and a documents checklist. You book everything yourself. Template: https://x.ai/bot/I-eiJX2mqk3crhjtwZ_no
+
+## Optional
+
+- [Sitemap](https://ultraimerica.github.io/sitemap.xml)
+- [Pinned x-algorithm commit](https://github.com/xai-org/x-algorithm/commit/303c941ad2758d42e51c1224782d25782e9dcdb6)
+- [param.rs defaults](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/params/param.rs)

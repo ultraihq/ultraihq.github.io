@@ -1,0 +1,98 @@
+{
+  "source": {
+    "repo": "xai-org/x-algorithm",
+    "repoUrl": "https://github.com/xai-org/x-algorithm",
+    "paramFile": "home-mixer/params/param.rs",
+    "paramFileUrl": "https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/params/param.rs",
+    "fuseHeadsFile": "xai-value-model/scoring.rs",
+    "fuseHeadsUrl": "https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/xai-value-model/scoring.rs"
+  },
+  "head": {
+    "sha": "303c941ad2758d42e51c1224782d25782e9dcdb6",
+    "shortSha": "303c941",
+    "date": "2026-12-24",
+    "datetime": "2026-12-24T08:15:14Z",
+    "message": "Open-source X Recommendation Algorithm",
+    "url": "https://github.com/xai-org/x-algorithm/commit/303c941ad2758d42e51c1224782d25782e9dcdb6"
+  },
+  "verifiedDefaults": [
+    {
+      "name": "FavoriteWeight",
+      "label": "Like",
+      "value": 0.708,
+      "unit": "weight",
+      "note": "Multiplies predicted P(favorite), not raw like counts."
+    },
+    {
+      "name": "ReplyWeight",
+      "label": "Reply",
+      "value": 5.0,
+      "unit": "weight",
+      "note": "Multiplies predicted P(reply)."
+    },
+    {
+      "name": "QuoteWeight",
+      "label": "Quote",
+      "value": 7.0,
+      "unit": "weight",
+      "note": "Multiplies predicted P(quote)."
+    },
+    {
+      "name": "ShareViaCopyLinkWeight",
+      "label": "Copy Link",
+      "value": 20.0,
+      "unit": "weight",
+      "note": "Multiplies predicted P(share via copy link)."
+    },
+    {
+      "name": "ColdStartFollowerCap",
+      "label": "Cold-start follower cap",
+      "value": 50000,
+      "unit": "followers",
+      "note": "Authors at or under this follower count can qualify for cold-start handling."
+    },
+    {
+      "name": "BidirectionalFollowReplyWeightBoost",
+      "label": "Mutual reply boost",
+      "value": 15.0,
+      "unit": "boost",
+      "note": "Boost parameter passed into fuse_heads. Added to ReplyWeight for eligible mutual-follow original posts."
+    }
+  ],
+  "commits": [
+    {
+      "sha": "303c941ad2758d42e51c1224782d25782e9dcdb6",
+      "shortSha": "303c941",
+      "date": "2026-12-24",
+      "datetime": "2026-12-24T08:15:14Z",
+      "message": "Open-source X Recommendation Algorithm",
+      "url": "https://github.com/xai-org/x-algorithm/commit/303c941ad2758d42e51c1224782d25782e9dcdb6",
+      "verified": true,
+      "summary": "Pinned HEAD used by this site. param.rs still publishes FavoriteWeight 0.708, ReplyWeight 5.0, QuoteWeight 7.0, ShareViaCopyLinkWeight 20.0, ColdStartFollowerCap 50000, and BidirectionalFollowReplyWeightBoost 15.0.",
+      "highlights": [
+        "home-mixer/params/param.rs last-sync comment moved to 2026-12-23T16:00:33Z.",
+        "Added RescoreCachedPostsAfterDontLike default false.",
+        "Added two shadow-traffic Phoenix cluster experiment names.",
+        "The ranking weights listed in verifiedDefaults were unchanged in this commit."
+      ],
+      "filesChanged": 29
+    },
+    {
+      "sha": "7e15606a396122627075f34345461fa9090c8ac2",
+      "shortSha": "7e15606",
+      "date": "2026-12-23",
+      "datetime": "2026-12-23T01:34:45Z",
+      "message": "Open-source X Recommendation Algorithm",
+      "url": "https://github.com/xai-org/x-algorithm/commit/7e15606a396122627075f34345461fa9090c8ac2",
+      "verified": true,
+      "summary": "Parent of the pinned HEAD. Touched param.rs, README, and xai-value-model/scoring.rs. Ranking-weight defaults used by the simulator were already at the pinned values after this release.",
+      "highlights": [
+        "param.rs last-sync comment moved to 2026-12-22T16:00:30Z.",
+        "Added VMRankerPropagateQuotedPromotesShares default false.",
+        "Added NewUserMinEngagementFilterMaxScoringSeqLength default 0.",
+        "Removed NewUserMinEngagementFilterMaxResurrectionAgeSecs."
+      ],
+      "filesChanged": 243
+    }
+  ]
+}

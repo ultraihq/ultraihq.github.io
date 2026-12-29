@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free X Algorithm Score Simulator | @UltrAimerica</title>
+<meta name="description" content="Free X Algorithm Score Simulator from Russell A Kaplan Jr (@UltrAimerica). Move predicted-probability sliders and see the live weighted score from the public x-algorithm defaults. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/algo-simulator/">
+<meta property="og:title" content="Free X Algorithm Score Simulator | @UltrAimerica">
+<meta property="og:description" content="Adjust predicted probabilities for one reader and watch the live weighted score. Uses verified public x-algorithm defaults. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/algo-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free X Algorithm Score Simulator | @UltrAimerica">
+<meta name="twitter:description" content="Adjust predicted probabilities for one reader and watch the live weighted score. Uses verified public x-algorithm defaults. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "X Algorithm Score Simulator",
+  "url": "https://ultraimerica.github.io/algo-simulator/",
+  "description": "Free calculator that multiplies public X ranking weights by predicted action probabilities for one reader.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 6px;color:var(--navy);font-weight:700}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .panel,.card,.help{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2{font-size:18px;margin:0 0 8px}
+  .scorebox{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px;margin:0 0 16px}
+  .scorebox .lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#F3B9C2;font-weight:700;margin:0 0 4px}
+  .scorebox .num{font-size:36px;font-weight:800;line-height:1;margin:0 0 8px}
+  .scorebox .subn{margin:0;color:#E4E8EF;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .chip,button{font-family:inherit;cursor:pointer}
+  .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:15px}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none}
+  .btn-red{background:var(--red);border-color:var(--red);color:#fff}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .slide{margin:0 0 16px}
+  .slide .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  label{font-size:15px;font-weight:700;color:var(--navy)}
+  .w{font-size:13px;color:var(--muted);font-weight:600}
+  input[type=range]{width:100%;min-height:36px;accent-color:var(--red)}
+  .term{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .term .k{color:var(--muted)}
+  .term .v{font-weight:700;color:var(--navy)}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  .toggle{display:flex;align-items:flex-start;gap:10px;margin:8px 0 0}
+  .toggle input{width:22px;height:22px;margin-top:2px;accent-color:var(--navy)}
+  details.fp{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 10px}
+  details.fp>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--navy);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  details.fp>summary::-webkit-details-marker{display:none}
+  details.fp>summary::after{content:"+";font-size:22px;line-height:1;color:var(--red)}
+  details.fp[open]>summary::after{content:"\2212"}
+  details.fp .fpb{padding:0 16px 14px}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .copy-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  @media (min-width:640px){ h1{font-size:36px} .scorebox .num{font-size:44px} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>X Algorithm Score Simulator</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Move predicted-probability sliders for one reader and watch the live weighted score. Free, and no sign-in needed. This is a teaching calculator, not a live X ranking lookup.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>What this calculates</h2>
+    <p class="muted">X publishes default ranking weights in <code>home-mixer/params/param.rs</code>. Each weight multiplies a predicted probability for one reader. This page uses those defaults from commit <a href="https://github.com/xai-org/x-algorithm/commit/303c941ad2758d42e51c1224782d25782e9dcdb6" rel="noopener">303c941</a>. It does not read your X account.</p>
+  </div>
+
+  <div class="scorebox" aria-live="polite">
+    <p class="lbl">Live weighted score</p>
+    <p class="num" id="scoreNum">0.000</p>
+    <p class="subn" id="scoreSub">Sum of weight × predicted probability for the actions below.</p>
+  </div>
+
+  <div class="panel">
+    <p class="muted" style="margin-top:0">Pick a reader preset, then adjust the sliders. Values are predicted probabilities for a single reader, from 0% to 50%.</p>
+    <div class="chips" role="group" aria-label="Reader presets">
+      <button class="chip" type="button" id="presetA" aria-pressed="true">Reader A</button>
+      <button class="chip" type="button" id="presetB" aria-pressed="false">Reader B</button>
+    </div>
+    <p class="note" id="presetNote">Reader A is a casual scroller: more likes, fewer replies and copy-link shares.</p>
+    <label class="toggle"><input type="checkbox" id="mutual"><span>This reader and the author mutually follow each other, and the post is an original. Adds the 15.0 reply boost.</span></label>
+    <div id="sliders" style="margin-top:16px"></div>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="copyLink">Copy Share Link</button>
+      <a class="btn" href="https://github.com/xai-org/x-algorithm/commit/303c941ad2758d42e51c1224782d25782e9dcdb6" rel="noopener">Open pinned commit</a>
+    </div>
+    <p class="copy-note" id="copyNote" role="status"></p>
+  </div>
+
+  <h2>Copy-link calculator</h2>
+  <div class="card">
+    <h3>Share via copy link</h3>
+    <p class="muted">Copy Link weight is <strong>20.0</strong>. Contribution = 20.0 × predicted copy-link probability.</p>
+    <div class="term"><span class="k">Predicted copy-link chance</span><span class="v" id="copyP">0%</span></div>
+    <div class="term"><span class="k">Copy-link contribution</span><span class="v" id="copyC">0.000</span></div>
+    <p class="note">A 5% predicted copy-link chance contributes 1.000. That is still a probability times a weight, not “20 points per copied link.”</p>
+  </div>
+
+  <h2>Score breakdown</h2>
+  <div class="panel" id="breakdown"></div>
+
+  <h2>Verified default weights</h2>
+  <div class="panel">
+    <div class="term"><span class="k">Like · FavoriteWeight</span><span class="v">0.708</span></div>
+    <div class="term"><span class="k">Reply · ReplyWeight</span><span class="v">5.0</span></div>
+    <div class="term"><span class="k">Mutual Reply Boost · BidirectionalFollowReplyWeightBoost</span><span class="v">15.0</span></div>
+    <div class="term"><span class="k">Quote · QuoteWeight</span><span class="v">7.0</span></div>
+    <div class="term"><span class="k">Repost · RetweetWeight</span><span class="v">1.0</span></div>
+    <div class="term"><span class="k">Copy Link · ShareViaCopyLinkWeight</span><span class="v">20.0</span></div>
+    <div class="term"><span class="k">Share via DM · ShareViaDmWeight</span><span class="v">5.0</span></div>
+    <div class="term"><span class="k">Report · ReportWeight</span><span class="v">-234.0</span></div>
+    <p class="note">Mutual Reply Boost is a boost parameter passed into <code>fuse_heads</code>. On an eligible mutual-follow original post, the public code adds 15.0 to ReplyWeight, so the reply term uses 20.0. The shared arithmetic is in the public <code>xai-value-model</code> crate in this commit. Some surrounding production services still sit outside the files a creator can fully rerun locally.</p>
+    <p class="note">Official note from <code>param.rs</code>: each weight multiplies the predicted probability of that action, or a continuous value such as watch time. The weights do not multiply raw engagement counts.</p>
+  </div>
+
+  <h2>Myth Buster</h2>
+  <details class="fp" open>
+    <summary>Weights are not raw points</summary>
+    <div class="fpb">
+      <p>A like is not “worth 0.708 points” and a report is not “worth −234 points.” The model predicts how likely this reader is to like, reply, copy the link, or report. The weight scales that prediction. X’s own comment says it is incorrect to treat the −234 / 0.708 ratio as “one report cancels 468 likes,” because the weights apply to predicted probabilities, not raw counts. Report is rare, so it carries a large weight to let a small predicted probability still affect ranking.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>PostVideoWeight is not a flat +25 bonus</summary>
+    <div class="fpb">
+      <p><code>PostVideoWeight</code> defaults to 25.0 in the same file, but <code>fuse_heads</code> multiplies 25.0 by the predicted <code>post_video_score</code>. Attaching a video does not add +25 to every post. If the predicted video-related probability is near zero, the contribution is near zero. This simulator leaves that head out of the sliders so the copy-link and reply math stays easy to inspect.</p>
+    </div>
+  </details>
+  <details class="fp">
+    <summary>This is not the full For You score</summary>
+    <div class="fpb">
+      <p>The live ranker also uses dwell, clicks, follows, diversity decay, out-of-network discounts, and other heads. This page isolates the published weights named above so you can see how predicted probabilities move a simplified weighted sum.</p>
+    </div>
+  </details>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Unofficial teaching tool. Defaults verified from <a href="https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/params/param.rs" rel="noopener">xai-org/x-algorithm param.rs</a> at commit 303c941. Nothing here posts to X.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var WEIGHTS = {
+    like: 0.708,
+    reply: 5.0,
+    boost: 15.0,
+    quote: 7.0,
+    repost: 1.0,
+    copy: 20.0,
+    dm: 5.0,
+    report: -234.0
+  };
+  var HEADS = [
+    {id:"like", label:"Like", key:"FavoriteWeight"},
+    {id:"reply", label:"Reply", key:"ReplyWeight"},
+    {id:"quote", label:"Quote", key:"QuoteWeight"},
+    {id:"repost", label:"Repost", key:"RetweetWeight"},
+    {id:"copy", label:"Copy Link", key:"ShareViaCopyLinkWeight"},
+    {id:"dm", label:"Share via DM", key:"ShareViaDmWeight"},
+    {id:"report", label:"Report", key:"ReportWeight"}
+  ];
+  var PRESETS = {
+    A: {like:18, reply:1.2, quote:0.4, repost:2.0, copy:0.4, dm:0.6, report:0.04, mutual:false,
+        note:"Reader A is a casual scroller: more likes, fewer replies and copy-link shares."},
+    B: {like:8, reply:11, quote:3.5, repost:4, copy:6.5, dm:4.2, report:0.08, mutual:true,
+        note:"Reader B is a closer mutual: fewer likes, more replies and copy-link shares."}
+  };
+  var state = {preset:"A", mutual:false, p:{}};
+  var sliders = document.getElementById("sliders");
+
+  function $(id){ return document.getElementById(id); }
+  function clamp(n){ n = Number(n); if(!isFinite(n)) return 0; return Math.max(0, Math.min(50, n)); }
+  function replyWeight(){ return WEIGHTS.reply + (state.mutual ? WEIGHTS.boost : 0); }
+  function weightOf(id){ return id === "reply" ? replyWeight() : WEIGHTS[id]; }
+  function score(){
+    return HEADS.reduce(function(sum, h){ return sum + weightOf(h.id) * (state.p[h.id] / 100); }, 0);
+  }
+  function fmt(n){ return (Math.round(n * 1000) / 1000).toFixed(3); }
+
+  function renderSliders(){
+    sliders.innerHTML = HEADS.map(function(h){
+      var val = state.p[h.id];
+      return '<div class="slide"><div class="top"><label for="s-'+h.id+'">'+h.label+'</label><span class="w">'+h.key+' · '+weightOf(h.id)+'</span></div>'+
+        '<input id="s-'+h.id+'" type="range" min="0" max="50" step="0.1" value="'+val+'" aria-valuemin="0" aria-valuemax="50">'+
+        '<div class="top"><span class="muted">Predicted probability</span><strong id="v-'+h.id+'">'+val.toFixed(1)+'%</strong></div></div>';
+    }).join("");
+    HEADS.forEach(function(h){
+      $("s-"+h.id).addEventListener("input", function(){
+        state.p[h.id] = clamp(this.value);
+        state.preset = "";
+        $("presetA").setAttribute("aria-pressed","false");
+        $("presetB").setAttribute("aria-pressed","false");
+        $("presetNote").textContent = "Custom reader. Adjust any slider from 0% to 50%.";
+        update();
+      });
+    });
+  }
+
+  function update(){
+    HEADS.forEach(function(h){
+      var el = $("v-"+h.id); if(el) el.textContent = state.p[h.id].toFixed(1)+"%";
+    });
+    var s = score();
+    $("scoreNum").textContent = fmt(s);
+    $("scoreSub").textContent = state.mutual
+      ? "Mutual original post: reply uses 5.0 + 15.0 boost = 20.0."
+      : "Reply uses the base ReplyWeight of 5.0.";
+    $("copyP").textContent = state.p.copy.toFixed(1)+"%";
+    $("copyC").textContent = fmt(WEIGHTS.copy * (state.p.copy / 100));
+    $("breakdown").innerHTML = HEADS.map(function(h){
+      var term = weightOf(h.id) * (state.p[h.id] / 100);
+      return '<div class="term"><span class="k">'+h.label+' · '+weightOf(h.id)+' × '+state.p[h.id].toFixed(1)+'%</span><span class="v">'+fmt(term)+'</span></div>';
+    }).join("") + '<div class="term"><span class="k">Total</span><span class="v">'+fmt(s)+'</span></div>';
+    writeUrl();
+  }
+
+  function applyPreset(name){
+    var p = PRESETS[name];
+    state.preset = name;
+    state.mutual = p.mutual;
+    HEADS.forEach(function(h){ state.p[h.id] = p[h.id]; });
+    $("mutual").checked = state.mutual;
+    $("presetA").setAttribute("aria-pressed", name==="A"?"true":"false");
+    $("presetB").setAttribute("aria-pressed", name==="B"?"true":"false");
+    $("presetNote").textContent = p.note;
+    renderSliders();
+    update();
+  }
+
+  function writeUrl(){
+    try{
+      var q = new URLSearchParams();
+      q.set("r", state.preset || "C");
+      q.set("m", state.mutual ? "1" : "0");
+      HEADS.forEach(function(h){ q.set(h.id, String(state.p[h.id])); });
+      history.replaceState(null, "", location.pathname + "?" + q.toString());
+    }catch(e){}
+  }
+
+  function readUrl(){
+    try{
+      var q = new URLSearchParams(location.search);
+      if(!q.has("like")) return false;
+      HEADS.forEach(function(h){ state.p[h.id] = clamp(q.get(h.id)); });
+      state.mutual = q.get("m") === "1";
+      state.preset = q.get("r") === "A" || q.get("r") === "B" ? q.get("r") : "";
+      $("mutual").checked = state.mutual;
+      $("presetA").setAttribute("aria-pressed", state.preset==="A"?"true":"false");
+      $("presetB").setAttribute("aria-pressed", state.preset==="B"?"true":"false");
+      $("presetNote").textContent = state.preset && PRESETS[state.preset] ? PRESETS[state.preset].note : "Shared reader settings from this link.";
+      return true;
+    }catch(e){ return false; }
+  }
+
+  $("presetA").addEventListener("click", function(){ applyPreset("A"); });
+  $("presetB").addEventListener("click", function(){ applyPreset("B"); });
+  $("mutual").addEventListener("change", function(){
+    state.mutual = this.checked;
+    state.preset = "";
+    $("presetA").setAttribute("aria-pressed","false");
+    $("presetB").setAttribute("aria-pressed","false");
+    renderSliders();
+    update();
+  });
+  $("copyLink").addEventListener("click", function(){
+    var url = location.href;
+    var note = $("copyNote");
+    var done = function(ok){ note.textContent = ok ? "Share link copied." : "Copy failed. Press and hold the address bar to copy."; };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(false); });
+      } else done(false);
+    }catch(e){ done(false); }
+  });
+
+  if(!readUrl()) applyPreset("A");
+  else { renderSliders(); update(); }
+})();
+</script>
+</body>
+</html>
