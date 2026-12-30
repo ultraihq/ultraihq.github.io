@@ -132,6 +132,24 @@ CARDS = [
         "title": "Template and Starter Directory",
         "sub": "Search free bot setups, kits, and tools",
     },
+    {
+        "file": "approval-gate-builder.png",
+        "kicker": "FREE TOOL",
+        "title": "Approval-Gate Builder",
+        "sub": "Set spend caps and hard blocks on your phone",
+    },
+    {
+        "file": "ai-stack-splitter.png",
+        "kicker": "FREE TOOL",
+        "title": "AI Stack Splitter",
+        "sub": "Split jobs across paid and free AI plans",
+    },
+    {
+        "file": "paste-scrubber.png",
+        "kicker": "FREE TOOL",
+        "title": "Local-Only AI Paste Scrubber",
+        "sub": "Redact secrets and fix Shift-JIS CSV files",
+    },
 ]
 
 
