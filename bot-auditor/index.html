@@ -163,7 +163,7 @@
     <div class="field">
       <label for="botNames">Bot names, optional</label>
       <span class="hint">One name per line. Leave blank if the auditor bot can already see your bots.</span>
-      <textarea id="botNames" rows="4" placeholder="Reply Scout&#10;Clip Picker&#10;Money Snapshot"></textarea>
+      <textarea id="botNames" rows="6" placeholder="Reply Scout&#10;Clip Picker&#10;Money Snapshot"></textarea>
     </div>
     <fieldset>
       <legend class="legend">Checks to include</legend>
@@ -271,6 +271,10 @@
   function names(){
     return $("botNames").value.replace(/\r/g, "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
   }
+  function syncCountFromNames(){
+    var list = names();
+    if(list.length >= 1 && list.length <= 20) $("botCount").value = String(list.length);
+  }
   function selectedChecks(){
     return CHECKS.filter(function(c){ return $(c.id).checked; }).map(function(c){ return c.key; });
   }
@@ -298,10 +302,11 @@
     }).join("");
   }
   function botLine(count, list){
+    var n = list.length || count;
     if(list.length){
-      return "I run " + count + " bot" + (count === 1 ? "" : "s") + ": " + list.join(", ") + ".";
+      return "I run " + n + " bot" + (n === 1 ? "" : "s") + ": " + list.join(", ") + ".";
     }
-    return "I run " + count + " bot" + (count === 1 ? "" : "s") + ". If you cannot see them, ask me once for the names.";
+    return "I run " + n + " bot" + (n === 1 ? "" : "s") + ". If you cannot see them, ask me once for the names.";
   }
   function checkBlocks(keys, windowText){
     var n = 1;
@@ -334,11 +339,12 @@
     ].join("\n");
   }
   function settings(){
-    var count = clampCount($("botCount").value);
+    var list = names();
+    var count = list.length ? clampCount(list.length) : clampCount($("botCount").value);
     $("botCount").value = String(count);
     return {
       count: count,
-      names: names(),
+      names: list,
       hour: parseInt($("auditHour").value, 10) || 0,
       zone: $("timezone").value || detectedZone(),
       checks: selectedChecks()
@@ -369,7 +375,7 @@
       "Run a one-off bot audit for me right now.",
       "",
       botLine(s.count, s.names),
-      "My timezone is " + s.zone + ". Check today's work in that timezone, plus this week's usage if that check is on.",
+      "My timezone is " + s.zone + ". Check today's work in that timezone" + (s.checks.indexOf("usage") !== -1 ? ", and rank this week's usage eaters." : "."),
       "",
       "This is a look, not a rewrite. Use only the checks below.",
       "",
@@ -458,18 +464,26 @@
   fillHours();
   fillZones();
 
-  ["botCount","auditHour","timezone","botNames"].forEach(function(id){
+  ["botCount","auditHour","timezone"].forEach(function(id){
     $(id).addEventListener("input", render);
     $(id).addEventListener("change", render);
+  });
+  $("botNames").addEventListener("input", function(){
+    syncCountFromNames();
+    render();
+  });
+  $("botNames").addEventListener("change", function(){
+    syncCountFromNames();
+    render();
   });
   CHECKS.forEach(function(c){
     $(c.id).addEventListener("change", render);
   });
 
   $("loadExample").addEventListener("click", function(){
+    $("botNames").value = EXAMPLE_NAMES.join("\n");
     $("botCount").value = "6";
     $("auditHour").value = "2";
-    $("botNames").value = EXAMPLE_NAMES.join("\n");
     CHECKS.forEach(function(c){ $(c.id).checked = true; });
     $("formNote").textContent = "Russell's 6-bot example loaded. Both prompts are ready to copy.";
     $("routineNote").textContent = "";
