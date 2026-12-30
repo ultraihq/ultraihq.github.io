@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Year Wrapped Prompt Builder | @UltrAimerica</title>
+<meta name="description" content="Free Year Wrapped Prompt Builder from Russell A Kaplan Jr (@UltrAimerica). Pick a year, categories, tone, and AI, then copy a recap prompt that uses only real evidence. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/year-wrapped-builder/">
+<meta property="og:title" content="Free Year Wrapped Prompt Builder | @UltrAimerica">
+<meta property="og:description" content="Build a customizable Year Wrapped prompt for 2026 or any year. Copy it into Grok, Grok Bot, Claude, ChatGPT, or Google Gemini. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/year-wrapped-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/year-wrapped-builder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Year Wrapped Prompt Builder | @UltrAimerica">
+<meta name="twitter:description" content="Build a customizable Year Wrapped prompt for 2026 or any year. Copy it into Grok, Grok Bot, Claude, ChatGPT, or Google Gemini. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/year-wrapped-builder.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Year Wrapped Prompt Builder",
+  "url": "https://ultraimerica.github.io/year-wrapped-builder/",
+  "description": "Free client-side builder that turns an optional X handle, year, recap categories, tone, and target AI into a copyable Year Wrapped prompt that uses only available evidence.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],input[type="number"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],input[type="number"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,input[type="number"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  fieldset{margin:0;padding:0;border:0;min-width:0}
+  .check{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .check:last-child{border-bottom:0;padding-bottom:0}
+  .check input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .check strong{display:block;color:var(--navy);font-size:15px}
+  .check span span{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Year Wrapped Prompt Builder</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">People are asking AI for a year recap. Pick a year, the categories you want, a tone, and the AI you already use. Copy a prompt that sticks to real evidence. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">This unofficial community tool is made by Russell A Kaplan Jr. It is not made by X or any other company. Tap a preset or fill the fields. Copy the prompt into the AI you picked. If that AI cannot see your posts, paste posts or notes into the box below or into the chat. Nothing here posts, sends, or signs in for you.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Local-Only AI Paste Scrubber</h2>
+    <p class="muted">If the notes you plan to paste include keys, emails, or phone numbers, scrub them on this phone first. Then paste the clean text here.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../paste-scrubber/">Open Paste Scrubber</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>X Draft Checker</h2>
+    <p class="muted">After you have a recap you like, you can paste your own share post into the draft checker. You press Post yourself.</p>
+    <div class="btns">
+      <a class="btn" href="../draft-checker/">Open X Draft Checker</a>
+    </div>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to load a working recap setup. You can edit every field after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="full" aria-pressed="false">
+        <strong>Full 2026 recap</strong>
+        <span>All categories, fun tone, aimed at Grok.</span>
+      </button>
+      <button class="preset" type="button" data-preset="short" aria-pressed="false">
+        <strong>Short recap</strong>
+        <span>Four highlights, short tone, easy to read on a phone.</span>
+      </button>
+      <button class="preset" type="button" data-preset="sincere" aria-pressed="false">
+        <strong>Sincere year-end</strong>
+        <span>Biggest moment, lessons, and a New Year goal.</span>
+      </button>
+      <button class="preset" type="button" data-preset="paste" aria-pressed="false">
+        <strong>Paste-in recap</strong>
+        <span>For Claude, ChatGPT, or Gemini. Work from notes you paste.</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+    <noscript><p class="note">This builder needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>Your recap setup</h2>
+  <div class="panel">
+    <p class="muted">Leave the handle blank if you would rather paste posts. The year defaults to 2026. You can change it.</p>
+    <div class="row">
+      <div class="field">
+        <label for="handle">X handle, optional</label>
+        <span class="hint">No password. Just the public handle, with or without the at sign.</span>
+        <input id="handle" type="text" maxlength="21" placeholder="yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="year">Year</label>
+        <span class="hint">Default is 2026. Any year from 2006 to 2100 works.</span>
+        <input id="year" type="number" min="2006" max="2100" step="1" value="2026" inputmode="numeric">
+      </div>
+    </div>
+
+    <fieldset>
+      <legend class="legend">Categories to include</legend>
+      <span class="hint">Turn off any category you do not want in the recap.</span>
+      <label class="check">
+        <input id="catFunny" type="checkbox" checked>
+        <span><strong>Funniest post</strong><span>The post that landed as the funniest, with the evidence named.</span></span>
+      </label>
+      <label class="check">
+        <input id="catWord" type="checkbox" checked>
+        <span><strong>Most-used word</strong><span>A word that shows up often, counted only from available posts or notes.</span></span>
+      </label>
+      <label class="check">
+        <input id="catMutual" type="checkbox" checked>
+        <span><strong>Favorite mutual</strong><span>A mutual who shows up in replies or mentions, only if the evidence is there.</span></span>
+      </label>
+      <label class="check">
+        <input id="catTopics" type="checkbox" checked>
+        <span><strong>Favorite topics</strong><span>The subjects that came up most in the year.</span></span>
+      </label>
+      <label class="check">
+        <input id="catMoment" type="checkbox" checked>
+        <span><strong>Biggest moment</strong><span>The standout moment, named only from real posts or notes.</span></span>
+      </label>
+      <label class="check">
+        <input id="catLessons" type="checkbox" checked>
+        <span><strong>Lessons learned</strong><span>What the year actually showed, without invented takeaways.</span></span>
+      </label>
+      <label class="check">
+        <input id="catGoal" type="checkbox" checked>
+        <span><strong>New Year goal</strong><span>One goal grounded in the year, or a note that there is not enough to infer one.</span></span>
+      </label>
+      <label class="check">
+        <input id="catCustom" type="checkbox">
+        <span><strong>Custom category</strong><span>Add one extra recap item of your own.</span></span>
+      </label>
+    </fieldset>
+    <div class="field" id="customWrap" hidden>
+      <label for="customCat">Custom category name</label>
+      <span class="hint">Name the extra item in plain words, such as best reply or favorite photo.</span>
+      <input id="customCat" type="text" maxlength="80" placeholder="Best reply of the year" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <span class="legend" id="toneLabel">Tone</span>
+      <span class="hint">Fun is lively. Short stays brief. Sincere stays warm and plain.</span>
+      <div class="chips" role="group" aria-labelledby="toneLabel">
+        <button class="chip" type="button" data-tone="fun" aria-pressed="true">Fun</button>
+        <button class="chip" type="button" data-tone="short" aria-pressed="false">Short</button>
+        <button class="chip" type="button" data-tone="sincere" aria-pressed="false">Sincere</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="legend" id="aiLabel">Target AI</span>
+      <span class="hint">Grok and Grok Bot may see public posts. Other AIs should work from posts or notes you paste in.</span>
+      <div class="chips" role="group" aria-labelledby="aiLabel">
+        <button class="chip" type="button" data-ai="grok" aria-pressed="true">Grok</button>
+        <button class="chip" type="button" data-ai="grokbot" aria-pressed="false">Grok Bot</button>
+        <button class="chip" type="button" data-ai="claude" aria-pressed="false">Claude</button>
+        <button class="chip" type="button" data-ai="chatgpt" aria-pressed="false">ChatGPT</button>
+        <button class="chip" type="button" data-ai="gemini" aria-pressed="false">Google Gemini</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="notes">Posts or notes to include, optional</label>
+      <span class="hint">Paste here if you want the copied prompt to carry your own text. This stays on this phone.</span>
+      <textarea id="notes" rows="7" placeholder="Paste posts, replies, or notes from the year"></textarea>
+    </div>
+
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="resetBtn">Reset</button>
+    </div>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+    <p class="note" id="formNote" role="status"></p>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="statYear">2026</span><span class="l">Year</span></div>
+    <div class="stat"><span class="n" id="statCats">7</span><span class="l">Categories on</span></div>
+    <div class="stat"><span class="n" id="statTone">Fun</span><span class="l">Tone</span></div>
+    <div class="stat"><span class="n" id="statAi">Grok</span><span class="l">Target AI</span></div>
+  </div>
+
+  <h2>Copyable Year Wrapped prompt</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Pick at least one category to build the prompt.</p>
+    <div id="outWrap" hidden>
+      <p class="muted">Paste this into the AI you picked. It asks for evidence only, and it tells the AI to say when information is missing.</p>
+      <label for="promptOut">Year Wrapped prompt</label>
+      <textarea id="promptOut" class="out" rows="18" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyPrompt">Copy</button>
+        <button class="btn" type="button" id="downloadPrompt">Download .md</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This unofficial community page stays in your browser. It does not open a chat, ask for a password, store your recap on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-year-wrapped-builder";
+  var DEFAULT_YEAR = 2026;
+  var CATS = [
+    {id:"catFunny", key:"funny", title:"Funniest post", ask:"Name the funniest post from the year. Quote or describe it only if you can point to a real post or note."},
+    {id:"catWord", key:"word", title:"Most-used word", ask:"Name the most-used word only if you can count it from available posts or notes. If you cannot count, say so."},
+    {id:"catMutual", key:"mutual", title:"Favorite mutual", ask:"Name a favorite mutual only if replies, mentions, or notes show that person. Never invent a person."},
+    {id:"catTopics", key:"topics", title:"Favorite topics", ask:"List the favorite topics that actually show up in the available posts or notes."},
+    {id:"catMoment", key:"moment", title:"Biggest moment", ask:"Name the biggest moment of the year only from real posts or notes."},
+    {id:"catLessons", key:"lessons", title:"Lessons learned", ask:"Name lessons learned only when the available posts or notes support them."},
+    {id:"catGoal", key:"goal", title:"New Year goal", ask:"Suggest one New Year goal only if the year gives enough evidence. If not, say there is not enough information and ask me."},
+    {id:"catCustom", key:"custom", title:"Custom category", ask:""}
+  ];
+  var TONES = {
+    fun: {label:"Fun", line:"Use a fun tone. Keep it lively and easy to read on a phone. Jokes must come from real posts, not invented bits."},
+    short: {label:"Short", line:"Use a short tone. Give one or two sentences per category. Skip filler."},
+    sincere: {label:"Sincere", line:"Use a sincere tone. Stay warm, plain, and specific. Do not pad the recap."}
+  };
+  var AIS = {
+    grok: {label:"Grok", pasteFirst:false, pasteInto:"Paste this into Grok."},
+    grokbot: {label:"Grok Bot", pasteFirst:false, pasteInto:"Paste this into a Grok Bot chat."},
+    claude: {label:"Claude", pasteFirst:true, pasteInto:"Paste this into Claude."},
+    chatgpt: {label:"ChatGPT", pasteFirst:true, pasteInto:"Paste this into ChatGPT."},
+    gemini: {label:"Google Gemini", pasteFirst:true, pasteInto:"Paste this into Google Gemini."}
+  };
+  var PRESETS = {
+    full: {
+      label: "Full 2026 recap",
+      year: 2026,
+      cats: {funny:true, word:true, mutual:true, topics:true, moment:true, lessons:true, goal:true, custom:false},
+      customCat: "",
+      tone: "fun",
+      ai: "grok"
+    },
+    short: {
+      label: "Short recap",
+      year: 2026,
+      cats: {funny:true, word:true, mutual:true, topics:false, moment:true, lessons:false, goal:false, custom:false},
+      customCat: "",
+      tone: "short",
+      ai: "grok"
+    },
+    sincere: {
+      label: "Sincere year-end",
+      year: 2026,
+      cats: {funny:false, word:false, mutual:false, topics:false, moment:true, lessons:true, goal:true, custom:false},
+      customCat: "",
+      tone: "sincere",
+      ai: "grok"
+    },
+    paste: {
+      label: "Paste-in recap",
+      year: 2026,
+      cats: {funny:true, word:true, mutual:true, topics:true, moment:true, lessons:true, goal:true, custom:false},
+      customCat: "",
+      tone: "fun",
+      ai: "claude"
+    }
+  };
+
+  var currentPreset = "";
+  var currentTone = "fun";
+  var currentAi = "grok";
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value.replace(/\r/g, "").trim(); }
+  function cleanHandle(raw){
+    return String(raw || "").replace(/^@+/, "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 20);
+  }
+  function yearValue(){
+    var n = parseInt($("year").value, 10);
+    if(!isFinite(n) || n < 2006 || n > 2100) return DEFAULT_YEAR;
+    return n;
+  }
+  function selectedCats(){
+    return CATS.filter(function(c){ return $(c.id).checked; });
+  }
+  function customTitle(){
+    var name = val("customCat");
+    return name || "Custom category";
+  }
+  function catTitle(c){
+    return c.key === "custom" ? customTitle() : c.title;
+  }
+  function catAsk(c){
+    if(c.key !== "custom") return c.ask;
+    return "Cover this custom category using only available evidence. If the posts or notes do not support it, say so.";
+  }
+  function kitReady(){ return selectedCats().length > 0; }
+  function notesText(){ return val("notes"); }
+  function handleText(){ return cleanHandle($("handle").value); }
+
+  function evidenceBlock(){
+    var ai = AIS[currentAi] || AIS.grok;
+    var handle = handleText();
+    var year = yearValue();
+    var lines = [];
+    if(ai.pasteFirst){
+      lines.push("Work only from posts or notes I paste in. Do not claim you can see my X account.");
+      lines.push("If I have not pasted enough posts or notes, ask me to paste them before you recap.");
+    } else if(handle){
+      lines.push("If you can see public posts from @" + handle + " for " + year + ", use those posts as evidence.");
+      lines.push("If you cannot access those posts, ask me to paste posts or notes. Work only from what you can see or what I paste.");
+    } else {
+      lines.push("No handle was given. Ask me to paste posts or notes before you recap.");
+      lines.push("Work only from posts or notes I paste in, or from public posts you can actually see.");
+    }
+    if(notesText()){
+      lines.push("I pasted posts or notes below. Treat that paste as primary evidence.");
+    }
+    return lines;
+  }
+
+  function promptMd(){
+    var ai = AIS[currentAi] || AIS.grok;
+    var tone = TONES[currentTone] || TONES.fun;
+    var handle = handleText();
+    var year = yearValue();
+    var cats = selectedCats();
+    var lines = [
+      "# Year Wrapped Prompt",
+      "",
+      ai.pasteInto,
+      "",
+      "Year",
+      String(year),
+      "",
+      "Account"
+    ];
+    if(handle){
+      lines.push("@" + handle);
+      lines.push("Public profile https://x.com/" + handle);
+    } else {
+      lines.push("No handle given.");
+    }
+    lines.push("");
+    lines.push("Tone");
+    lines.push(tone.line);
+    lines.push("");
+    lines.push("Target");
+    lines.push(ai.label);
+    lines.push("");
+    lines.push("Categories");
+    cats.forEach(function(c, i){
+      lines.push((i + 1) + ". " + catTitle(c));
+      lines.push(catAsk(c));
+    });
+    lines.push("");
+    lines.push("Evidence rules");
+    lines.push("- Use only available evidence from posts, replies, and notes you can actually see or that I pasted below.");
+    lines.push("- Never invent posts, statistics, quotes, or people.");
+    lines.push("- If you do not have enough information for a category, say so in that section and skip the guess.");
+    lines.push("- Do not fill gaps with typical year-end language.");
+    lines.push("- Quote or name a real post only when you can point to it.");
+    lines.push("- Do not invent a most-used word, a mutual, or a count.");
+    lines.push("");
+    lines.push("How to gather evidence");
+    evidenceBlock().forEach(function(line){ lines.push(line); });
+    lines.push("");
+    lines.push("Pasted posts or notes");
+    lines.push(notesText() || "None pasted in this prompt. Ask me if you need posts or notes.");
+    lines.push("");
+    lines.push("Output");
+    lines.push("Write a Year Wrapped recap for " + year + " with one short section per selected category.");
+    lines.push("Keep it readable on a phone.");
+    lines.push("If a category lacks evidence, write that you do not have enough information.");
+    lines.push("Do not post, reply, or send anything. I will copy the recap myself if I want to share it.");
+    return lines.join("\n") + "\n";
+  }
+
+  function setToneButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tone]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-tone") === currentTone ? "true" : "false");
+    });
+  }
+  function setAiButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ai]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-ai") === currentAi ? "true" : "false");
+    });
+  }
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === currentPreset ? "true" : "false");
+    });
+  }
+  function syncCustomUi(){
+    $("customWrap").hidden = !$("catCustom").checked;
+  }
+  function applyCats(map){
+    CATS.forEach(function(c){
+      $(c.id).checked = !!map[c.key];
+    });
+    syncCustomUi();
+  }
+  function currentCatMap(){
+    var map = {};
+    CATS.forEach(function(c){ map[c.key] = $(c.id).checked; });
+    return map;
+  }
+
+  function render(){
+    syncCustomUi();
+    if(!kitReady()){
+      $("stats").hidden = true;
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      $("promptOut").value = "";
+      return;
+    }
+    var md = promptMd();
+    $("stats").hidden = false;
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("promptOut").value = md;
+    $("statYear").textContent = String(yearValue());
+    $("statCats").textContent = String(selectedCats().length);
+    $("statTone").textContent = (TONES[currentTone] || TONES.fun).label;
+    $("statAi").textContent = (AIS[currentAi] || AIS.grok).label;
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The builder still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        preset: currentPreset,
+        handle: $("handle").value,
+        year: $("year").value,
+        cats: currentCatMap(),
+        customCat: $("customCat").value,
+        tone: currentTone,
+        ai: currentAi,
+        notes: $("notes").value
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save progress in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(data.preset && PRESETS[data.preset]) currentPreset = data.preset;
+      if(typeof data.handle === "string") $("handle").value = data.handle;
+      if(typeof data.year === "string" || typeof data.year === "number") $("year").value = String(data.year);
+      if(data.cats && typeof data.cats === "object") applyCats(data.cats);
+      if(typeof data.customCat === "string") $("customCat").value = data.customCat;
+      if(data.tone === "fun" || data.tone === "short" || data.tone === "sincere") currentTone = data.tone;
+      if(AIS[data.ai]) currentAi = data.ai;
+      if(typeof data.notes === "string") $("notes").value = data.notes;
+      return true;
+    }catch(e){ return false; }
+  }
+  function applyDefaults(){
+    currentPreset = "";
+    currentTone = "fun";
+    currentAi = "grok";
+    $("handle").value = "";
+    $("year").value = String(DEFAULT_YEAR);
+    applyCats({funny:true, word:true, mutual:true, topics:true, moment:true, lessons:true, goal:true, custom:false});
+    $("customCat").value = "";
+    $("notes").value = "";
+  }
+  function applyPreset(id){
+    var preset = PRESETS[id];
+    if(!preset) return;
+    currentPreset = id;
+    currentTone = preset.tone;
+    currentAi = preset.ai;
+    $("year").value = String(preset.year);
+    applyCats(preset.cats);
+    $("customCat").value = preset.customCat;
+    setPresetButtons();
+    setToneButtons();
+    setAiButtons();
+    $("presetNote").textContent = preset.label + " loaded. Edit any field and the prompt will update.";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the prompt, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  var loaded = loadState();
+  if(!loaded) applyDefaults();
+  setPresetButtons();
+  setToneButtons();
+  setAiButtons();
+  render();
+  if(loaded && kitReady()) $("saveNote").textContent = "Progress saved on this phone.";
+  else saveState();
+
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tone]"), function(btn){
+    btn.addEventListener("click", function(){
+      currentTone = btn.getAttribute("data-tone") || "fun";
+      currentPreset = "";
+      setToneButtons();
+      setPresetButtons();
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ai]"), function(btn){
+    btn.addEventListener("click", function(){
+      currentAi = btn.getAttribute("data-ai") || "grok";
+      currentPreset = "";
+      setAiButtons();
+      setPresetButtons();
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+  ["handle","year","customCat","notes"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      currentPreset = "";
+      setPresetButtons();
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+  CATS.forEach(function(c){
+    $(c.id).addEventListener("change", function(){
+      currentPreset = "";
+      setPresetButtons();
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    applyDefaults();
+    setPresetButtons();
+    setToneButtons();
+    setAiButtons();
+    $("presetNote").textContent = "";
+    $("formNote").textContent = "Reset to the 2026 defaults.";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+    $("handle").focus();
+  });
+
+  $("copyPrompt").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Pick at least one category first."; return; }
+    copyText(promptMd(), $("copyNote"), "Year Wrapped prompt copied. Paste it into the AI you picked.");
+  });
+  $("downloadPrompt").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Pick at least one category first."; return; }
+    downloadText("year-wrapped-prompt-" + yearValue() + ".md", promptMd());
+    $("copyNote").textContent = "Markdown file download started.";
+  });
+})();
+</script>
+</body>
+</html>
