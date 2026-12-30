@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Claude Project Pack and CLAUDE.md Maker | @UltrAimerica</title>
+<meta name="description" content="Free Claude Project Pack and CLAUDE.md Maker from Russell A Kaplan Jr (@UltrAimerica). Build voice.md, pillars.md, hooks.md, assets.md, and a lean CLAUDE.md on your phone. Works with Claude Projects, Claude Code, and Grok Bot. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/claude-pack/">
+<meta property="og:title" content="Free Claude Project Pack and CLAUDE.md Maker | @UltrAimerica">
+<meta property="og:description" content="Fill a few fields or tap a starter preset and get a 4-file Claude pack plus a lean CLAUDE.md. Free, no sign-in, works on a phone.">
+<meta property="og:url" content="https://ultraimerica.github.io/claude-pack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Claude Project Pack and CLAUDE.md Maker | @UltrAimerica">
+<meta name="twitter:description" content="Fill a few fields or tap a starter preset and get a 4-file Claude pack plus a lean CLAUDE.md. Free, no sign-in, works on a phone.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Project Pack and CLAUDE.md Maker",
+  "url": "https://ultraimerica.github.io/claude-pack/",
+  "description": "Free client-side maker that turns a few project fields into voice.md, pillars.md, hooks.md, assets.md, and a lean CLAUDE.md for Claude Projects, Claude Code, Cursor, and Grok Bot.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"]{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"]{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-block{width:100%;white-space:normal}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .tab{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Claude Project Pack &amp; CLAUDE.md Maker</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Build a clean 4-file starter pack plus a lean CLAUDE.md in under 2 minutes. Works with Claude Projects, Claude Code, and Grok Bot. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Tap a starter preset or fill the fields yourself. The five files update as you type. Copy one file, download one file, or grab the combined bundle in one tap. On Claude.ai, paste CLAUDE.md into Project instructions and upload the four files as Project knowledge. In Claude Code, Cursor, or Grok Bot, drop CLAUDE.md in the project root.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with Claude, Grok Bot, and Cursor</p>
+    <h2>Project Memory Card Maker</h2>
+    <p class="muted">After the pack is in place, keep a short memory card beside it so a new chat still knows the project, the hard rules, and the next tap.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../memory-card/">Open Memory Card Maker</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with Claude, Grok Bot, and Cursor</p>
+    <h2>Agent Rules and Skills Trim Checker</h2>
+    <p class="muted">Paste the CLAUDE.md this page writes, or any later edit, and check whether the file stayed lean or started to repeat itself.</p>
+    <div class="btns">
+      <a class="btn" href="../rules-trim-checker/">Open Rules Trim Checker</a>
+    </div>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with Claude, Grok Bot, and Cursor</p>
+    <h2>Nightly Bot Auditor</h2>
+    <p class="muted">Once a bot is using this pack, a quiet nightly check can flag noisy runs, usage, and unverified done claims without rewriting the files unless you say yes.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../bot-auditor/">Open Nightly Bot Auditor</a>
+    </div>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to fill the form. You can edit every field after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="growth" aria-pressed="false">
+        <strong>X Growth &amp; Creator</strong>
+        <span>Voice rules, 3 content pillars, proven hook formulas, tools and links.</span>
+      </button>
+      <button class="preset" type="button" data-preset="builder" aria-pressed="false">
+        <strong>Solo Builder / Vibe Coder</strong>
+        <span>Coding style, stack, non-negotiable guardrails, and a ship checklist.</span>
+      </button>
+      <button class="preset" type="button" data-preset="research" aria-pressed="false">
+        <strong>Research &amp; Fact-Checking</strong>
+        <span>Source verification rules, output format, and citation standards.</span>
+      </button>
+      <button class="preset" type="button" data-preset="russell" aria-pressed="false">
+        <strong>Russell's Phone-Only Example</strong>
+        <span>A clean public example of the @UltrAimerica phone-only workflow.</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+  </div>
+
+  <h2>Project fields</h2>
+  <div class="panel">
+    <div class="field">
+      <label for="fName">Project or account name</label>
+      <span class="hint">The name Claude, Grok Bot, or Cursor should keep in view.</span>
+      <input id="fName" type="text" maxlength="120" placeholder="X Growth desk" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fAudience">Audience and goal</label>
+      <span class="hint">Who this is for, and what done looks like.</span>
+      <textarea id="fAudience" rows="3" placeholder="Creators who want clearer posts and a weekly rhythm they can run from a phone."></textarea>
+    </div>
+    <div class="field">
+      <label for="fVoice">Voice rules and banned words</label>
+      <span class="hint">How to sound, and the words or habits to skip.</span>
+      <textarea id="fVoice" rows="4" placeholder="Write like a person talking to one reader. Banned: delve, leverage, unlock, game-changer."></textarea>
+    </div>
+    <div class="field">
+      <label for="fPillars">3 core pillars or priorities</label>
+      <span class="hint">One pillar per line. Three is enough.</span>
+      <textarea id="fPillars" rows="4" placeholder="1. One useful lesson from real work&#10;2. A specific before-and-after&#10;3. A tool or checklist people can use today"></textarea>
+    </div>
+    <div class="field">
+      <label for="fAssets">Key tools, links, and assets</label>
+      <span class="hint">The files, pages, and tools the next session should open first. No private secrets.</span>
+      <textarea id="fAssets" rows="4" placeholder="Profile URL, draft checker, hook bank, weekly calendar."></textarea>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="clearPack">Clear</button>
+    </div>
+    <p class="note" id="formNote" role="status"></p>
+    <noscript><p class="note">This maker needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="fileCount">5</span><span class="l">Files ready</span></div>
+    <div class="stat"><span class="n" id="wordCount">0</span><span class="l">Pack words</span></div>
+    <div class="stat"><span class="n" id="filledCount">0</span><span class="l">Fields filled</span></div>
+    <div class="stat"><span class="n" id="claudeLines">0</span><span class="l">CLAUDE.md lines</span></div>
+  </div>
+
+  <h2>Downloadable pack</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Tap a preset or fill a field to build the five files.</p>
+    <div id="outWrap" hidden>
+      <div class="tabs" role="tablist" aria-label="Pack files">
+        <button class="tab" type="button" role="tab" id="tab-voice" data-file="voice" aria-controls="fileOut" aria-selected="true">voice.md</button>
+        <button class="tab" type="button" role="tab" id="tab-pillars" data-file="pillars" aria-controls="fileOut" aria-selected="false">pillars.md</button>
+        <button class="tab" type="button" role="tab" id="tab-hooks" data-file="hooks" aria-controls="fileOut" aria-selected="false">hooks.md</button>
+        <button class="tab" type="button" role="tab" id="tab-assets" data-file="assets" aria-controls="fileOut" aria-selected="false">assets.md</button>
+        <button class="tab" type="button" role="tab" id="tab-claude" data-file="claude" aria-controls="fileOut" aria-selected="false">CLAUDE.md</button>
+      </div>
+      <label for="fileOut" id="fileLabel">voice.md</label>
+      <textarea id="fileOut" class="out" rows="16" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyFile">Copy</button>
+        <button class="btn" type="button" id="downloadFile">Download .md</button>
+      </div>
+      <div class="btns">
+        <button class="btn btn-red btn-block" type="button" id="downloadAll">Download All<br>(Combined Bundle .md)</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your pack on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week — follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var FIELDS = [
+    {id:"fName", title:"Project or account name"},
+    {id:"fAudience", title:"Audience and goal"},
+    {id:"fVoice", title:"Voice rules and banned words"},
+    {id:"fPillars", title:"3 core pillars or priorities"},
+    {id:"fAssets", title:"Key tools, links, and assets"}
+  ];
+  var FILES = [
+    {id:"voice", name:"voice.md"},
+    {id:"pillars", name:"pillars.md"},
+    {id:"hooks", name:"hooks.md"},
+    {id:"assets", name:"assets.md"},
+    {id:"claude", name:"CLAUDE.md"}
+  ];
+  var PRESETS = {
+    growth: {
+      label: "X Growth & Creator",
+      fName: "X Growth desk",
+      fAudience: "Creators and operators who want clearer X posts, tighter first lines, and a weekly content rhythm they can run from a phone. Done looks like a draft that sounds like the account and can be checked before anyone presses Post.",
+      fVoice: "Write like a person talking to one reader.\nShort first line. One idea per post.\nPlain words. Specific nouns. No stock AI filler.\nBanned words: delve, leverage, unlock, game-changer, in today's landscape, it's important to note, passionate, synergy.\nNo ALL-CAPS shouting. No colon in the first line unless it is a URL.\nNever invent a result, quote, or follower count.",
+      fPillars: "1. One useful lesson from real work\n2. A specific before-and-after\n3. A tool, checklist, or template people can use today",
+      fAssets: "X profile URL\nDraft or anti-slop checker\nHook bank\nWeekly content calendar\n3 posts that already sounded like this account",
+      hooks: [
+        "The first line names the reader and the cost of ignoring the lesson.",
+        "Open with a before-and-after in one sentence, then the one change that caused it.",
+        "Start with a number, a time, or a named tool, then the useful part.",
+        "Ask the question the reader already has, then answer it in the next line.",
+        "Show the checklist first. Explain only what the checklist cannot say.",
+        "Name the common mistake, then the smaller move that replaces it."
+      ]
+    },
+    builder: {
+      label: "Solo Builder / Vibe Coder",
+      fName: "Pocket builder",
+      fAudience: "A solo builder shipping small public tools from a laptop or phone, with a model helping on the next tap. Done looks like a working page, a check at 390px, and a shareable link.",
+      fVoice: "Plain names. Small diffs. One job per file or screen.\nSay what changed, why, and how it was checked.\nPrefer the existing design system over a new look.\nBanned habits: vague done with no proof, giant rewrites, adding a sign-in wall nobody asked for, stock filler like leverage or seamless.\nIf two options both work, pick the one a stranger can use on a phone in under a minute.",
+      fPillars: "1. Coding style and stack that stay small enough to reread\n2. Non-negotiable guardrails the next session must not cross\n3. Ship checklist: phone width, real tap path, public link",
+      fAssets: "Repo URL\nLive preview URL\nCurrent task or issue note\nPhone screenshot of the last ship\nStack: single HTML page, GitHub Pages, no login and no backend unless asked",
+      hooks: [
+        "Restate the ask in one sentence, then name the one screen that must work.",
+        "List the files you will touch before you edit any of them.",
+        "If a check is missing, say what you could not verify.",
+        "Ship the smallest change that makes the next tap obvious.",
+        "When a page fails at 390px, fix overflow before adding features.",
+        "End with the exact next tap, not a long roadmap."
+      ]
+    },
+    research: {
+      label: "Research & Fact-Checking",
+      fName: "Fact desk",
+      fAudience: "Readers who need a claim checked against a named source before anyone repeats it. Done looks like a short verdict, the source, and a clear note when evidence is missing.",
+      fVoice: "Lead with the claim, then the source, then the verdict.\nSeparate what a source says from what you infer.\nIf a source is missing, say so. Do not fill gaps with guesses.\nBanned: studies show with no study, invented quotes, unsourced numbers, and confident language that hides uncertainty.\nKeep the write-up short enough to scan on a phone.",
+      fPillars: "1. Source verification rules: named source, date, and what it actually says\n2. Output format: claim, evidence, verdict, and remaining doubt\n3. Citation standards: link or title, author or org, and the line you used",
+      fAssets: "Primary source list\nOfficial docs or filings\nSearch notes with dates\nQuote log with page or timestamp\nA reject pile for claims that failed the check",
+      hooks: [
+        "State the claim in the first line, then whether it holds.",
+        "Name the source before you summarize it.",
+        "If two sources disagree, show both and stop short of a fake consensus.",
+        "Mark every number with where it came from.",
+        "When evidence is thin, say what would change the verdict.",
+        "Close with the one citation a reader can open next."
+      ]
+    },
+    russell: {
+      label: "Russell's Phone-Only Example",
+      fName: "UltrAimerica free tools hub (@UltrAimerica)",
+      fAudience: "People who want free, phone-ready tools, Grok Bot templates, and a 10-week X growth guide they can open with no sign-in wall. Done looks like a public page that works at 390px and a link anyone can share.",
+      fVoice: "Plain words. Short enough to read on a phone.\nOne job per page. If it does not work at 390px, it is not done.\nNo private secrets. No stock AI filler.\nShow the work: a real page, a count, or a screenshot beats a claim.\nKeep every public page free, with no sign-in wall.",
+      fPillars: "1. Free web tools anyone can open on a phone\n2. Free Grok Bot templates you can copy and open yourself\n3. The public 10-week X growth article from @UltrAimerica",
+      fAssets: "Hub: https://ultraimerica.github.io/\nX: https://x.com/UltrAimerica\n10-week article: https://x.com/UltrAimerica/status/2133673430000283852\nTools: iPhone, Grok Bot, Grok Build, GitHub Pages\nRelated pages: /memory-card/, /rules-trim-checker/, /bot-auditor/",
+      hooks: [
+        "Open with the free tool and the one job it does on a phone.",
+        "Name the 390px check before you call a page done.",
+        "Point to the public hub link instead of a private note.",
+        "Keep the first line short enough to read without scrolling.",
+        "If a template is mentioned, say what the person can do with it on a phone.",
+        "Close with the next public page to open, not a long pitch."
+      ]
+    }
+  };
+
+  var currentPreset = "";
+  var currentFile = "voice";
+  var pack = {voice:"", pillars:"", hooks:"", assets:"", claude:""};
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value.replace(/\r/g, "").trim(); }
+  function orMissing(text){ return text || "Not filled yet."; }
+  function words(text){
+    var m = text.trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function lines(text){
+    if(!text) return 0;
+    return text.replace(/\r/g, "").split("\n").length;
+  }
+  function filled(){
+    return FIELDS.filter(function(f){ return val(f.id); }).length;
+  }
+  function pillarList(){
+    var raw = val("fPillars");
+    if(!raw) return ["Not filled yet."];
+    return raw.split("\n").map(function(line){
+      return line.replace(/^\s*\d+[\).\-\:]\s*/, "").trim();
+    }).filter(Boolean);
+  }
+  function numbered(items){
+    return items.map(function(item, i){ return (i + 1) + ". " + item; }).join("\n");
+  }
+  function hookLines(){
+    var preset = PRESETS[currentPreset];
+    if(preset && preset.hooks) return preset.hooks;
+    var pillars = pillarList();
+    return [
+      "Open with the reader and the job this project is for.",
+      "Name pillar 1 in the first line: " + (pillars[0] || "Not filled yet.") + ".",
+      "Use pillar 2 as a before-and-after: " + (pillars[1] || "Not filled yet.") + ".",
+      "Turn pillar 3 into a checklist or next tap: " + (pillars[2] || "Not filled yet.") + ".",
+      "If a fact is missing, ask before you invent it.",
+      "Close with one concrete next step."
+    ];
+  }
+
+  function voiceMd(){
+    return [
+      "# Voice",
+      "",
+      "Project: " + orMissing(val("fName")),
+      "Audience and goal: " + orMissing(val("fAudience")),
+      "",
+      "## Voice rules and banned words",
+      orMissing(val("fVoice")),
+      "",
+      "## How to use this file",
+      "Read this before you draft anything. Match the voice. Skip every banned word or habit. If a later message conflicts with these rules, follow this file and ask before you guess."
+    ].join("\n") + "\n";
+  }
+  function pillarsMd(){
+    return [
+      "# Pillars",
+      "",
+      "Project: " + orMissing(val("fName")),
+      "Audience and goal: " + orMissing(val("fAudience")),
+      "",
+      "## Core pillars or priorities",
+      numbered(pillarList()),
+      "",
+      "## How to use this file",
+      "Stay inside these pillars. If a request sits outside them, say so and ask whether to park it or add a new pillar."
+    ].join("\n") + "\n";
+  }
+  function hooksMd(){
+    return [
+      "# Hooks",
+      "",
+      "Project: " + orMissing(val("fName")),
+      "Audience and goal: " + orMissing(val("fAudience")),
+      "",
+      "## Hook formulas",
+      numbered(hookLines()),
+      "",
+      "## Pillars these hooks should serve",
+      numbered(pillarList()),
+      "",
+      "## How to use this file",
+      "Use one formula at a time. Keep the first line specific. Do not invent proof, quotes, or numbers."
+    ].join("\n") + "\n";
+  }
+  function assetsMd(){
+    return [
+      "# Assets",
+      "",
+      "Project: " + orMissing(val("fName")),
+      "",
+      "## Key tools, links, and assets",
+      orMissing(val("fAssets")),
+      "",
+      "## How to use this file",
+      "Open these first. Do not invent missing links, keys, or private details. If a needed asset is not listed, ask."
+    ].join("\n") + "\n";
+  }
+  function claudeMd(){
+    var pillars = pillarList();
+    return [
+      "# " + orMissing(val("fName")),
+      "",
+      "Audience and goal: " + orMissing(val("fAudience")),
+      "",
+      "Read voice.md, pillars.md, hooks.md, and assets.md when those files are present. This CLAUDE.md is the lean combined file for Claude Code, Cursor, and Grok Bot.",
+      "",
+      "## Voice",
+      orMissing(val("fVoice")),
+      "",
+      "## Pillars",
+      numbered(pillars),
+      "",
+      "## Hooks",
+      numbered(hookLines().slice(0, 4)),
+      "",
+      "## Assets",
+      orMissing(val("fAssets")),
+      "",
+      "## Rules",
+      "- Do not invent missing facts, links, quotes, or numbers.",
+      "- Keep replies short enough to read on a phone.",
+      "- If a field says Not filled yet, ask before you guess.",
+      "- Follow the voice rules even if a later message conflicts."
+    ].join("\n") + "\n";
+  }
+  function bundleMd(){
+    return [
+      "# Claude Project Pack",
+      "",
+      "Project: " + orMissing(val("fName")),
+      "",
+      "----- voice.md -----",
+      "",
+      pack.voice.trim(),
+      "",
+      "----- pillars.md -----",
+      "",
+      pack.pillars.trim(),
+      "",
+      "----- hooks.md -----",
+      "",
+      pack.hooks.trim(),
+      "",
+      "----- assets.md -----",
+      "",
+      pack.assets.trim(),
+      "",
+      "----- CLAUDE.md -----",
+      "",
+      pack.claude.trim(),
+      ""
+    ].join("\n");
+  }
+
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === currentPreset ? "true" : "false");
+    });
+  }
+  function setTabs(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(btn){
+      var on = btn.getAttribute("data-file") === currentFile;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var file = FILES.filter(function(f){ return f.id === currentFile; })[0];
+    $("fileLabel").textContent = file ? file.name : "voice.md";
+    $("fileOut").value = pack[currentFile] || "";
+  }
+
+  function render(){
+    var n = filled();
+    if(!n){
+      $("stats").hidden = true;
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      pack = {voice:"", pillars:"", hooks:"", assets:"", claude:""};
+      $("fileOut").value = "";
+      return;
+    }
+    pack.voice = voiceMd();
+    pack.pillars = pillarsMd();
+    pack.hooks = hooksMd();
+    pack.assets = assetsMd();
+    pack.claude = claudeMd();
+    var all = bundleMd();
+    $("stats").hidden = false;
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("fileCount").textContent = "5";
+    $("wordCount").textContent = String(words(all));
+    $("filledCount").textContent = n + " of 5";
+    $("claudeLines").textContent = String(lines(pack.claude));
+    setTabs();
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the file, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function slugName(){
+    var raw = val("fName") || "claude-pack";
+    return raw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "claude-pack";
+  }
+
+  FIELDS.forEach(function(f){
+    $(f.id).addEventListener("input", function(){
+      $("formNote").textContent = "";
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-preset");
+      var preset = PRESETS[id];
+      if(!preset) return;
+      currentPreset = id;
+      FIELDS.forEach(function(f){ $(f.id).value = preset[f.id] || ""; });
+      setPresetButtons();
+      $("presetNote").textContent = preset.label + " loaded. Edit any field and the five files will update.";
+      $("formNote").textContent = "";
+      $("copyNote").textContent = "";
+      currentFile = "voice";
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(btn){
+    btn.addEventListener("click", function(){
+      currentFile = btn.getAttribute("data-file") || "voice";
+      $("copyNote").textContent = "";
+      setTabs();
+    });
+  });
+
+  $("clearPack").addEventListener("click", function(){
+    FIELDS.forEach(function(f){ $(f.id).value = ""; });
+    currentPreset = "";
+    currentFile = "voice";
+    setPresetButtons();
+    $("presetNote").textContent = "";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    render();
+    $("fName").focus();
+  });
+
+  $("copyFile").addEventListener("click", function(){
+    if(!filled()){ $("copyNote").textContent = "Tap a preset or fill a field first."; return; }
+    var file = FILES.filter(function(f){ return f.id === currentFile; })[0];
+    copyText(pack[currentFile], $("copyNote"), (file ? file.name : "File") + " copied.");
+  });
+
+  $("downloadFile").addEventListener("click", function(){
+    if(!filled()){ $("copyNote").textContent = "Tap a preset or fill a field first."; return; }
+    var file = FILES.filter(function(f){ return f.id === currentFile; })[0];
+    downloadText(file ? file.name : "voice.md", pack[currentFile]);
+    $("copyNote").textContent = (file ? file.name : "File") + " download started.";
+  });
+
+  $("downloadAll").addEventListener("click", function(){
+    if(!filled()){ $("copyNote").textContent = "Tap a preset or fill a field first."; return; }
+    downloadText(slugName() + "-claude-pack.md", bundleMd());
+    $("copyNote").textContent = "Combined bundle download started.";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
