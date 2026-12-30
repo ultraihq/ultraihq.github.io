@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Cross-Platform Bot and Gem Builder | @UltrAimerica</title>
+<meta name="description" content="Free Cross-Platform Bot and Gem Builder from Russell A Kaplan Jr (@UltrAimerica). Define one bot setup on your phone and copy paste-ready files for Grok Bot, Claude Projects, ChatGPT Custom GPT, and Google Gemini Gems. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/bot-builder/">
+<meta property="og:title" content="Free Cross-Platform Bot and Gem Builder | @UltrAimerica">
+<meta property="og:description" content="Define one bot setup and get four paste-ready outputs for Grok Bot, Claude Projects, ChatGPT Custom GPT, and Google Gemini Gems. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/bot-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/bot-builder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Cross-Platform Bot and Gem Builder | @UltrAimerica">
+<meta name="twitter:description" content="Define one bot setup and get four paste-ready outputs for Grok Bot, Claude Projects, ChatGPT Custom GPT, and Google Gemini Gems. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/bot-builder.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cross-Platform Bot and Gem Builder",
+  "url": "https://ultraimerica.github.io/bot-builder/",
+  "description": "Free client-side builder that turns one bot setup into paste-ready files for Grok Bot, Claude Projects, ChatGPT Custom GPT, and Google Gemini Gems.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-block{width:100%;white-space:normal}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .tab{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Cross-Platform Bot and Gem Builder</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Define one bot setup on your phone and get four paste-ready outputs for Grok Bot, Claude Projects, ChatGPT Custom GPT, and Google Gemini Gems. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Tap a starter preset or fill the six fields yourself. The four outputs update as you type. Copy or download the file you need, then paste it into the app you already use. Nothing here posts, sends, or spends for you. You tap yes yourself.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>First 14 Days Starter</h2>
+    <p class="muted">If this is your first bot, run one job for 14 days. Then come back here and copy the same setup into another AI app if you need a backup.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../first-14-days/">Open First 14 Days Starter</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>AI Tool Backup Checklist</h2>
+    <p class="muted">After you paste a setup, name a backup tool for that bot. If one app disappears, you still have a plan you can test on your phone.</p>
+    <div class="btns">
+      <a class="btn" href="../ai-backup-checklist/">Open AI Tool Backup Checklist</a>
+    </div>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Claude Project Pack Maker</h2>
+    <p class="muted">Use this builder for one bot job. Use the Claude pack when you also need voice, pillars, hooks, assets, and a lean CLAUDE.md.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../claude-pack/">Open Claude Project Pack Maker</a>
+    </div>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to load a working example. You can edit every field after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="research" aria-pressed="false">
+        <strong>Daily Research Brief</strong>
+        <span>A short morning brief of the sources you named. Quiet when nothing changed.</span>
+      </button>
+      <button class="preset" type="button" data-preset="inbox" aria-pressed="false">
+        <strong>Inbox Triage</strong>
+        <span>A short list of what needs your tap. Nothing sends without your yes.</span>
+      </button>
+      <button class="preset" type="button" data-preset="price" aria-pressed="false">
+        <strong>Price and Renewal Watch</strong>
+        <span>Watch prices and renewals. Read-only. Never moves money.</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+    <noscript><p class="note">This builder needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>One bot setup</h2>
+  <div class="panel">
+    <p class="muted">Keep this to one bot, one job, and one trigger. The four outputs stay paste-ready while you edit.</p>
+    <div class="field">
+      <label for="botName">Bot name</label>
+      <span class="hint">A short name you can say out loud on your phone.</span>
+      <input id="botName" type="text" maxlength="60" placeholder="Morning Brief" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="job">Single job</label>
+      <span class="hint">One sentence. If it needs a second job, that is a second bot.</span>
+      <textarea id="job" rows="3" placeholder="Send a short morning brief of the sources I named."></textarea>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="triggerKind">Schedule or trigger</label>
+        <span class="hint">Pick a clock time, or describe the event that starts the job.</span>
+        <select id="triggerKind">
+          <option value="daily">Every day at a clock time</option>
+          <option value="weekdays">Weekdays at a clock time</option>
+          <option value="event">When a named event happens</option>
+        </select>
+      </div>
+      <div class="field" id="hourWrap">
+        <label for="routineTime">Clock time</label>
+        <span class="hint">One time for the one scheduled run.</span>
+        <select id="routineTime"></select>
+      </div>
+    </div>
+    <div class="field" id="eventWrap" hidden>
+      <label for="eventTrigger">Event that starts the job</label>
+      <span class="hint">Name the event in plain words, such as a new inbox item or a price change.</span>
+      <input id="eventTrigger" type="text" maxlength="120" placeholder="When a watched price drops" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="quietRule">Quiet rule</label>
+      <span class="hint">When the bot stays quiet, including nights and days with no change.</span>
+      <textarea id="quietRule" rows="3" placeholder="Stay quiet from 9 PM to 7 AM. If nothing changed, stay quiet."></textarea>
+    </div>
+    <div class="field">
+      <label for="approval">Approval boundary</label>
+      <span class="hint">The tap the bot must wait for before it sends, posts, buys, or spends.</span>
+      <textarea id="approval" rows="3" placeholder="Never send, post, buy, or spend unless I tap yes."></textarea>
+    </div>
+    <div class="field">
+      <label for="sharedNotes">Shared notes context</label>
+      <span class="hint">The notes every later chat or bot should read first.</span>
+      <textarea id="sharedNotes" rows="4" placeholder="I run this from my phone. Keep every note short enough to read on a phone. Do not invent missing facts."></textarea>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="clearKit">Clear setup</button>
+    </div>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+    <p class="note" id="formNote" role="status"></p>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="fileCount">4</span><span class="l">Outputs ready</span></div>
+    <div class="stat"><span class="n" id="wordCount">0</span><span class="l">Setup words</span></div>
+    <div class="stat"><span class="n" id="presetStat">-</span><span class="l">Starter</span></div>
+    <div class="stat"><span class="n" id="triggerStat">-</span><span class="l">Trigger</span></div>
+  </div>
+
+  <h2>Four paste-ready outputs</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Tap a starter preset or fill the bot name and single job to build the four outputs.</p>
+    <div id="outWrap" hidden>
+      <div class="tabs" role="tablist" aria-label="Platform outputs">
+        <button class="tab" type="button" role="tab" id="tab-grok" data-platform="grok" aria-controls="fileOut" aria-selected="true">Grok Bot</button>
+        <button class="tab" type="button" role="tab" id="tab-claude" data-platform="claude" aria-controls="fileOut" aria-selected="false">Claude Projects</button>
+        <button class="tab" type="button" role="tab" id="tab-gpt" data-platform="gpt" aria-controls="fileOut" aria-selected="false">ChatGPT Custom GPT</button>
+        <button class="tab" type="button" role="tab" id="tab-gemini" data-platform="gemini" aria-controls="fileOut" aria-selected="false">Google Gemini Gems</button>
+      </div>
+      <div class="tabs" id="grokFiles" role="tablist" aria-label="Grok Bot files">
+        <button class="tab" type="button" role="tab" id="tab-setup" data-file="setup" aria-controls="fileOut" aria-selected="true">BOT-SETUP.md</button>
+        <button class="tab" type="button" role="tab" id="tab-routine" data-file="routine" aria-controls="fileOut" aria-selected="false">Routine prompt</button>
+      </div>
+      <label for="fileOut" id="fileLabel">BOT-SETUP.md</label>
+      <textarea id="fileOut" class="out" rows="16" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyFile">Copy</button>
+        <button class="btn" type="button" id="downloadFile">Download .md</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your setup on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-bot-builder";
+  var DEFAULT_QUIET = "Stay quiet from 9 PM to 7 AM. If nothing changed, stay quiet.";
+  var DEFAULT_APPROVAL = "Never send, post, buy, or spend unless I tap yes.";
+  var DEFAULT_NOTES = "I run this from my phone. Keep every note short enough to read on a phone. If a fact is missing, say so. Do not invent it.";
+  var PRESETS = {
+    research: {
+      label: "Daily Research Brief",
+      short: "Research",
+      botName: "Morning Brief",
+      job: "Send a short morning brief of the sources I named, with the source named on each item.",
+      triggerKind: "daily",
+      hour: 7,
+      eventTrigger: "",
+      quiet: "Stay quiet from 9 PM to 7 AM. If nothing new landed, stay quiet.",
+      approval: "Never send, post, buy, or spend unless I tap yes. I read the brief myself.",
+      notes: "I run this from my phone. Keep the brief short enough to read on a phone. Name the source. If a fact is missing, say so."
+    },
+    inbox: {
+      label: "Inbox Triage",
+      short: "Inbox",
+      botName: "Inbox Desk",
+      job: "Triage the inbox I point you at and send one short list of what needs my tap.",
+      triggerKind: "weekdays",
+      hour: 8,
+      eventTrigger: "",
+      quiet: "Stay quiet from 8 PM to 8 AM. If nothing needs a decision, stay quiet.",
+      approval: "Never send, post, buy, or spend unless I tap yes. You may prepare a note. I decide.",
+      notes: "I run this from my phone. Keep the triage list short. Do not send a reply. Wait for my tap."
+    },
+    price: {
+      label: "Price and Renewal Watch",
+      short: "Price watch",
+      botName: "Price Watch",
+      job: "Watch the prices and renewals I named, and message me only when a real change needs my tap.",
+      triggerKind: "daily",
+      hour: 9,
+      eventTrigger: "",
+      quiet: "Stay quiet from 9 PM to 8 AM. If no price or renewal changed, stay quiet.",
+      approval: "Never send, post, buy, or spend unless I tap yes. This job is read-only. Never move money.",
+      notes: "I run this from my phone. This watch is read-only. Never pay a bill, buy an item, or move money."
+    }
+  };
+
+  var currentPreset = "";
+  var currentPlatform = "grok";
+  var currentFile = "setup";
+  var pack = {setup:"", routine:"", claude:"", gpt:"", gemini:""};
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value.replace(/\r/g, "").trim(); }
+  function words(text){
+    var m = String(text).trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function hourLabel(h){
+    var suffix = h < 12 ? "AM" : "PM";
+    var twelve = h % 12;
+    if(twelve === 0) twelve = 12;
+    return twelve + " " + suffix;
+  }
+  function fillHours(){
+    var sel = $("routineTime");
+    var html = "";
+    for(var h=0; h<24; h++){
+      html += '<option value="' + h + '"' + (h === 7 ? " selected" : "") + ">" + hourLabel(h) + "</option>";
+    }
+    sel.innerHTML = html;
+  }
+  function routineHour(){
+    var h = parseInt($("routineTime").value, 10);
+    if(!isFinite(h) || h < 0 || h > 23) return 7;
+    return h;
+  }
+  function triggerKind(){
+    var k = $("triggerKind").value;
+    if(k === "weekdays" || k === "event") return k;
+    return "daily";
+  }
+  function triggerText(){
+    var kind = triggerKind();
+    if(kind === "event"){
+      return val("eventTrigger") || "When the named event happens";
+    }
+    var when = kind === "weekdays" ? "Every weekday at " : "Every day at ";
+    return when + hourLabel(routineHour());
+  }
+  function triggerShort(){
+    var kind = triggerKind();
+    if(kind === "event") return "Event";
+    if(kind === "weekdays") return hourLabel(routineHour()).replace(" ", "");
+    return hourLabel(routineHour()).replace(" ", "");
+  }
+  function botLabel(){ return val("botName") || "Bot 1"; }
+  function jobText(){ return val("job") || "Do the one job I named, and stay quiet otherwise."; }
+  function quietText(){ return val("quietRule") || DEFAULT_QUIET; }
+  function approvalText(){ return val("approval") || DEFAULT_APPROVAL; }
+  function notesText(){ return val("sharedNotes") || DEFAULT_NOTES; }
+  function kitReady(){ return !!(val("botName") || val("job") || currentPreset); }
+
+  function setupMd(){
+    return [
+      "# BOT-SETUP",
+      "",
+      "Paste this into a new Grok Bot on your phone.",
+      "",
+      "You are " + botLabel() + ".",
+      "",
+      "Your one job",
+      jobText(),
+      "",
+      "Schedule or trigger",
+      triggerText() + ". Stay quiet if nothing changed.",
+      "",
+      "Quiet rule",
+      quietText(),
+      "",
+      "Approval boundary",
+      approvalText(),
+      "",
+      "Shared notes",
+      notesText(),
+      "",
+      "Rules",
+      "- One bot, one job, one trigger.",
+      "- Read the shared notes first if they are present.",
+      "- Keep every note short enough to read on a phone.",
+      "- If a fact is missing, say so. Do not invent it.",
+      "- Do not add a second job.",
+      "- Do not post, reply, buy, send, or spend for me. Wait for my tap."
+    ].join("\n") + "\n";
+  }
+  function routineMd(){
+    return [
+      "# ROUTINE-PROMPT",
+      "",
+      "Paste this as the scheduled or triggered routine for " + botLabel() + " in Grok Bot.",
+      "",
+      "Run this one job now.",
+      "",
+      "Bot name",
+      botLabel(),
+      "",
+      "One job",
+      jobText(),
+      "",
+      "Schedule or trigger",
+      triggerText(),
+      "",
+      "Quiet rule",
+      quietText(),
+      "",
+      "Approval boundary",
+      approvalText(),
+      "",
+      "Shared notes",
+      notesText(),
+      "",
+      "If nothing changed, stay quiet. Do not send a filler ping.",
+      "Do not post, reply, buy, send, or spend for me. Wait for my tap.",
+      "Keep the note short enough to read on a phone."
+    ].join("\n") + "\n";
+  }
+  function claudeMd(){
+    return [
+      "# PROJECT INSTRUCTIONS",
+      "",
+      "Paste this into Claude Project instructions.",
+      "",
+      "You are " + botLabel() + ".",
+      "",
+      "Your one job",
+      jobText(),
+      "",
+      "Schedule or trigger",
+      triggerText() + ". If this chat is not that run, wait for me to ask.",
+      "",
+      "Quiet rule",
+      quietText(),
+      "",
+      "Approval boundary",
+      approvalText(),
+      "",
+      "Shared notes",
+      notesText(),
+      "",
+      "Rules",
+      "- One job only.",
+      "- Keep every reply short enough to read on a phone.",
+      "- If a fact is missing, say so. Do not invent it.",
+      "- Do not post, reply, buy, send, or spend for me. Wait for my tap."
+    ].join("\n") + "\n";
+  }
+  function gptMd(){
+    return [
+      "# CUSTOM GPT INSTRUCTIONS",
+      "",
+      "Paste the Instructions block into a ChatGPT Custom GPT. Then add the Conversation Starters.",
+      "",
+      "## Instructions",
+      "",
+      "You are " + botLabel() + ".",
+      "",
+      "Your one job",
+      jobText(),
+      "",
+      "Schedule or trigger",
+      triggerText() + ". In this chat, wait until I ask or until I paste a new item for this job.",
+      "",
+      "Quiet rule",
+      quietText(),
+      "",
+      "Approval boundary",
+      approvalText(),
+      "",
+      "Shared notes",
+      notesText(),
+      "",
+      "Rules",
+      "- One job only.",
+      "- Keep every reply short enough to read on a phone.",
+      "- If a fact is missing, say so. Do not invent it.",
+      "- Do not post, reply, buy, send, or spend for me. Wait for my tap.",
+      "",
+      "## Conversation Starters",
+      "",
+      "1. Run the one job for " + botLabel() + " now.",
+      "2. What changed since the last run.",
+      "3. Stay quiet unless something needs my tap.",
+      "4. Read the shared notes, then wait for my next ask."
+    ].join("\n") + "\n";
+  }
+  function geminiMd(){
+    return [
+      "# GEM INSTRUCTIONS",
+      "",
+      "Paste this into Google Gemini Gem instructions.",
+      "",
+      "You are " + botLabel() + ".",
+      "",
+      "Your one job",
+      jobText(),
+      "",
+      "Schedule or trigger",
+      triggerText() + ". In this Gem, wait until I ask or until I paste a new item for this job.",
+      "",
+      "Quiet rule",
+      quietText(),
+      "",
+      "Approval boundary",
+      approvalText(),
+      "",
+      "Shared notes",
+      notesText(),
+      "",
+      "Rules",
+      "- One job only.",
+      "- Keep every reply short enough to read on a phone.",
+      "- If a fact is missing, say so. Do not invent it.",
+      "- Do not post, reply, buy, send, or spend for me. Wait for my tap."
+    ].join("\n") + "\n";
+  }
+
+  function currentOutput(){
+    if(currentPlatform === "grok") return currentFile === "routine" ? pack.routine : pack.setup;
+    if(currentPlatform === "claude") return pack.claude;
+    if(currentPlatform === "gpt") return pack.gpt;
+    return pack.gemini;
+  }
+  function currentFileName(){
+    if(currentPlatform === "grok") return currentFile === "routine" ? "ROUTINE-PROMPT.md" : "BOT-SETUP.md";
+    if(currentPlatform === "claude") return "CLAUDE-PROJECT-INSTRUCTIONS.md";
+    if(currentPlatform === "gpt") return "CHATGPT-GPT-INSTRUCTIONS.md";
+    return "GEMINI-GEM-INSTRUCTIONS.md";
+  }
+  function currentLabel(){
+    if(currentPlatform === "grok") return currentFile === "routine" ? "Routine prompt" : "BOT-SETUP.md";
+    if(currentPlatform === "claude") return "Claude Project Instructions";
+    if(currentPlatform === "gpt") return "ChatGPT Instructions and Conversation Starters";
+    return "Gem Instructions";
+  }
+
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === currentPreset ? "true" : "false");
+    });
+  }
+  function setPlatformTabs(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab[data-platform]"), function(btn){
+      btn.setAttribute("aria-selected", btn.getAttribute("data-platform") === currentPlatform ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab[data-file]"), function(btn){
+      btn.setAttribute("aria-selected", btn.getAttribute("data-file") === currentFile ? "true" : "false");
+    });
+    $("grokFiles").hidden = currentPlatform !== "grok";
+    $("fileLabel").textContent = currentLabel();
+    $("fileOut").value = currentOutput();
+  }
+  function syncTriggerUi(){
+    var eventMode = triggerKind() === "event";
+    $("hourWrap").hidden = eventMode;
+    $("eventWrap").hidden = !eventMode;
+  }
+  function renderKit(){
+    syncTriggerUi();
+    if(!kitReady()){
+      $("stats").hidden = true;
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      pack = {setup:"", routine:"", claude:"", gpt:"", gemini:""};
+      $("fileOut").value = "";
+      return;
+    }
+    pack.setup = setupMd();
+    pack.routine = routineMd();
+    pack.claude = claudeMd();
+    pack.gpt = gptMd();
+    pack.gemini = geminiMd();
+    var all = pack.setup + pack.routine + pack.claude + pack.gpt + pack.gemini;
+    $("stats").hidden = false;
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("fileCount").textContent = "4";
+    $("wordCount").textContent = String(words(all));
+    $("presetStat").textContent = currentPreset && PRESETS[currentPreset] ? PRESETS[currentPreset].short : "Custom";
+    $("triggerStat").textContent = triggerShort();
+    setPlatformTabs();
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The builder still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        preset: currentPreset,
+        platform: currentPlatform,
+        file: currentFile,
+        botName: $("botName").value,
+        job: $("job").value,
+        triggerKind: $("triggerKind").value,
+        routineTime: $("routineTime").value,
+        eventTrigger: $("eventTrigger").value,
+        quietRule: $("quietRule").value,
+        approval: $("approval").value,
+        sharedNotes: $("sharedNotes").value
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save progress in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(data.preset && PRESETS[data.preset]) currentPreset = data.preset;
+      if(data.platform === "claude" || data.platform === "gpt" || data.platform === "gemini" || data.platform === "grok"){
+        currentPlatform = data.platform;
+      }
+      if(data.file === "routine" || data.file === "setup") currentFile = data.file;
+      if(typeof data.botName === "string") $("botName").value = data.botName;
+      if(typeof data.job === "string") $("job").value = data.job;
+      if(data.triggerKind === "daily" || data.triggerKind === "weekdays" || data.triggerKind === "event"){
+        $("triggerKind").value = data.triggerKind;
+      }
+      if(typeof data.routineTime === "string" || typeof data.routineTime === "number"){
+        $("routineTime").value = String(data.routineTime);
+      }
+      if(typeof data.eventTrigger === "string") $("eventTrigger").value = data.eventTrigger;
+      if(typeof data.quietRule === "string") $("quietRule").value = data.quietRule;
+      if(typeof data.approval === "string") $("approval").value = data.approval;
+      if(typeof data.sharedNotes === "string") $("sharedNotes").value = data.sharedNotes;
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the file, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  fillHours();
+  var loaded = loadState();
+  setPresetButtons();
+  renderKit();
+  if(loaded && kitReady()) $("saveNote").textContent = "Progress saved on this phone.";
+
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-preset");
+      var preset = PRESETS[id];
+      if(!preset) return;
+      currentPreset = id;
+      $("botName").value = preset.botName;
+      $("job").value = preset.job;
+      $("triggerKind").value = preset.triggerKind;
+      $("routineTime").value = String(preset.hour);
+      $("eventTrigger").value = preset.eventTrigger;
+      $("quietRule").value = preset.quiet;
+      $("approval").value = preset.approval;
+      $("sharedNotes").value = preset.notes;
+      setPresetButtons();
+      $("presetNote").textContent = preset.label + " loaded. Edit any field and the four outputs will update.";
+      $("formNote").textContent = "";
+      $("copyNote").textContent = "";
+      currentPlatform = "grok";
+      currentFile = "setup";
+      renderKit();
+      saveState();
+    });
+  });
+
+  ["botName","job","triggerKind","routineTime","eventTrigger","quietRule","approval","sharedNotes"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $("formNote").textContent = "";
+      renderKit();
+      saveState();
+    });
+    $(id).addEventListener("change", function(){
+      renderKit();
+      saveState();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-platform]"), function(btn){
+    btn.addEventListener("click", function(){
+      currentPlatform = btn.getAttribute("data-platform") || "grok";
+      if(currentPlatform !== "grok") currentFile = "setup";
+      $("copyNote").textContent = "";
+      setPlatformTabs();
+      saveState();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-file]"), function(btn){
+    btn.addEventListener("click", function(){
+      currentFile = btn.getAttribute("data-file") || "setup";
+      $("copyNote").textContent = "";
+      setPlatformTabs();
+      saveState();
+    });
+  });
+
+  $("clearKit").addEventListener("click", function(){
+    currentPreset = "";
+    currentPlatform = "grok";
+    currentFile = "setup";
+    $("botName").value = "";
+    $("job").value = "";
+    $("triggerKind").value = "daily";
+    $("routineTime").value = "7";
+    $("eventTrigger").value = "";
+    $("quietRule").value = "";
+    $("approval").value = "";
+    $("sharedNotes").value = "";
+    setPresetButtons();
+    $("presetNote").textContent = "";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    renderKit();
+    saveState();
+    $("botName").focus();
+  });
+
+  $("copyFile").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill the bot name and single job first."; return; }
+    copyText(currentOutput(), $("copyNote"), currentLabel() + " copied.");
+  });
+  $("downloadFile").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill the bot name and single job first."; return; }
+    downloadText(currentFileName(), currentOutput());
+    $("copyNote").textContent = currentFileName() + " download started.";
+  });
+})();
+</script>
+</body>
+</html>

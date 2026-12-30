@@ -23,10 +23,14 @@ REQUIRED_META = (
     ("property", "og:url"),
     ("property", "og:type"),
     ("property", "og:site_name"),
+    ("property", "og:image"),
+    ("property", "og:image:width"),
+    ("property", "og:image:height"),
     ("name", "twitter:card"),
     ("name", "twitter:title"),
     ("name", "twitter:description"),
     ("name", "twitter:creator"),
+    ("name", "twitter:image"),
 )
 SECTION_RE = re.compile(r"^#([KLRCG]) (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)$")
 ISO_HEAD_RE = re.compile(r"^#([A-Z]) ")
@@ -86,6 +90,15 @@ class PageParser(HTMLParser):
 
 def fail(errors: list[str], message: str) -> None:
     errors.append(message)
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    data = path.read_bytes()
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    width = int.from_bytes(data[16:20], "big")
+    height = int.from_bytes(data[20:24], "big")
+    return width, height
 
 
 def public_html_pages() -> list[Path]:
@@ -210,6 +223,34 @@ def check_html_pages(errors: list[str]) -> list[Path]:
         creator = meta_content(parser, "name", "twitter:creator")
         if creator and creator != "@UltrAimerica":
             fail(errors, f"{rel}: twitter:creator must be @UltrAimerica.")
+
+        card = meta_content(parser, "name", "twitter:card")
+        if card and card != "summary_large_image":
+            fail(errors, f"{rel}: twitter:card must be summary_large_image.")
+
+        og_image = meta_content(parser, "property", "og:image")
+        twitter_image = meta_content(parser, "name", "twitter:image")
+        og_width = meta_content(parser, "property", "og:image:width")
+        og_height = meta_content(parser, "property", "og:image:height")
+        if og_width and og_width != "1200":
+            fail(errors, f"{rel}: og:image:width must be 1200.")
+        if og_height and og_height != "630":
+            fail(errors, f"{rel}: og:image:height must be 630.")
+        for label, image_url in (("og:image", og_image), ("twitter:image", twitter_image)):
+            if not image_url:
+                continue
+            if not image_url.startswith(SITE + "/assets/og/") or not image_url.endswith(".png"):
+                fail(errors, f"{rel}: {label} must be a full {SITE}/assets/og/*.png URL.")
+                continue
+            image_path = ROOT / image_url[len(SITE) + 1 :]
+            if not image_path.is_file():
+                fail(errors, f"{rel}: {label} file {image_path.relative_to(ROOT).as_posix()} is missing.")
+                continue
+            size = png_size(image_path)
+            if size != (1200, 630):
+                fail(errors, f"{rel}: {label} must be a 1200x630 PNG.")
+        if og_image and twitter_image and og_image != twitter_image:
+            fail(errors, f"{rel}: twitter:image must match og:image.")
 
         if not parser.json_ld:
             fail(errors, f"{rel}: missing JSON-LD structured data.")
