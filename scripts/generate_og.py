@@ -150,6 +150,12 @@ CARDS = [
         "title": "Local-Only AI Paste Scrubber",
         "sub": "Redact secrets and fix Shift-JIS CSV files",
     },
+    {
+        "file": "year-wrapped-builder.png",
+        "kicker": "FREE TOOL",
+        "title": "Year Wrapped Prompt Builder",
+        "sub": "Copy a recap prompt that uses only real evidence",
+    },
 ]
 
 
