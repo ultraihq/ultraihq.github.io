@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Nightly Bot Auditor Template and Prompt Builder | @UltrAimerica</title>
+<meta name="description" content="Free Nightly Bot Auditor from Russell A Kaplan Jr (@UltrAimerica). Build a 2-minute nightly check for your Grok Bots on your phone. Copy a quiet routine prompt or a one-off audit. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/bot-auditor/">
+<meta property="og:title" content="Free Nightly Bot Auditor Template and Prompt Builder | @UltrAimerica">
+<meta property="og:description" content="Pick your bots, timezone, audit hour, and checks. Copy a quiet nightly Grok Bot prompt or a one-off audit you can run today. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/bot-auditor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Nightly Bot Auditor Template and Prompt Builder | @UltrAimerica">
+<meta name="twitter:description" content="Pick your bots, timezone, audit hour, and checks. Copy a quiet nightly Grok Bot prompt or a one-off audit you can run today. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nightly Bot Auditor Template and Prompt Builder",
+  "url": "https://ultraimerica.github.io/bot-auditor/",
+  "description": "Free client-side builder that turns bot count, timezone, audit hour, and selected checks into a quiet nightly Grok Bot routine prompt and a one-off audit prompt.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  input[type="number"],select,textarea{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="number"],select{min-height:46px}
+  textarea{resize:vertical}
+  input[type="number"]:focus,select:focus,textarea:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  fieldset{margin:0;padding:0;border:0;min-width:0}
+  .check{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .check:last-child{border-bottom:0;padding-bottom:0}
+  .check input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .check strong{display:block;color:var(--navy);font-size:15px}
+  .check span span{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .outblock{margin:0 0 16px}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Nightly Bot Auditor Template and Prompt Builder</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Bots get noisy while you sleep. Set how many you run, pick a quiet hour, and copy a 2-minute audit prompt. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">This page does not run the audit. It writes two prompts you can paste into a Grok Bot you already have. The nightly routine stays quiet when every bot looks healthy. Neither prompt edits, pauses, or deletes anything unless you say yes.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Agent Rules and Skills Trim Checker</h2>
+    <p class="muted">If the audit flags duplicate or stale rules, paste that bot's rules here next. You get a lean or bloated grade and a trimmed draft you can copy back yourself.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../rules-trim-checker/">Open Rules Trim Checker</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Project Memory Card Maker</h2>
+    <p class="muted">Keep a short project card beside the auditor so a new chat still knows the bots, the hard rules, and the next tap. Fill 6 fields and copy the card into the same bot.</p>
+    <div class="btns">
+      <a class="btn" href="../memory-card/">Open Memory Card Maker</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label for="botCount">How many bots do you run?</label>
+        <span class="hint">Count the bots and routines you actually use.</span>
+        <input id="botCount" type="number" min="1" max="20" step="1" value="6" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="auditHour">Nightly audit hour</label>
+        <span class="hint">Default is 2:00 AM, when a quiet check is easy to miss if it stays silent.</span>
+        <select id="auditHour"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="timezone">Timezone</label>
+      <span class="hint">The auditor uses this clock, not the server clock.</span>
+      <select id="timezone"></select>
+    </div>
+    <div class="field">
+      <label for="botNames">Bot names, optional</label>
+      <span class="hint">One name per line. Leave blank if the auditor bot can already see your bots.</span>
+      <textarea id="botNames" rows="6" placeholder="Reply Scout&#10;Clip Picker&#10;Money Snapshot"></textarea>
+    </div>
+    <fieldset>
+      <legend class="legend">Checks to include</legend>
+      <span class="hint">Turn off any check you do not want in the prompt.</span>
+      <label class="check">
+        <input id="chkNoisy" type="checkbox" checked>
+        <span><strong>Noisy or unasked runs</strong><span>Jobs that fired without a request, or posted when nothing changed.</span></span>
+      </label>
+      <label class="check">
+        <input id="chkUsage" type="checkbox" checked>
+        <span><strong>Top weekly usage eaters</strong><span>Which bots or routines used the most of this week's usage.</span></span>
+      </label>
+      <label class="check">
+        <input id="chkDone" type="checkbox" checked>
+        <span><strong>Unverified "done" claims</strong><span>Items marked done with no file, link, screenshot, or message you can open.</span></span>
+      </label>
+      <label class="check">
+        <input id="chkRules" type="checkbox" checked>
+        <span><strong>Duplicate or stale rules</strong><span>Rules that repeat, fight each other, or have sat unused.</span></span>
+      </label>
+    </fieldset>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="loadExample">Load Russell's 6-Bot Example</button>
+      <button class="btn btn-ghost" type="button" id="clearForm">Clear</button>
+    </div>
+    <p class="note" id="formNote" role="status"></p>
+    <noscript><p class="note">This builder needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><span class="n" id="statBots">6</span><span class="l">Bots</span></div>
+    <div class="stat"><span class="n" id="statChecks">4</span><span class="l">Checks on</span></div>
+    <div class="stat"><span class="n" id="statHour">2 AM</span><span class="l">Audit hour</span></div>
+    <div class="stat"><span class="n" id="statWords">0</span><span class="l">Prompt words</span></div>
+  </div>
+
+  <h2>Paste-into-Grok-Bot Routine Prompt</h2>
+  <div class="result outblock">
+    <p class="muted">Drop this into an existing bot as the nightly check. It stays quiet when everything is healthy, and it never edits or deletes without asking.</p>
+    <label for="routineOut">Routine prompt</label>
+    <textarea id="routineOut" class="out" rows="16" readonly></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="copyRoutine">Copy routine prompt</button>
+    </div>
+    <p class="note" id="routineNote" role="status"></p>
+  </div>
+
+  <h2>One-Off Audit Prompt</h2>
+  <div class="result outblock">
+    <p class="muted">Run this right now to catch noisy routines and unverified "done" claims today. It still asks before any change.</p>
+    <label for="onceOut">One-off prompt</label>
+    <textarea id="onceOut" class="out" rows="16" readonly></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="copyOnce">Copy one-off prompt</button>
+      <button class="btn" type="button" id="downloadMd">Download .md</button>
+    </div>
+    <p class="note" id="onceNote" role="status"></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, run an audit, or change a bot for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week — follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var ZONES = [
+    "America/New_York","America/Chicago","America/Denver","America/Los_Angeles",
+    "America/Phoenix","America/Anchorage","Pacific/Honolulu","America/Toronto",
+    "America/Mexico_City","America/Sao_Paulo","Europe/London","Europe/Paris",
+    "Europe/Berlin","Europe/Madrid","Africa/Johannesburg","Asia/Dubai",
+    "Asia/Kolkata","Asia/Singapore","Asia/Tokyo","Australia/Sydney","UTC"
+  ];
+  var EXAMPLE_NAMES = [
+    "Reply Scout",
+    "Clip Picker",
+    "AI News Post Writer",
+    "Money Snapshot",
+    "Return Tracker",
+    "Price Drop Watcher"
+  ];
+  var CHECKS = [
+    {id:"chkNoisy", key:"noisy"},
+    {id:"chkUsage", key:"usage"},
+    {id:"chkDone", key:"done"},
+    {id:"chkRules", key:"rules"}
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function clampCount(n){
+    n = parseInt(n, 10);
+    if(!isFinite(n)) return 6;
+    if(n < 1) return 1;
+    if(n > 20) return 20;
+    return n;
+  }
+  function hourLabel(h){
+    var suffix = h < 12 ? "AM" : "PM";
+    var twelve = h % 12;
+    if(twelve === 0) twelve = 12;
+    return twelve + ":00 " + suffix;
+  }
+  function names(){
+    return $("botNames").value.replace(/\r/g, "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  function syncCountFromNames(){
+    var list = names();
+    if(list.length >= 1 && list.length <= 20) $("botCount").value = String(list.length);
+  }
+  function selectedChecks(){
+    return CHECKS.filter(function(c){ return $(c.id).checked; }).map(function(c){ return c.key; });
+  }
+  function detectedZone(){
+    try{
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return z || "America/New_York";
+    }catch(e){ return "America/New_York"; }
+  }
+  function fillHours(){
+    var sel = $("auditHour");
+    var html = "";
+    for(var h=0; h<24; h++){
+      html += '<option value="' + h + '"' + (h === 2 ? " selected" : "") + ">" + hourLabel(h) + "</option>";
+    }
+    sel.innerHTML = html;
+  }
+  function fillZones(){
+    var sel = $("timezone");
+    var detected = detectedZone();
+    var list = ZONES.slice();
+    if(list.indexOf(detected) === -1) list.unshift(detected);
+    sel.innerHTML = list.map(function(z){
+      return '<option value="' + z + '"' + (z === detected ? " selected" : "") + ">" + z.replace(/_/g, " ") + "</option>";
+    }).join("");
+  }
+  function botLine(count, list){
+    var n = list.length || count;
+    if(list.length){
+      return "I run " + n + " bot" + (n === 1 ? "" : "s") + ": " + list.join(", ") + ".";
+    }
+    return "I run " + n + " bot" + (n === 1 ? "" : "s") + ". If you cannot see them, ask me once for the names.";
+  }
+  function checkBlocks(keys, windowText){
+    var n = 1;
+    var parts = [];
+    if(keys.indexOf("noisy") !== -1){
+      parts.push(n + ". Noisy or unasked runs\nLook at " + windowText + ". Which jobs or routines ran that I did not ask for? For each one, name the bot, the job, how often it ran, and whether it sent a message even when nothing changed.");
+      n += 1;
+    }
+    if(keys.indexOf("usage") !== -1){
+      parts.push(n + ". Top weekly usage eaters\nWhich bots or routines used the most of this week's usage? Rank the top eaters. If you cannot see exact usage, say so and rank by run count instead. Never invent a number.");
+      n += 1;
+    }
+    if(keys.indexOf("done") !== -1){
+      parts.push(n + ". Unverified \"done\" claims\nWhich items were marked done without proof I can open? Proof means a file, a link, a screenshot, or a message I can check. The word done is not proof. If you cannot open the proof, write not checked.");
+      n += 1;
+    }
+    if(keys.indexOf("rules") !== -1){
+      parts.push(n + ". Duplicate or stale rules\nWhich rules or skills repeat, fight each other, or have sat unused? Flag them. Do not rewrite them.");
+    }
+    return parts.join("\n\n");
+  }
+  function hardRules(){
+    return [
+      "Hard rules:",
+      "- Never edit, pause, delete, or rewrite a bot, routine, rule, or file unless I say yes.",
+      "- Never send, post, buy, or spend for me.",
+      "- Never invent run counts, usage, or proof.",
+      "- If you cannot see another bot, ask me once for the name or a screenshot.",
+      "- Keep the note short enough to read on a phone."
+    ].join("\n");
+  }
+  function settings(){
+    var list = names();
+    var count = list.length ? clampCount(list.length) : clampCount($("botCount").value);
+    $("botCount").value = String(count);
+    return {
+      count: count,
+      names: list,
+      hour: parseInt($("auditHour").value, 10) || 0,
+      zone: $("timezone").value || detectedZone(),
+      checks: selectedChecks()
+    };
+  }
+  function routinePrompt(s){
+    return [
+      "You are my Nightly Bot Auditor.",
+      "",
+      botLine(s.count, s.names),
+      "My timezone is " + s.zone + ". Run this check every night at " + hourLabel(s.hour) + " " + s.zone + ".",
+      "",
+      "This is a 2-minute look, not a rewrite. Stay quiet when every bot is healthy. Send me a short note only when something needs a decision.",
+      "",
+      "Each night, look at the last 24 hours for each bot I named. Use only the checks below.",
+      "",
+      checkBlocks(s.checks, "the last 24 hours"),
+      "",
+      "If every check comes back clean, stay quiet. Do not send an all-good ping.",
+      "",
+      "If something is off, send one short list, worst first, 5 lines at most. For each line: the bot, what happened, the proof or the missing proof, and a suggested fix written as old to new.",
+      "",
+      hardRules()
+    ].join("\n");
+  }
+  function oncePrompt(s){
+    return [
+      "Run a one-off bot audit for me right now.",
+      "",
+      botLine(s.count, s.names),
+      "My timezone is " + s.zone + ". Check today's work in that timezone" + (s.checks.indexOf("usage") !== -1 ? ", and rank this week's usage eaters." : "."),
+      "",
+      "This is a look, not a rewrite. Use only the checks below.",
+      "",
+      checkBlocks(s.checks, "today"),
+      "",
+      "Send one short list, worst first, 5 lines at most. For each line: the bot, what happened, the proof or the missing proof, and a suggested fix written as old to new.",
+      "If every check comes back clean, say so in one line. Do not invent a problem.",
+      "",
+      hardRules()
+    ].join("\n");
+  }
+  function words(text){
+    var m = String(text).trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function pack(){
+    var s = settings();
+    if(!s.checks.length) return "";
+    return [
+      "# Nightly Bot Auditor",
+      "",
+      "- Bots: " + s.count,
+      "- Names: " + (s.names.length ? s.names.join(", ") : "not listed"),
+      "- Timezone: " + s.zone,
+      "- Nightly hour: " + hourLabel(s.hour),
+      "- Checks: " + s.checks.join(", "),
+      "",
+      "## Paste-into-Grok-Bot Routine Prompt",
+      "",
+      routinePrompt(s),
+      "",
+      "## One-Off Audit Prompt",
+      "",
+      oncePrompt(s),
+      ""
+    ].join("\n");
+  }
+  function render(){
+    var s = settings();
+    $("statBots").textContent = String(s.count);
+    $("statChecks").textContent = String(s.checks.length);
+    $("statHour").textContent = hourLabel(s.hour).replace(":00 ", " ");
+    if(!s.checks.length){
+      $("routineOut").value = "";
+      $("onceOut").value = "";
+      $("statWords").textContent = "0";
+      $("formNote").textContent = "Turn on at least one check to build the prompts.";
+      return;
+    }
+    var routine = routinePrompt(s);
+    var once = oncePrompt(s);
+    $("routineOut").value = routine;
+    $("onceOut").value = once;
+    $("statWords").textContent = String(words(routine + " " + once));
+    if($("formNote").textContent === "Turn on at least one check to build the prompts."){
+      $("formNote").textContent = "";
+    }
+  }
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the prompt, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function needChecks(note){
+    if(selectedChecks().length) return true;
+    note.textContent = "Turn on at least one check first.";
+    return false;
+  }
+
+  fillHours();
+  fillZones();
+
+  ["botCount","auditHour","timezone"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("botNames").addEventListener("input", function(){
+    syncCountFromNames();
+    render();
+  });
+  $("botNames").addEventListener("change", function(){
+    syncCountFromNames();
+    render();
+  });
+  CHECKS.forEach(function(c){
+    $(c.id).addEventListener("change", render);
+  });
+
+  $("loadExample").addEventListener("click", function(){
+    $("botNames").value = EXAMPLE_NAMES.join("\n");
+    $("botCount").value = "6";
+    $("auditHour").value = "2";
+    CHECKS.forEach(function(c){ $(c.id).checked = true; });
+    $("formNote").textContent = "Russell's 6-bot example loaded. Both prompts are ready to copy.";
+    $("routineNote").textContent = "";
+    $("onceNote").textContent = "";
+    render();
+  });
+
+  $("clearForm").addEventListener("click", function(){
+    $("botCount").value = "6";
+    $("auditHour").value = "2";
+    $("botNames").value = "";
+    CHECKS.forEach(function(c){ $(c.id).checked = true; });
+    $("formNote").textContent = "";
+    $("routineNote").textContent = "";
+    $("onceNote").textContent = "";
+    render();
+    $("botCount").focus();
+  });
+
+  $("copyRoutine").addEventListener("click", function(){
+    if(!needChecks($("routineNote"))) return;
+    copyText($("routineOut").value, $("routineNote"), "Routine prompt copied. Paste it into an existing Grok Bot.");
+  });
+  $("copyOnce").addEventListener("click", function(){
+    if(!needChecks($("onceNote"))) return;
+    copyText($("onceOut").value, $("onceNote"), "One-off prompt copied. Paste it into a Grok Bot and run it now.");
+  });
+  $("downloadMd").addEventListener("click", function(){
+    if(!needChecks($("onceNote"))) return;
+    var blob = new Blob([pack()], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "nightly-bot-auditor.md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    $("onceNote").textContent = "Markdown file download started.";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
