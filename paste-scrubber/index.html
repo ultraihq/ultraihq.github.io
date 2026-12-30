@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Local-Only AI Paste Scrubber | @UltrAimerica</title>
+<meta name="description" content="Free Local-Only AI Paste Scrubber from Russell A Kaplan Jr (@UltrAimerica). Redact keys, emails, phones, US SSN, cards, Japan My Number, and India PAN, Aadhaar, UPI, GSTIN, and IFSC. Fix Shift-JIS CSV files in the browser. Zero network calls.">
+<link rel="canonical" href="https://ultraimerica.github.io/paste-scrubber/">
+<meta property="og:title" content="Free Local-Only AI Paste Scrubber | @UltrAimerica">
+<meta property="og:description" content="Scrub secrets and PII before you paste into an AI app. Fix Shift-JIS CSV files in the browser. 100 percent offline. Nothing leaves this browser.">
+<meta property="og:url" content="https://ultraimerica.github.io/paste-scrubber/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/paste-scrubber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Local-Only AI Paste Scrubber | @UltrAimerica">
+<meta name="twitter:description" content="Scrub secrets and PII before you paste into an AI app. Fix Shift-JIS CSV files in the browser. 100 percent offline. Nothing leaves this browser.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/paste-scrubber.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Local-Only AI Paste Scrubber",
+  "url": "https://ultraimerica.github.io/paste-scrubber/",
+  "description": "Free client-side scrubber for API keys, emails, phones, US SSN, credit cards, Japan My Number, and India PAN, Aadhaar, UPI, GSTIN, and IFSC. Also converts Shift-JIS CSV files to UTF-8 in the browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-block{width:100%;white-space:normal}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .tab{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .toggle{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--bg);cursor:pointer;margin:0 0 10px}
+  .toggle input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .toggle strong{display:block;color:var(--navy);font-size:15px}
+  .toggle span span{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .drop{border:2px dashed #CFC9BC;border-radius:12px;padding:18px;background:var(--bg);text-align:center}
+  .drop.over{border-color:var(--red);background:#fff}
+  .table-wrap{overflow:auto;margin:12px 0 0;border:1px solid var(--line);border-radius:12px}
+  table.preview{width:100%;border-collapse:collapse;font-size:14px}
+  table.preview th,table.preview td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  table.preview th{background:var(--bg);color:var(--navy);position:sticky;top:0}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">← All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Local-Only AI Paste Scrubber</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Scrub secrets and PII before you paste into an AI app. Fix Shift-JIS CSV files in the browser. 100 percent offline. Zero network calls. Nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">This page makes zero network calls. It does not upload your paste or your CSV. Turn on the redactors you need, paste text, then copy the scrubbed result. On the second tab, drop a local CSV, pick the encoding, and download clean UTF-8. Nothing here posts, sends, or spends for you.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Approval-Gate Builder</h2>
+    <p class="muted">Scrub a note before you paste it into a bot. Then keep spend and send gates in APPROVAL-RULES.md.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../approval-gate-builder/">Open Approval-Gate Builder</a>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Scrubber tabs">
+    <button class="tab" type="button" role="tab" id="tabText" data-tab="text" aria-controls="panelText" aria-selected="true">Scrub Text Before Pasting into AI</button>
+    <button class="tab" type="button" role="tab" id="tabCsv" data-tab="csv" aria-controls="panelCsv" aria-selected="false">Shift-JIS to UTF-8 CSV Fixer</button>
+  </div>
+
+  <div id="panelText" role="tabpanel" aria-labelledby="tabText">
+    <h2>Redactors</h2>
+    <div class="panel">
+      <p class="muted">Turn a redactor off if you need that kind of text to stay. Counts update as you type.</p>
+      <label class="toggle"><input id="rKeys" type="checkbox" checked><span><strong>API keys and tokens</strong><span>sk- keys, ghp_ tokens, AWS keys, and similar secrets.</span></span></label>
+      <label class="toggle"><input id="rContact" type="checkbox" checked><span><strong>Emails and phone numbers</strong><span>Email addresses and US, Japan, or India phone numbers.</span></span></label>
+      <label class="toggle"><input id="rUs" type="checkbox" checked><span><strong>US SSN and credit cards</strong><span>Social Security numbers and card numbers that pass a Luhn check.</span></span></label>
+      <label class="toggle"><input id="rJp" type="checkbox" checked><span><strong>Japan My Number</strong><span>12-digit My Number values.</span></span></label>
+      <label class="toggle"><input id="rIn" type="checkbox" checked><span><strong>India PAN, Aadhaar, UPI, GSTIN, IFSC</strong><span>PAN, 12-digit Aadhaar, UPI IDs, GSTIN, and IFSC codes.</span></span></label>
+      <p class="note" id="saveNote" role="status">Redactor choices save on this phone. Pasted text does not.</p>
+    </div>
+
+    <h2>Paste text</h2>
+    <div class="panel">
+      <label for="rawText">Text, log, invoice, or note</label>
+      <span class="hint">Paste here. The scrubbed copy stays on this phone.</span>
+      <textarea id="rawText" rows="10" placeholder="Paste the text you plan to put into an AI app"></textarea>
+      <div class="btns">
+        <button class="btn btn-ghost" type="button" id="sampleBtn">Load fake sample</button>
+        <button class="btn btn-ghost" type="button" id="clearText">Clear text</button>
+      </div>
+    </div>
+
+    <div class="stats" id="textStats">
+      <div class="stat"><span class="n" id="cKeys">0</span><span class="l">API keys and tokens</span></div>
+      <div class="stat"><span class="n" id="cContact">0</span><span class="l">Emails and phones</span></div>
+      <div class="stat"><span class="n" id="cUs">0</span><span class="l">US SSN and cards</span></div>
+      <div class="stat"><span class="n" id="cJp">0</span><span class="l">Japan My Number</span></div>
+      <div class="stat"><span class="n" id="cIn">0</span><span class="l">India IDs and codes</span></div>
+      <div class="stat"><span class="n" id="cAll">0</span><span class="l">Total redactions</span></div>
+    </div>
+
+    <h2>Scrubbed text</h2>
+    <div class="result">
+      <label for="cleanText">Ready to copy</label>
+      <textarea id="cleanText" class="out" rows="10" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyClean">One-Tap Copy Scrubbed Text</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+
+  <div id="panelCsv" role="tabpanel" aria-labelledby="tabCsv" hidden>
+    <h2>Local CSV file</h2>
+    <div class="panel">
+      <p class="muted">Drop or pick a CSV from this phone. Japanese Shift-JIS or CP932 files often turn into mojibake in AI tools. This tab decodes them in the browser with TextDecoder.</p>
+      <div class="drop" id="dropZone">
+        <p>Drop a .csv file here, or pick one from this phone.</p>
+        <input id="csvFile" type="file" accept=".csv,text/csv,text/plain">
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="encoding">Encoding</label>
+        <span class="hint">Start with Shift-JIS for Japanese Excel CSV files.</span>
+        <select id="encoding">
+          <option value="shift-jis" selected>Shift-JIS</option>
+          <option value="utf-8">UTF-8</option>
+          <option value="windows-31j">Windows-31J / CP932</option>
+          <option value="euc-jp">EUC-JP</option>
+          <option value="iso-2022-jp">ISO-2022-JP</option>
+        </select>
+      </div>
+      <label class="toggle"><input id="csvScrub" type="checkbox"><span><strong>Run the PII scrubber on this table</strong><span>Uses the same redactors from the first tab.</span></span></label>
+      <div class="btns">
+        <button class="btn btn-ghost" type="button" id="sampleCsv">Load fake Shift-JIS sample</button>
+      </div>
+      <p class="note" id="csvNote" role="status"></p>
+    </div>
+
+    <h2>Clean table preview</h2>
+    <div class="panel">
+      <p class="muted" id="emptyCsv">Pick a CSV or load the fake sample to preview the clean table.</p>
+      <div id="csvWrap" hidden>
+        <div class="table-wrap">
+          <table class="preview" id="csvTable"></table>
+        </div>
+        <div class="btns">
+          <button class="btn btn-red" type="button" id="copyCsv">Copy</button>
+          <button class="btn" type="button" id="downloadCsv">Download Clean UTF-8 CSV</button>
+        </div>
+        <p class="note" id="csvCopyNote" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="note">This scrubber needs JavaScript turned on in your browser.</p></noscript>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It makes zero network calls. It does not upload your paste, store a CSV on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">← All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-paste-scrubber";
+  var SAMPLE = [
+    "FAKE TEST DATA ONLY",
+    "These values are invented for this demo.",
+    "Email fake.user@example.test",
+    "Phone 202-555-0148",
+    "Japan phone 03-0000-0000",
+    "India phone +91 90000 00000",
+    "SSN 000-12-3456",
+    "Card 4111 1111 1111 1111",
+    "OpenAI key sk-fakeTESTKEY000000000000",
+    "GitHub token ghp_FAKE00000000000000000000000000000000",
+    "AWS key AKIAFAKEKEY000000000",
+    "My Number 000000000000",
+    "PAN ABCDE1234F",
+    "Aadhaar 0000 0000 0000",
+    "UPI fakeperson@upi",
+    "GSTIN 00ABCDE1234F1Z5",
+    "IFSC FAKE0000001"
+  ].join("\n");
+  var SAMPLE_SJIS_B64 = "lryRTyyDgYOCLIvginoKg2WDWINnkb6YWSyCsYLqgs2DVIOTg3aDi4LFgrcsMTIwMAqOUpNjidSOcSyJy4vzgsyQv4uBg4GDgiw4MDAK";
+  var tab = "text";
+  var csvText = "";
+  var csvName = "clean.csv";
+
+  function $(id){ return document.getElementById(id); }
+  function flags(){
+    return {
+      keys: $("rKeys").checked,
+      contact: $("rContact").checked,
+      us: $("rUs").checked,
+      jp: $("rJp").checked,
+      inn: $("rIn").checked
+    };
+  }
+  function luhn(num){
+    var s = String(num).replace(/\D/g, "");
+    if(s.length < 13 || s.length > 19) return false;
+    var sum = 0, alt = false;
+    for(var i=s.length-1;i>=0;i--){
+      var n = parseInt(s.charAt(i), 10);
+      if(alt){ n *= 2; if(n > 9) n -= 9; }
+      sum += n;
+      alt = !alt;
+    }
+    return sum % 10 === 0;
+  }
+  function replaceAll(text, regex, token, counts, key){
+    return text.replace(regex, function(){
+      counts[key] += 1;
+      return token;
+    });
+  }
+  function scrub(text){
+    var f = flags();
+    var counts = {keys:0, contact:0, us:0, jp:0, inn:0};
+    var out = String(text || "");
+    if(f.keys){
+      out = replaceAll(out, /\b(?:sk|rk|pk)-[A-Za-z0-9_\-]{8,}\b/g, "[REDACTED-KEY]", counts, "keys");
+      out = replaceAll(out, /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g, "[REDACTED-KEY]", counts, "keys");
+      out = replaceAll(out, /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g, "[REDACTED-KEY]", counts, "keys");
+      out = replaceAll(out, /\bAKIA[0-9A-Z]{16}\b/g, "[REDACTED-KEY]", counts, "keys");
+      out = replaceAll(out, /\bASIA[0-9A-Z]{16}\b/g, "[REDACTED-KEY]", counts, "keys");
+      out = replaceAll(out, /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g, "[REDACTED-KEY]", counts, "keys");
+    }
+    if(f.contact){
+      out = replaceAll(out, /\b[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}\b/gi, "[REDACTED-EMAIL]", counts, "contact");
+    }
+    if(f.us){
+      out = replaceAll(out, /\b\d{3}-\d{2}-\d{4}\b/g, "[REDACTED-SSN]", counts, "us");
+      out = out.replace(/\b(?:\d[ \-]?){13,19}\b/g, function(m){
+        if(!luhn(m)) return m;
+        counts.us += 1;
+        return "[REDACTED-CARD]";
+      });
+    }
+    if(f.inn){
+      out = replaceAll(out, /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g, "[REDACTED-PAN]", counts, "inn");
+      out = replaceAll(out, /\b\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]\b/g, "[REDACTED-GSTIN]", counts, "inn");
+      out = replaceAll(out, /\b[A-Z]{4}0[A-Z0-9]{6}\b/g, "[REDACTED-IFSC]", counts, "inn");
+      out = replaceAll(out, /\b[A-Za-z0-9.\-_]{2,}@[A-Za-z]{2,}\b/g, "[REDACTED-UPI]", counts, "inn");
+    }
+    if(f.jp || f.inn){
+      out = out.replace(/\b\d{4}\s\d{4}\s\d{4}\b/g, function(){
+        if(f.inn) counts.inn += 1;
+        else counts.jp += 1;
+        return f.inn ? "[REDACTED-AADHAAR]" : "[REDACTED-MYNUMBER]";
+      });
+      out = out.replace(/\b\d{12}\b/g, function(){
+        if(f.jp && f.inn){
+          counts.jp += 1;
+          counts.inn += 1;
+          return "[REDACTED-12DIGIT-ID]";
+        }
+        if(f.jp){ counts.jp += 1; return "[REDACTED-MYNUMBER]"; }
+        counts.inn += 1;
+        return "[REDACTED-AADHAAR]";
+      });
+    }
+    if(f.contact){
+      out = replaceAll(out, /(?:\+1[\s.\-]?)?(?:\(?\d{3}\)?[\s.\-])\d{3}[\s.\-]\d{4}\b/g, "[REDACTED-PHONE]", counts, "contact");
+      out = replaceAll(out, /\b\d{3}[\s.\-]\d{3}[\s.\-]\d{4}\b/g, "[REDACTED-PHONE]", counts, "contact");
+      out = replaceAll(out, /(?:\+81[\s\-]?)0?\d{1,4}[\s\-]\d{1,4}[\s\-]\d{3,4}\b/g, "[REDACTED-PHONE]", counts, "contact");
+      out = replaceAll(out, /\b0\d{1,4}[\s\-]\d{1,4}[\s\-]\d{3,4}\b/g, "[REDACTED-PHONE]", counts, "contact");
+      out = replaceAll(out, /(?:\+91[\s\-]?)[6-9]\d{4}[\s\-]?\d{5}\b/g, "[REDACTED-PHONE]", counts, "contact");
+      out = replaceAll(out, /\b[6-9]\d{4}[\s\-]\d{5}\b/g, "[REDACTED-PHONE]", counts, "contact");
+    }
+    counts.all = counts.keys + counts.contact + counts.us + counts.jp + counts.inn;
+    return {text: out, counts: counts};
+  }
+  function renderText(){
+    var result = scrub($("rawText").value);
+    $("cleanText").value = result.text;
+    $("cKeys").textContent = String(result.counts.keys);
+    $("cContact").textContent = String(result.counts.contact);
+    $("cUs").textContent = String(result.counts.us);
+    $("cJp").textContent = String(result.counts.jp);
+    $("cIn").textContent = String(result.counts.inn);
+    $("cAll").textContent = String(result.counts.all);
+  }
+  function setTab(next){
+    tab = next === "csv" ? "csv" : "text";
+    $("tabText").setAttribute("aria-selected", tab === "text" ? "true" : "false");
+    $("tabCsv").setAttribute("aria-selected", tab === "csv" ? "true" : "false");
+    $("panelText").hidden = tab !== "text";
+    $("panelCsv").hidden = tab !== "csv";
+  }
+  function parseCsv(text){
+    var rows = [], row = [], cell = "", i = 0, q = false;
+    var s = String(text || "").replace(/^\uFEFF/, "");
+    while(i < s.length){
+      var ch = s.charAt(i);
+      if(q){
+        if(ch === '"'){
+          if(s.charAt(i+1) === '"'){ cell += '"'; i += 2; continue; }
+          q = false; i += 1; continue;
+        }
+        cell += ch; i += 1; continue;
+      }
+      if(ch === '"'){ q = true; i += 1; continue; }
+      if(ch === ","){ row.push(cell); cell = ""; i += 1; continue; }
+      if(ch === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; i += 1; continue; }
+      if(ch === "\r"){ i += 1; continue; }
+      cell += ch; i += 1;
+    }
+    if(cell.length || row.length){ row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function csvEscape(v){
+    var s = String(v == null ? "" : v);
+    if(/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function rowsToCsv(rows){
+    return rows.map(function(row){ return row.map(csvEscape).join(","); }).join("\n") + "\n";
+  }
+  function decodeBytes(buf, encoding){
+    var labels = [encoding];
+    if(encoding === "shift-jis") labels = ["shift-jis", "shift_jis", "sjis", "windows-31j", "csshiftjis"];
+    if(encoding === "windows-31j") labels = ["windows-31j", "shift-jis", "csshiftjis"];
+    var last = "";
+    for(var i=0;i<labels.length;i++){
+      try{
+        return new TextDecoder(labels[i], {fatal:false}).decode(buf);
+      }catch(e){ last = String(e && e.message ? e.message : e); }
+    }
+    throw new Error(last || "This browser could not decode that encoding.");
+  }
+  function b64ToBytes(b64){
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function maybeScrubRows(rows){
+    if(!$("csvScrub").checked) return rows;
+    return rows.map(function(row){
+      return row.map(function(cell){ return scrub(cell).text; });
+    });
+  }
+  function renderCsv(){
+    if(!csvText){
+      $("csvWrap").hidden = true;
+      $("emptyCsv").hidden = false;
+      return;
+    }
+    var rows = maybeScrubRows(parseCsv(csvText));
+    var max = Math.min(rows.length, 40);
+    var html = "";
+    for(var r=0;r<max;r++){
+      html += "<tr>";
+      var tag = r === 0 ? "th" : "td";
+      for(var c=0;c<rows[r].length;c++){
+        html += "<" + tag + ">" + escapeHtml(rows[r][c]) + "</" + tag + ">";
+      }
+      html += "</tr>";
+    }
+    $("csvTable").innerHTML = html;
+    $("csvWrap").hidden = false;
+    $("emptyCsv").hidden = true;
+    csvTextClean = rowsToCsv(rows);
+  }
+  var csvTextClean = "";
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function loadBuffer(buf, name){
+    try{
+      csvText = decodeBytes(buf, $("encoding").value);
+      csvName = (name || "clean.csv").replace(/\.csv$/i, "") + "-utf8.csv";
+      $("csvNote").textContent = "Decoded " + (name || "the CSV") + " in this browser. Nothing was uploaded.";
+      renderCsv();
+    }catch(e){
+      csvText = "";
+      csvTextClean = "";
+      renderCsv();
+      $("csvNote").textContent = "Could not decode that file with the selected encoding.";
+    }
+  }
+  function readFile(file){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      loadBuffer(new Uint8Array(reader.result), file.name);
+    };
+    reader.onerror = function(){
+      $("csvNote").textContent = "Could not read that file on this phone.";
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved choices. The scrubber still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        tab: tab,
+        keys: $("rKeys").checked,
+        contact: $("rContact").checked,
+        us: $("rUs").checked,
+        jp: $("rJp").checked,
+        inn: $("rIn").checked,
+        encoding: $("encoding").value,
+        csvScrub: $("csvScrub").checked
+      }));
+      $("saveNote").textContent = "Redactor choices saved on this phone. Pasted text does not.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save choices in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(typeof data.keys === "boolean") $("rKeys").checked = data.keys;
+      if(typeof data.contact === "boolean") $("rContact").checked = data.contact;
+      if(typeof data.us === "boolean") $("rUs").checked = data.us;
+      if(typeof data.jp === "boolean") $("rJp").checked = data.jp;
+      if(typeof data.inn === "boolean") $("rIn").checked = data.inn;
+      if(typeof data.encoding === "string") $("encoding").value = data.encoding;
+      if(typeof data.csvScrub === "boolean") $("csvScrub").checked = data.csvScrub;
+      if(data.tab === "csv" || data.tab === "text") setTab(data.tab);
+      return true;
+    }catch(e){ return false; }
+  }
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the text, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text, type){
+    var blob = new Blob([text], {type: type || "text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  loadState();
+  renderText();
+
+  ["rKeys","rContact","rUs","rJp","rIn"].forEach(function(id){
+    $(id).addEventListener("change", function(){
+      renderText();
+      if(csvText) renderCsv();
+      saveState();
+    });
+  });
+  $("rawText").addEventListener("input", renderText);
+  $("sampleBtn").addEventListener("click", function(){
+    $("rawText").value = SAMPLE;
+    $("copyNote").textContent = "Fake sample loaded. These values are invented.";
+    renderText();
+  });
+  $("clearText").addEventListener("click", function(){
+    $("rawText").value = "";
+    $("copyNote").textContent = "";
+    renderText();
+  });
+  $("copyClean").addEventListener("click", function(){
+    copyText($("cleanText").value, $("copyNote"), "Scrubbed text copied. Paste it into the AI app yourself.");
+  });
+  $("tabText").addEventListener("click", function(){ setTab("text"); saveState(); });
+  $("tabCsv").addEventListener("click", function(){ setTab("csv"); saveState(); });
+  $("csvFile").addEventListener("change", function(){
+    readFile($("csvFile").files && $("csvFile").files[0]);
+  });
+  $("encoding").addEventListener("change", function(){
+    saveState();
+    if($("csvFile").files && $("csvFile").files[0]) readFile($("csvFile").files[0]);
+    else if(csvText) $("csvNote").textContent = "Pick the file again after changing encoding, or load the fake sample.";
+  });
+  $("csvScrub").addEventListener("change", function(){
+    renderCsv();
+    saveState();
+  });
+  $("sampleCsv").addEventListener("click", function(){
+    $("encoding").value = "shift-jis";
+    loadBuffer(b64ToBytes(SAMPLE_SJIS_B64), "fake-shift-jis-sample.csv");
+    saveState();
+  });
+  $("copyCsv").addEventListener("click", function(){
+    if(!csvTextClean){ $("csvCopyNote").textContent = "Pick a CSV or load the fake sample first."; return; }
+    copyText(csvTextClean, $("csvCopyNote"), "Clean UTF-8 CSV copied.");
+  });
+  $("downloadCsv").addEventListener("click", function(){
+    if(!csvTextClean){ $("csvCopyNote").textContent = "Pick a CSV or load the fake sample first."; return; }
+    downloadText(csvName, csvTextClean, "text/csv;charset=utf-8");
+    $("csvCopyNote").textContent = "Clean UTF-8 CSV download started.";
+  });
+  var drop = $("dropZone");
+  drop.addEventListener("dragover", function(e){ e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function(){ drop.classList.remove("over"); });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault();
+    drop.classList.remove("over");
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    readFile(file);
+  });
+})();
+</script>
+</body>
+</html>
