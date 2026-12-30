@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Tool Backup Checklist | @UltrAimerica</title>
+<meta name="description" content="Free AI Tool Backup Checklist from Russell A Kaplan Jr (@UltrAimerica). List each bot or workflow, what breaks if one AI tool disappears for 3 days, and a backup you can test. Saves on your phone. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/ai-backup-checklist/">
+<meta property="og:title" content="Free AI Tool Backup Checklist | @UltrAimerica">
+<meta property="og:description" content="What breaks if one AI tool disappears? Map each bot or workflow, pick a backup, and copy AI-BACKUP-PLAN.md. Free, no sign-in, works on a phone.">
+<meta property="og:url" content="https://ultraimerica.github.io/ai-backup-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free AI Tool Backup Checklist | @UltrAimerica">
+<meta name="twitter:description" content="What breaks if one AI tool disappears? Map each bot or workflow, pick a backup, and copy AI-BACKUP-PLAN.md. Free, no sign-in, works on a phone.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Tool Backup Checklist",
+  "url": "https://ultraimerica.github.io/ai-backup-checklist/",
+  "description": "Free client-side checklist that maps bots and workflows to a primary AI tool, a data source, a 3-day impact, and a tested backup plan. Works with Claude, ChatGPT, Google Gemini, and Grok Bot.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle,.item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag,.item .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-block{width:100%;white-space:normal}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .stat.warn .n{color:var(--red-ink)}
+  .item{margin:0 0 12px}
+  .item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .item h3{margin:0}
+  .badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .badge.high{background:#F8D5DB;color:var(--red-ink)}
+  .badge.medium{background:#EEF1F6;color:var(--navy)}
+  .badge.low{background:#E9E5DC;color:var(--muted)}
+  .meta-list{margin:10px 0 0;padding:0;list-style:none}
+  .meta-list li{margin:0 0 8px;color:var(--ink);font-size:15px}
+  .meta-list strong{display:block;color:var(--navy);font-size:13px}
+  .check{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:12px 0 0;cursor:pointer}
+  .check input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .check strong{display:block;color:var(--navy);font-size:15px}
+  .check span span{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
+  .empty{color:var(--muted);padding:8px 0 0}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>AI Tool Backup Checklist</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">What breaks if one AI tool disappears? Map each bot or workflow, name a backup, and test it. Works with Claude, ChatGPT, Google Gemini, and Grok Bot. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Pick the AI app you run most. Tap a starter stack or add your own bots and workflows. For each one, name the tool, the data it needs, what breaks if that tool is gone for 3 days, and a backup you can test. Progress saves on this phone. Nothing here posts, sends, or spends for you.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>First 14 Days Starter</h2>
+    <p class="muted">If you are still on one bot and one job, start there. Come back here once a second workflow depends on the same AI tool.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../first-14-days/">Open First 14 Days Starter</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Project Memory Card Maker</h2>
+    <p class="muted">Keep a short project card beside this backup plan so a new chat still knows the bots, the hard rules, and the next tap.</p>
+    <div class="btns">
+      <a class="btn" href="../memory-card/">Open Memory Card Maker</a>
+    </div>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Nightly Bot Auditor</h2>
+    <p class="muted">After a backup is in place, a quiet nightly check can flag noisy runs, usage, and unverified done claims. It never edits a bot unless you say yes.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../bot-auditor/">Open Nightly Bot Auditor</a>
+    </div>
+  </div>
+
+  <h2>Pick your main AI app</h2>
+  <div class="panel">
+    <p class="muted">This sets the default tool for new rows and starter stacks. You can still mix Claude, ChatGPT, Google Gemini, Grok Bot, or a custom tool on any row.</p>
+    <div class="chips" role="group" aria-label="Main AI app">
+      <button class="chip" type="button" data-platform="claude" aria-pressed="false">Claude</button>
+      <button class="chip" type="button" data-platform="chatgpt" aria-pressed="false">ChatGPT</button>
+      <button class="chip" type="button" data-platform="gemini" aria-pressed="false">Google Gemini</button>
+      <button class="chip" type="button" data-platform="grok" aria-pressed="true">Grok Bot</button>
+    </div>
+    <p class="note" id="platformNote" role="status">Main app is Grok Bot.</p>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to load a working example. You can edit every row after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="phone" aria-pressed="false">
+        <strong>Phone-Only Bot Team</strong>
+        <span>Morning brief, inbox triage, nightly audit, and a price watch you can run from a phone.</span>
+      </button>
+      <button class="preset" type="button" data-preset="research" aria-pressed="false">
+        <strong>Daily Research and Writing Stack</strong>
+        <span>Research brief, source check, idea notes, and a weekly digest. You write the final copy yourself.</span>
+      </button>
+      <button class="preset" type="button" data-preset="builder" aria-pressed="false">
+        <strong>Solo Builder Stack</strong>
+        <span>Code helper, repo watch, ops brief, and build notes for a one-person shop.</span>
+      </button>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="resetAll">Clear / Reset</button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+    <noscript><p class="note">This checklist needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>Readiness summary</h2>
+  <div class="panel">
+    <div class="stats" id="stats">
+      <div class="stat"><span class="n" id="statTotal">0</span><span class="l">Total workflows</span></div>
+      <div class="stat" id="statSpofWrap"><span class="n" id="statSpof">0</span><span class="l">Missing a backup</span></div>
+      <div class="stat"><span class="n" id="statTested">0</span><span class="l">Backups tested</span></div>
+    </div>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+  </div>
+
+  <h2>Your workflows</h2>
+  <div id="list"></div>
+  <p class="empty" id="emptyList">No workflows yet. Tap a starter preset or add a row.</p>
+  <div class="btns">
+    <button class="btn btn-red btn-block" type="button" id="addRow">Add a workflow</button>
+  </div>
+
+  <h2>AI-BACKUP-PLAN.md</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Add a workflow or tap a starter preset to build the backup plan.</p>
+    <div id="outWrap" hidden>
+      <label for="planOut">Live backup plan</label>
+      <textarea id="planOut" class="out" rows="16" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyPlan">Copy</button>
+        <button class="btn" type="button" id="downloadPlan">Download .md</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your plan on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-ai-backup-checklist";
+  var PLATFORMS = {
+    claude: "Claude",
+    chatgpt: "ChatGPT",
+    gemini: "Google Gemini",
+    grok: "Grok Bot"
+  };
+  var MODEL_ORDER = ["claude","chatgpt","gemini","grok"];
+  var IMPACTS = {high:"High", medium:"Medium", low:"Low"};
+  var CONNECTORS = ["X","GitHub","Gmail","local notes","calendar","custom"];
+
+  var platform = "grok";
+  var preset = "";
+  var items = [];
+  var editingId = "";
+  var nextId = 1;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function uid(){
+    var id = "w" + nextId;
+    nextId += 1;
+    return id;
+  }
+  function platformLabel(id){
+    return PLATFORMS[id] || "Grok Bot";
+  }
+  function otherPlatform(id){
+    var i = MODEL_ORDER.indexOf(id);
+    if(i < 0) return "claude";
+    return MODEL_ORDER[(i + 1) % MODEL_ORDER.length];
+  }
+  function modelLabel(item){
+    if(item.model === "custom") return item.modelCustom || "Custom tool";
+    return platformLabel(item.model);
+  }
+  function connectorLabel(item){
+    if(item.connector === "custom") return item.connectorCustom || "Custom source";
+    return item.connector || "local notes";
+  }
+  function hasBackup(item){
+    return !!(item.backup && String(item.backup).trim());
+  }
+  function blankItem(){
+    return {
+      id: uid(),
+      name: "",
+      model: platform,
+      modelCustom: "",
+      connector: "local notes",
+      connectorCustom: "",
+      impact: "medium",
+      backup: "",
+      tested: false
+    };
+  }
+  function makeItem(name, model, connector, impact, backup){
+    return {
+      id: uid(),
+      name: name,
+      model: model,
+      modelCustom: "",
+      connector: connector,
+      connectorCustom: "",
+      impact: impact,
+      backup: backup,
+      tested: false
+    };
+  }
+  function presetItems(id){
+    var main = platform;
+    var alt = otherPlatform(main);
+    var altName = platformLabel(alt);
+    var mainName = platformLabel(main);
+    if(id === "phone"){
+      return [
+        makeItem("Morning Research Brief", main, "local notes", "high", altName + " plus a paper list of the sources you already trust"),
+        makeItem("Inbox Triage", main, "Gmail", "high", "A manual inbox pass and a short list of what needs your tap"),
+        makeItem("Nightly Bot Audit", main, "local notes", "medium", "A 2-minute manual check of noisy runs and unverified done claims"),
+        makeItem("Price and Renewal Watch", main, "Gmail", "medium", "A calendar reminder and a paper list of the prices you watch")
+      ];
+    }
+    if(id === "research"){
+      return [
+        makeItem("Morning Research Brief", main, "local notes", "high", altName + " with the same source list saved in your notes"),
+        makeItem("Source Check Desk", main, "GitHub", "high", "A manual source list and a second read in " + altName),
+        makeItem("Idea Notes Desk", main, "local notes", "medium", "A paper notebook of idea notes you already keep"),
+        makeItem("Weekly Research Digest", main, "local notes", "medium", mainName + " notes copied into a plain text file you can open offline")
+      ];
+    }
+    if(id === "builder"){
+      return [
+        makeItem("Code Helper", main, "GitHub", "high", altName + " plus the last good local copy of the repo"),
+        makeItem("Repo Watch", main, "GitHub", "medium", "A manual GitHub check of open issues and failed builds"),
+        makeItem("Ops Brief", main, "Gmail", "high", "A manual ops list of what needs your tap today"),
+        makeItem("Build Notes", main, "local notes", "low", "The same notes in a plain text file on your phone")
+      ];
+    }
+    return [];
+  }
+
+  function findItem(id){
+    for(var i=0; i<items.length; i++){
+      if(items[i].id === id) return items[i];
+    }
+    return null;
+  }
+  function counts(){
+    var total = items.length;
+    var spof = items.filter(function(it){ return !hasBackup(it); }).length;
+    var tested = items.filter(function(it){ return !!it.tested; }).length;
+    return {total: total, spof: spof, tested: tested};
+  }
+  function planMd(){
+    var c = counts();
+    var lines = [
+      "# AI Backup Plan",
+      "",
+      "Main AI app",
+      platformLabel(platform),
+      "",
+      "Readiness",
+      "- Total workflows " + c.total,
+      "- Missing a backup " + c.spof,
+      "- Backups tested " + c.tested,
+      "",
+      "Use this file in SHARED-CONTEXT.md or in Claude, ChatGPT, Google Gemini, or Grok Bot project notes.",
+      "Nothing here posts, sends, or spends for you.",
+      ""
+    ];
+    if(!items.length){
+      lines.push("No workflows listed yet.");
+      lines.push("");
+      return lines.join("\n");
+    }
+    lines.push("## Workflows");
+    lines.push("");
+    items.forEach(function(it, idx){
+      lines.push("### " + (idx + 1) + ". " + (it.name || "Untitled workflow"));
+      lines.push("");
+      lines.push("- Primary tool is " + modelLabel(it));
+      lines.push("- Key connector or data source is " + connectorLabel(it));
+      lines.push("- If this disappears for 3 days the impact is " + (IMPACTS[it.impact] || "Medium"));
+      lines.push("- Backup model or manual fallback is " + (hasBackup(it) ? it.backup.trim() : "none yet"));
+      lines.push("- Backup tested is " + (it.tested ? "yes" : "no"));
+      if(!hasBackup(it)) lines.push("- This row is a single point of failure until a backup is named");
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function setPlatformButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-platform]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-platform") === platform ? "true" : "false");
+    });
+    $("platformNote").textContent = "Main app is " + platformLabel(platform) + ".";
+  }
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === preset ? "true" : "false");
+    });
+  }
+  function renderStats(){
+    var c = counts();
+    $("statTotal").textContent = String(c.total);
+    $("statSpof").textContent = String(c.spof);
+    $("statTested").textContent = String(c.tested);
+    $("statSpofWrap").classList.toggle("warn", c.spof > 0);
+  }
+  function renderPlan(){
+    if(!items.length){
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      $("planOut").value = "";
+      return;
+    }
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("planOut").value = planMd();
+  }
+  function modelOptions(selected){
+    var html = MODEL_ORDER.map(function(id){
+      return '<option value="' + id + '"' + (selected === id ? " selected" : "") + ">" + platformLabel(id) + "</option>";
+    }).join("");
+    html += '<option value="custom"' + (selected === "custom" ? " selected" : "") + ">Custom</option>";
+    return html;
+  }
+  function connectorOptions(selected){
+    return CONNECTORS.map(function(name){
+      var label = name === "custom" ? "Custom" : name;
+      return '<option value="' + name + '"' + (selected === name ? " selected" : "") + ">" + label + "</option>";
+    }).join("");
+  }
+  function impactOptions(selected){
+    return ["high","medium","low"].map(function(id){
+      return '<option value="' + id + '"' + (selected === id ? " selected" : "") + ">" + IMPACTS[id] + "</option>";
+    }).join("");
+  }
+  function viewCard(it){
+    var backupText = hasBackup(it) ? esc(it.backup) : "No backup named yet";
+    return '<article class="item" data-id="' + esc(it.id) + '">' +
+      '<div class="item-head">' +
+        '<div><p class="tag">' + esc(modelLabel(it)) + '</p><h3>' + esc(it.name || "Untitled workflow") + '</h3></div>' +
+        '<span class="badge ' + esc(it.impact) + '">' + esc(IMPACTS[it.impact] || "Medium") + ' impact</span>' +
+      '</div>' +
+      '<ul class="meta-list">' +
+        '<li><strong>Key connector or data source</strong>' + esc(connectorLabel(it)) + '</li>' +
+        '<li><strong>What breaks if it disappears for 3 days</strong>' + esc(IMPACTS[it.impact] || "Medium") + ' impact</li>' +
+        '<li><strong>Backup model or manual fallback plan</strong>' + backupText + '</li>' +
+      '</ul>' +
+      '<label class="check">' +
+        '<input type="checkbox" data-tested="' + esc(it.id) + '"' + (it.tested ? " checked" : "") + '>' +
+        '<span><strong>Tested</strong><span>Check this after you try the backup on your phone.</span></span>' +
+      '</label>' +
+      '<div class="btns">' +
+        '<button class="btn" type="button" data-edit="' + esc(it.id) + '">Edit</button>' +
+        '<button class="btn btn-ghost" type="button" data-delete="' + esc(it.id) + '">Delete</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function editCard(it){
+    var customModelHidden = it.model === "custom" ? "" : " hidden";
+    var customConnHidden = it.connector === "custom" ? "" : " hidden";
+    return '<article class="item" data-id="' + esc(it.id) + '">' +
+      '<p class="tag">Editing</p>' +
+      '<div class="field">' +
+        '<label for="name-' + esc(it.id) + '">Bot or workflow name</label>' +
+        '<span class="hint">A short name you can say out loud on your phone.</span>' +
+        '<input id="name-' + esc(it.id) + '" type="text" maxlength="80" data-field="name" value="' + esc(it.name) + '" placeholder="Morning Research Brief" autocomplete="off">' +
+      '</div>' +
+      '<div class="row">' +
+        '<div class="field">' +
+          '<label for="model-' + esc(it.id) + '">Primary AI model or tool</label>' +
+          '<select id="model-' + esc(it.id) + '" data-field="model">' + modelOptions(it.model) + '</select>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="impact-' + esc(it.id) + '">What breaks if it disappears for 3 days</label>' +
+          '<select id="impact-' + esc(it.id) + '" data-field="impact">' + impactOptions(it.impact) + '</select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field"' + customModelHidden + ' data-custom-model>' +
+        '<label for="modelCustom-' + esc(it.id) + '">Custom tool name</label>' +
+        '<input id="modelCustom-' + esc(it.id) + '" type="text" maxlength="80" data-field="modelCustom" value="' + esc(it.modelCustom) + '" placeholder="Local model on this phone" autocomplete="off">' +
+      '</div>' +
+      '<div class="field">' +
+        '<label for="connector-' + esc(it.id) + '">Key connector or data source</label>' +
+        '<select id="connector-' + esc(it.id) + '" data-field="connector">' + connectorOptions(it.connector) + '</select>' +
+      '</div>' +
+      '<div class="field"' + customConnHidden + ' data-custom-connector>' +
+        '<label for="connectorCustom-' + esc(it.id) + '">Custom source name</label>' +
+        '<input id="connectorCustom-' + esc(it.id) + '" type="text" maxlength="80" data-field="connectorCustom" value="' + esc(it.connectorCustom) + '" placeholder="Shared notes file" autocomplete="off">' +
+      '</div>' +
+      '<div class="field">' +
+        '<label for="backup-' + esc(it.id) + '">Backup model or manual fallback plan</label>' +
+        '<span class="hint">Name the other tool or the manual steps you would use for 3 days.</span>' +
+        '<textarea id="backup-' + esc(it.id) + '" rows="3" data-field="backup" placeholder="ChatGPT plus a paper list of the sources you already trust">' + esc(it.backup) + '</textarea>' +
+      '</div>' +
+      '<label class="check">' +
+        '<input type="checkbox" data-field="tested"' + (it.tested ? " checked" : "") + '>' +
+        '<span><strong>Tested</strong><span>Check this after you try the backup on your phone.</span></span>' +
+      '</label>' +
+      '<div class="btns">' +
+        '<button class="btn btn-red" type="button" data-save="' + esc(it.id) + '">Save row</button>' +
+        '<button class="btn btn-ghost" type="button" data-delete="' + esc(it.id) + '">Delete</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderList(){
+    $("emptyList").hidden = items.length !== 0;
+    $("list").innerHTML = items.map(function(it){
+      return it.id === editingId ? editCard(it) : viewCard(it);
+    }).join("");
+  }
+  function render(){
+    setPlatformButtons();
+    setPresetButtons();
+    renderStats();
+    renderList();
+    renderPlan();
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The checklist still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        platform: platform,
+        preset: preset,
+        items: items,
+        nextId: nextId
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save progress in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(data.platform && PLATFORMS[data.platform]) platform = data.platform;
+      if(typeof data.preset === "string") preset = data.preset;
+      if(typeof data.nextId === "number" && data.nextId > 0) nextId = data.nextId;
+      if(Array.isArray(data.items)){
+        items = data.items.filter(function(it){ return it && typeof it === "object"; }).map(function(it){
+          return {
+            id: typeof it.id === "string" ? it.id : uid(),
+            name: typeof it.name === "string" ? it.name : "",
+            model: (it.model === "custom" || PLATFORMS[it.model]) ? it.model : platform,
+            modelCustom: typeof it.modelCustom === "string" ? it.modelCustom : "",
+            connector: CONNECTORS.indexOf(it.connector) !== -1 ? it.connector : "local notes",
+            connectorCustom: typeof it.connectorCustom === "string" ? it.connectorCustom : "",
+            impact: IMPACTS[it.impact] ? it.impact : "medium",
+            backup: typeof it.backup === "string" ? it.backup : "",
+            tested: !!it.tested
+          };
+        });
+      }
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the plan, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function readEdit(card, item){
+    if(!card || !item) return;
+    var name = card.querySelector('[data-field="name"]');
+    var model = card.querySelector('[data-field="model"]');
+    var modelCustom = card.querySelector('[data-field="modelCustom"]');
+    var connector = card.querySelector('[data-field="connector"]');
+    var connectorCustom = card.querySelector('[data-field="connectorCustom"]');
+    var impact = card.querySelector('[data-field="impact"]');
+    var backup = card.querySelector('[data-field="backup"]');
+    var tested = card.querySelector('[data-field="tested"]');
+    if(name) item.name = name.value;
+    if(model) item.model = model.value;
+    if(modelCustom) item.modelCustom = modelCustom.value;
+    if(connector) item.connector = connector.value;
+    if(connectorCustom) item.connectorCustom = connectorCustom.value;
+    if(impact) item.impact = impact.value;
+    if(backup) item.backup = backup.value;
+    if(tested) item.tested = !!tested.checked;
+  }
+  function syncCustomFields(card, item){
+    var modelBox = card.querySelector("[data-custom-model]");
+    var connBox = card.querySelector("[data-custom-connector]");
+    if(modelBox) modelBox.hidden = item.model !== "custom";
+    if(connBox) connBox.hidden = item.connector !== "custom";
+  }
+
+  var loaded = loadState();
+  if(!loaded){
+    preset = "phone";
+    items = presetItems("phone");
+    $("presetNote").textContent = "Phone-Only Bot Team loaded. Edit any row, or tap another starter stack.";
+  } else if(items.length){
+    $("saveNote").textContent = "Progress saved on this phone.";
+  }
+  render();
+  if(!loaded) saveState();
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip[data-platform]"), function(btn){
+    btn.addEventListener("click", function(){
+      platform = btn.getAttribute("data-platform") || "grok";
+      setPlatformButtons();
+      saveState();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-preset");
+      preset = id;
+      editingId = "";
+      items = presetItems(id);
+      var label = btn.querySelector("strong");
+      $("presetNote").textContent = (label ? label.textContent : "Starter stack") + " loaded. Edit any row and the plan will update.";
+      $("copyNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+
+  $("resetAll").addEventListener("click", function(){
+    platform = "grok";
+    preset = "";
+    items = [];
+    editingId = "";
+    $("presetNote").textContent = "Checklist cleared. Tap a starter preset or add a workflow.";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+  });
+
+  $("addRow").addEventListener("click", function(){
+    var item = blankItem();
+    items.push(item);
+    editingId = item.id;
+    preset = "";
+    $("presetNote").textContent = "";
+    render();
+    saveState();
+    var field = document.getElementById("name-" + item.id);
+    if(field) field.focus();
+  });
+
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    var editId = t.getAttribute("data-edit");
+    var delId = t.getAttribute("data-delete");
+    var saveId = t.getAttribute("data-save");
+    if(editId){
+      editingId = editId;
+      render();
+      var field = document.getElementById("name-" + editId);
+      if(field) field.focus();
+      return;
+    }
+    if(saveId){
+      var card = t.closest(".item");
+      var item = findItem(saveId);
+      readEdit(card, item);
+      if(item && !item.name.trim()) item.name = "Untitled workflow";
+      editingId = "";
+      render();
+      saveState();
+      return;
+    }
+    if(delId){
+      items = items.filter(function(it){ return it.id !== delId; });
+      if(editingId === delId) editingId = "";
+      preset = "";
+      render();
+      saveState();
+    }
+  });
+
+  $("list").addEventListener("change", function(e){
+    var t = e.target;
+    if(!t) return;
+    var testedId = t.getAttribute && t.getAttribute("data-tested");
+    if(testedId){
+      var row = findItem(testedId);
+      if(row){
+        row.tested = !!t.checked;
+        renderStats();
+        renderPlan();
+        saveState();
+      }
+      return;
+    }
+    var card = t.closest && t.closest(".item");
+    if(!card || card.getAttribute("data-id") !== editingId) return;
+    var item = findItem(editingId);
+    readEdit(card, item);
+    syncCustomFields(card, item);
+    renderStats();
+    renderPlan();
+    saveState();
+  });
+
+  $("list").addEventListener("input", function(e){
+    var t = e.target;
+    var card = t && t.closest && t.closest(".item");
+    if(!card || card.getAttribute("data-id") !== editingId) return;
+    var item = findItem(editingId);
+    readEdit(card, item);
+    renderStats();
+    renderPlan();
+    saveState();
+  });
+
+  $("copyPlan").addEventListener("click", function(){
+    if(!items.length){ $("copyNote").textContent = "Add a workflow or tap a starter preset first."; return; }
+    copyText(planMd(), $("copyNote"), "AI-BACKUP-PLAN.md copied. Paste it into SHARED-CONTEXT.md or your project notes.");
+  });
+  $("downloadPlan").addEventListener("click", function(){
+    if(!items.length){ $("copyNote").textContent = "Add a workflow or tap a starter preset first."; return; }
+    downloadText("AI-BACKUP-PLAN.md", planMd());
+    $("copyNote").textContent = "AI-BACKUP-PLAN.md download started.";
+  });
+})();
+</script>
+</body>
+</html>
