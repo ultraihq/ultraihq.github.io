@@ -120,6 +120,18 @@ CARDS = [
         "title": "X Draft Checker",
         "sub": "Paste a draft on your phone for instant checks",
     },
+    {
+        "file": "routine-planner.png",
+        "kicker": "FREE TOOL",
+        "title": "Routine and Quiet-Hours Planner",
+        "sub": "See weekly run load and pick quiet hours",
+    },
+    {
+        "file": "templates.png",
+        "kicker": "FREE TOOL",
+        "title": "Template and Starter Directory",
+        "sub": "Search free bot setups, kits, and tools",
+    },
 ]
 
 
