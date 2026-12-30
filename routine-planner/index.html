@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Routine and Quiet-Hours Planner | @UltrAimerica</title>
+<meta name="description" content="Free Routine and Quiet-Hours Planner from Russell A Kaplan Jr (@UltrAimerica). Add scheduled bot routines, see weekly run and ping load, pick quiet hours, and copy QUIET-HOURS-RULES.md. Saves on your phone. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/routine-planner/">
+<meta property="og:title" content="Free Routine and Quiet-Hours Planner | @UltrAimerica">
+<meta property="og:description" content="Plan scheduled routines for Grok Bot, Claude, ChatGPT, and Google Gemini. See weekly load, pick quiet hours, and copy the rules file. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/routine-planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/routine-planner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Routine and Quiet-Hours Planner | @UltrAimerica">
+<meta name="twitter:description" content="Plan scheduled routines for Grok Bot, Claude, ChatGPT, and Google Gemini. See weekly load, pick quiet hours, and copy the rules file. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/routine-planner.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Routine and Quiet-Hours Planner",
+  "url": "https://ultraimerica.github.io/routine-planner/",
+  "description": "Free client-side planner for scheduled bot routines, weekly run and ping load, quiet hours, and a copyable QUIET-HOURS-RULES.md file. Works with Grok Bot, Claude, ChatGPT, and Google Gemini.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --amber:#8A5A00; --amber-bg:#F8E8C8; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle,.item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag,.item .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-block{width:100%;white-space:normal}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .stat.warn .n,.stat.hot .n{color:var(--red-ink)}
+  .stat.amber .n{color:var(--amber)}
+  .item{margin:0 0 12px}
+  .item.overlap{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+  .item.near{border-color:#E0B15A;box-shadow:inset 4px 0 0 #E0B15A}
+  .item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .item h3{margin:0}
+  .badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .badge.high{background:#F8D5DB;color:var(--red-ink)}
+  .badge.medium{background:var(--amber-bg);color:var(--amber)}
+  .badge.low{background:#EEF1F6;color:var(--navy)}
+  .meta-list{margin:10px 0 0;padding:0;list-style:none}
+  .meta-list li{margin:0 0 8px;color:var(--ink);font-size:15px}
+  .meta-list strong{display:block;color:var(--navy);font-size:13px}
+  .toggle{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--bg);cursor:pointer;margin:0 0 14px}
+  .toggle input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .toggle strong{display:block;color:var(--navy);font-size:15px}
+  .toggle span span{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
+  .warns{margin:12px 0 0;padding:0;list-style:none}
+  .warns li{margin:0 0 8px;padding:10px 12px;border-radius:12px;font-size:14px}
+  .warns .hot{background:#F8D5DB;color:var(--red-ink)}
+  .warns .amber{background:var(--amber-bg);color:var(--amber)}
+  .empty{color:var(--muted);padding:8px 0 0}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Routine and Quiet-Hours Planner</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Add scheduled routines, see weekly run and ping load, and pick quiet hours. Works with Grok Bot, Claude, ChatGPT, and Google Gemini. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Tap a starter stack or add your own routines. For each one, name the bot, the app, the one job, the cadence, the hour, and whether it pings when nothing changed. Then pick the hours it should stay silent. Progress saves on this phone. Nothing here posts, sends, or spends for you.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>First 14 Days Starter</h2>
+    <p class="muted">If you are still on one bot and one job, start there. Come back here when a second routine needs a clock time and a quiet window.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../first-14-days/">Open First 14 Days Starter</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Cross-Platform Bot and Gem Builder</h2>
+    <p class="muted">Use the builder to write one bot setup. Use this planner to space the scheduled runs and keep nights quiet.</p>
+    <div class="btns">
+      <a class="btn" href="../bot-builder/">Open Bot and Gem Builder</a>
+    </div>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Nightly Bot Auditor</h2>
+    <p class="muted">After the routines stay quiet on empty days, a nightly check can flag noisy runs, usage, and unverified done claims.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../bot-auditor/">Open Nightly Bot Auditor</a>
+    </div>
+  </div>
+
+  <h2>Pick your main AI app</h2>
+  <div class="panel">
+    <p class="muted">This sets the default app for new routines and starter stacks. You can still mix Grok Bot, Claude, ChatGPT, or Google Gemini on any row.</p>
+    <div class="chips" role="group" aria-label="Main AI app">
+      <button class="chip" type="button" data-platform="grok" aria-pressed="true">Grok Bot</button>
+      <button class="chip" type="button" data-platform="claude" aria-pressed="false">Claude</button>
+      <button class="chip" type="button" data-platform="chatgpt" aria-pressed="false">ChatGPT</button>
+      <button class="chip" type="button" data-platform="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <p class="note" id="platformNote" role="status">Main app is Grok Bot.</p>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to load a working stack. You can edit every routine after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="phone" aria-pressed="false">
+        <strong>Phone-Only Solo Stack</strong>
+        <span>Morning brief, inbox desk, and a nightly check you can run from a phone.</span>
+      </button>
+      <button class="preset" type="button" data-preset="research" aria-pressed="false">
+        <strong>Daily Research + Brief</strong>
+        <span>Morning research brief, a midday source check, and a weekly digest.</span>
+      </button>
+      <button class="preset" type="button" data-preset="ops" aria-pressed="false">
+        <strong>Small Business Ops</strong>
+        <span>Inbox triage, a weekly money snapshot, and a renewal watch. Read-only.</span>
+      </button>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="resetAll">Clear / Reset</button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+    <noscript><p class="note">This planner needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>Quiet-Hours Window Picker</h2>
+  <div class="panel">
+    <p class="muted">Pick the hours every routine should stay silent. A common window is 9 PM to 7 AM.</p>
+    <div class="row">
+      <div class="field">
+        <label for="quietStart">Stay silent from</label>
+        <span class="hint">The first hour of the quiet window.</span>
+        <select id="quietStart"></select>
+      </div>
+      <div class="field">
+        <label for="quietEnd">Stay silent until</label>
+        <span class="hint">The first hour routines may ping again.</span>
+        <select id="quietEnd"></select>
+      </div>
+    </div>
+    <p class="note" id="quietNote" role="status">Stay silent from 9 PM to 7 AM.</p>
+  </div>
+
+  <h2>Weekly Run and Ping Load</h2>
+  <div class="panel">
+    <div class="stats" id="stats">
+      <div class="stat"><span class="n" id="statRuns">0</span><span class="l">Scheduled runs each week</span></div>
+      <div class="stat" id="statOverlapWrap"><span class="n" id="statOverlap">0</span><span class="l">Overlapping time slots</span></div>
+      <div class="stat" id="statNoisyWrap"><span class="n" id="statNoisy">0</span><span class="l">Pings even when quiet</span></div>
+      <div class="stat" id="statNightWrap"><span class="n" id="statNight">0</span><span class="l">Runs inside quiet hours</span></div>
+    </div>
+    <ul class="warns" id="warnList"></ul>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+  </div>
+
+  <h2>Your routines</h2>
+  <div id="list"></div>
+  <p class="empty" id="emptyList">No routines yet. Tap a starter preset or add a routine.</p>
+  <div class="btns">
+    <button class="btn btn-red btn-block" type="button" id="addRow">Add a routine</button>
+  </div>
+
+  <h2>QUIET-HOURS-RULES.md</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Add a routine or tap a starter preset to build the quiet-hours rules.</p>
+    <div id="outWrap" hidden>
+      <label for="planOut">Live quiet-hours rules</label>
+      <textarea id="planOut" class="out" rows="16" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyPlan">Copy</button>
+        <button class="btn" type="button" id="downloadPlan">Download .md</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your plan on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-routine-planner";
+  var PLATFORMS = {grok:"Grok Bot", claude:"Claude", chatgpt:"ChatGPT", gemini:"Google Gemini"};
+  var CADENCE = {daily:"Every day", weekdays:"Weekdays", weekends:"Weekends", weekly:"Once a week"};
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var platform = "grok";
+  var preset = "";
+  var items = [];
+  var editingId = "";
+  var nextId = 1;
+  var quietStart = 21;
+  var quietEnd = 7;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function uid(){
+    var id = "r" + nextId;
+    nextId += 1;
+    return id;
+  }
+  function hourLabel(h){
+    var n = parseInt(h, 10);
+    if(!isFinite(n) || n < 0 || n > 23) n = 7;
+    var suffix = n < 12 ? "AM" : "PM";
+    var twelve = n % 12;
+    if(twelve === 0) twelve = 12;
+    return twelve + " " + suffix;
+  }
+  function fillHours(sel, selected){
+    var html = "";
+    for(var h=0; h<24; h++){
+      html += '<option value="' + h + '"' + (h === selected ? " selected" : "") + ">" + hourLabel(h) + "</option>";
+    }
+    sel.innerHTML = html;
+  }
+  function platformLabel(id){ return PLATFORMS[id] || "Grok Bot"; }
+  function cadenceLabel(id){ return CADENCE[id] || "Every day"; }
+  function runsPerWeek(item){
+    if(item.cadence === "weekdays") return 5;
+    if(item.cadence === "weekends") return 2;
+    if(item.cadence === "weekly") return 1;
+    return 7;
+  }
+  function daysFor(item){
+    if(item.cadence === "weekdays") return [1,2,3,4,5];
+    if(item.cadence === "weekends") return [0,6];
+    if(item.cadence === "weekly") return [item.day];
+    return [0,1,2,3,4,5,6];
+  }
+  function shareDay(a, b){
+    var da = daysFor(a), db = daysFor(b);
+    for(var i=0; i<da.length; i++){
+      if(db.indexOf(da[i]) !== -1) return true;
+    }
+    return false;
+  }
+  function inQuiet(hour){
+    if(quietStart === quietEnd) return false;
+    if(quietStart > quietEnd) return hour >= quietStart || hour < quietEnd;
+    return hour >= quietStart && hour < quietEnd;
+  }
+  function blankItem(){
+    return {id:uid(), name:"", platform:platform, job:"", cadence:"daily", hour:7, day:1, noisy:false};
+  }
+  function makeItem(name, plat, job, cadence, hour, day, noisy){
+    return {id:uid(), name:name, platform:plat, job:job, cadence:cadence, hour:hour, day:day, noisy:!!noisy};
+  }
+  function presetItems(id){
+    var main = platform;
+    if(id === "phone"){
+      return [
+        makeItem("Morning Brief", main, "Send a short morning brief of the sources I named. If nothing changed, stay quiet.", "daily", 7, 1, false),
+        makeItem("Inbox Desk", main, "Send one short list of inbox items that need my tap. If nothing needs a decision, stay quiet.", "weekdays", 10, 1, false),
+        makeItem("Nightly Check", main, "Send a short nightly check of noisy runs and unverified done claims. If the day stayed clean, stay quiet.", "daily", 20, 1, false)
+      ];
+    }
+    if(id === "research"){
+      return [
+        makeItem("Morning Research Brief", main, "Send a short research brief with the source named on each item. If nothing new landed, stay quiet.", "daily", 7, 1, false),
+        makeItem("Source Check", main, "Check the named sources and send only the items that changed. If nothing changed, stay quiet.", "weekdays", 11, 1, false),
+        makeItem("Weekly Digest", main, "Send one weekly digest of the research notes I already saved. If the week was empty, stay quiet.", "weekly", 16, 5, false)
+      ];
+    }
+    if(id === "ops"){
+      return [
+        makeItem("Inbox Triage", main, "Triage the inbox and send one short list of what needs my tap. Nothing sends without my yes.", "weekdays", 8, 1, false),
+        makeItem("Money Snapshot", main, "Send a short weekly note of charges, renewals, and anything higher than usual. Read-only. Never moves money.", "weekly", 11, 1, false),
+        makeItem("Renewal Watch", main, "Watch the renewals I named and message me only when a date is close. If nothing is due, stay quiet.", "daily", 14, 1, false)
+      ];
+    }
+    return [];
+  }
+  function findItem(id){
+    for(var i=0; i<items.length; i++){ if(items[i].id === id) return items[i]; }
+    return null;
+  }
+  function overlapMap(){
+    var map = {};
+    items.forEach(function(it){ map[it.id] = {same:false, near:false}; });
+    for(var i=0; i<items.length; i++){
+      for(var j=i+1; j<items.length; j++){
+        var a = items[i], b = items[j];
+        if(!shareDay(a, b)) continue;
+        if(a.hour === b.hour){
+          map[a.id].same = true;
+          map[b.id].same = true;
+        } else if(Math.abs(a.hour - b.hour) === 1){
+          map[a.id].near = true;
+          map[b.id].near = true;
+        }
+      }
+    }
+    return map;
+  }
+  function counts(){
+    var runs = 0, overlap = 0, noisy = 0, night = 0;
+    var map = overlapMap();
+    items.forEach(function(it){
+      runs += runsPerWeek(it);
+      if(map[it.id].same) overlap += 1;
+      if(it.noisy) noisy += 1;
+      if(inQuiet(it.hour)) night += 1;
+    });
+    return {runs:runs, overlap:overlap, noisy:noisy, night:night, map:map};
+  }
+  function warnings(){
+    var list = [];
+    var map = overlapMap();
+    items.forEach(function(it){
+      var name = it.name || "Untitled routine";
+      if(map[it.id].same){
+        list.push({kind:"hot", text:name + " shares a time slot with another routine. Move one hour so the pings do not stack."});
+      } else if(map[it.id].near){
+        list.push({kind:"amber", text:name + " runs within one hour of another routine. Give them more space if you can."});
+      }
+      if(it.noisy){
+        list.push({kind:"hot", text:name + " pings even when nothing changed. Turn that off so quiet days stay quiet."});
+      }
+      if(inQuiet(it.hour)){
+        list.push({kind:"amber", text:name + " runs at " + hourLabel(it.hour) + ", inside the quiet window. Move it or keep that hour silent."});
+      }
+    });
+    return list;
+  }
+  function whenText(item){
+    if(item.cadence === "weekly") return "Every " + DAYS[item.day] + " at " + hourLabel(item.hour);
+    return cadenceLabel(item.cadence) + " at " + hourLabel(item.hour);
+  }
+  function planMd(){
+    var c = counts();
+    var lines = [
+      "# Quiet Hours Rules",
+      "",
+      "Main AI app",
+      platformLabel(platform),
+      "",
+      "Quiet window",
+      "Stay silent from " + hourLabel(quietStart) + " to " + hourLabel(quietEnd) + ".",
+      "",
+      "Weekly load",
+      "- Scheduled runs each week " + c.runs,
+      "- Overlapping time slots " + c.overlap,
+      "- Pings even when quiet " + c.noisy,
+      "- Runs inside quiet hours " + c.night,
+      "",
+      "Use this file in SHARED-CONTEXT.md or in Grok Bot, Claude, ChatGPT, or Google Gemini project notes.",
+      "If nothing changed, stay quiet. Do not send a filler ping.",
+      "Nothing here posts, sends, or spends for you.",
+      ""
+    ];
+    if(!items.length){
+      lines.push("No routines listed yet.");
+      lines.push("");
+      return lines.join("\n");
+    }
+    lines.push("## Routines");
+    lines.push("");
+    items.forEach(function(it, idx){
+      lines.push("### " + (idx + 1) + ". " + (it.name || "Untitled routine"));
+      lines.push("");
+      lines.push("- App is " + platformLabel(it.platform));
+      lines.push("- Job is " + (it.job || "Do the one job I named, and stay quiet otherwise."));
+      lines.push("- Cadence is " + whenText(it));
+      lines.push("- Runs each week " + runsPerWeek(it));
+      lines.push(it.noisy ? "- This routine pings even when nothing changed." : "- If nothing changed, stay quiet.");
+      if(inQuiet(it.hour)) lines.push("- This hour sits inside the quiet window.");
+      lines.push("");
+    });
+    lines.push("## Hard rules");
+    lines.push("");
+    lines.push("- Stay silent from " + hourLabel(quietStart) + " to " + hourLabel(quietEnd) + ".");
+    lines.push("- If nothing changed, stay quiet.");
+    lines.push("- One bot, one job, one clock time.");
+    lines.push("- Do not post, reply, buy, send, or spend for me. Wait for my tap.");
+    lines.push("");
+    return lines.join("\n");
+  }
+
+  function setPlatformButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-platform]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-platform") === platform ? "true" : "false");
+    });
+    $("platformNote").textContent = "Main app is " + platformLabel(platform) + ".";
+  }
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === preset ? "true" : "false");
+    });
+  }
+  function hourOptions(selected){
+    var html = "";
+    for(var h=0; h<24; h++){
+      html += '<option value="' + h + '"' + (h === selected ? " selected" : "") + ">" + hourLabel(h) + "</option>";
+    }
+    return html;
+  }
+  function dayOptions(selected){
+    return DAYS.map(function(name, i){
+      return '<option value="' + i + '"' + (i === selected ? " selected" : "") + ">" + name + "</option>";
+    }).join("");
+  }
+  function platformOptions(selected){
+    return ["grok","claude","chatgpt","gemini"].map(function(id){
+      return '<option value="' + id + '"' + (id === selected ? " selected" : "") + ">" + platformLabel(id) + "</option>";
+    }).join("");
+  }
+  function cadenceOptions(selected){
+    return ["daily","weekdays","weekends","weekly"].map(function(id){
+      return '<option value="' + id + '"' + (id === selected ? " selected" : "") + ">" + cadenceLabel(id) + "</option>";
+    }).join("");
+  }
+  function renderList(){
+    var map = overlapMap();
+    $("emptyList").hidden = items.length !== 0;
+    $("list").innerHTML = items.map(function(it){
+      var cls = "item";
+      if(map[it.id].same) cls += " overlap";
+      else if(map[it.id].near || it.noisy || inQuiet(it.hour)) cls += " near";
+      if(editingId === it.id){
+        return '<div class="' + cls + '" data-id="' + esc(it.id) + '">' +
+          '<p class="tag">Edit routine</p>' +
+          '<div class="field"><label for="name-' + esc(it.id) + '">Bot name</label>' +
+          '<input id="name-' + esc(it.id) + '" data-field="name" type="text" maxlength="60" value="' + esc(it.name) + '" autocomplete="off"></div>' +
+          '<div class="row">' +
+          '<div class="field"><label for="plat-' + esc(it.id) + '">Platform</label>' +
+          '<select id="plat-' + esc(it.id) + '" data-field="platform">' + platformOptions(it.platform) + "</select></div>" +
+          '<div class="field"><label for="cad-' + esc(it.id) + '">Cadence</label>' +
+          '<select id="cad-' + esc(it.id) + '" data-field="cadence">' + cadenceOptions(it.cadence) + "</select></div>" +
+          "</div>" +
+          '<div class="row">' +
+          '<div class="field"><label for="hour-' + esc(it.id) + '">Hour</label>' +
+          '<select id="hour-' + esc(it.id) + '" data-field="hour">' + hourOptions(it.hour) + "</select></div>" +
+          '<div class="field" data-day-wrap' + (it.cadence === "weekly" ? "" : " hidden") + '><label for="day-' + esc(it.id) + '">Day of week</label>' +
+          '<select id="day-' + esc(it.id) + '" data-field="day">' + dayOptions(it.day) + "</select></div>" +
+          "</div>" +
+          '<div class="field"><label for="job-' + esc(it.id) + '">Job</label>' +
+          '<textarea id="job-' + esc(it.id) + '" data-field="job" rows="3">' + esc(it.job) + "</textarea></div>" +
+          '<label class="toggle"><input data-field="noisy" type="checkbox"' + (it.noisy ? " checked" : "") + ">" +
+          "<span><strong>Pings even when nothing changed</strong><span>Leave this off so quiet days stay quiet.</span></span></label>" +
+          '<div class="btns"><button class="btn btn-red" type="button" data-save="' + esc(it.id) + '">Save routine</button>' +
+          '<button class="btn btn-ghost" type="button" data-delete="' + esc(it.id) + '">Delete</button></div></div>';
+      }
+      var badge = it.noisy ? '<span class="badge high">Noisy ping</span>' : (map[it.id].same ? '<span class="badge high">Overlap</span>' : (inQuiet(it.hour) || map[it.id].near ? '<span class="badge medium">Watch</span>' : '<span class="badge low">Quiet if empty</span>'));
+      return '<div class="' + cls + '" data-id="' + esc(it.id) + '">' +
+        '<div class="item-head"><h3>' + esc(it.name || "Untitled routine") + "</h3>" + badge + "</div>" +
+        '<ul class="meta-list">' +
+        "<li><strong>Platform</strong>" + esc(platformLabel(it.platform)) + "</li>" +
+        "<li><strong>Job</strong>" + esc(it.job || "Do the one job I named, and stay quiet otherwise.") + "</li>" +
+        "<li><strong>Cadence and hour</strong>" + esc(whenText(it)) + "</li>" +
+        "<li><strong>Runs each week</strong>" + runsPerWeek(it) + "</li>" +
+        "<li><strong>Empty-day ping</strong>" + (it.noisy ? "Pings even when nothing changed" : "Stays quiet when nothing changed") + "</li>" +
+        "</ul>" +
+        '<div class="btns"><button class="btn" type="button" data-edit="' + esc(it.id) + '">Edit</button>' +
+        '<button class="btn btn-ghost" type="button" data-delete="' + esc(it.id) + '">Delete</button></div></div>';
+    }).join("");
+  }
+  function renderStats(){
+    var c = counts();
+    $("statRuns").textContent = String(c.runs);
+    $("statOverlap").textContent = String(c.overlap);
+    $("statNoisy").textContent = String(c.noisy);
+    $("statNight").textContent = String(c.night);
+    $("statOverlapWrap").className = "stat" + (c.overlap ? " hot" : "");
+    $("statNoisyWrap").className = "stat" + (c.noisy ? " hot" : "");
+    $("statNightWrap").className = "stat" + (c.night ? " amber" : "");
+    var warns = warnings();
+    $("warnList").innerHTML = warns.map(function(w){
+      return '<li class="' + w.kind + '">' + esc(w.text) + "</li>";
+    }).join("");
+    $("quietNote").textContent = quietStart === quietEnd
+      ? "Quiet window is off. Pick two different hours to stay silent."
+      : "Stay silent from " + hourLabel(quietStart) + " to " + hourLabel(quietEnd) + ".";
+  }
+  function renderPlan(){
+    if(!items.length){
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      $("planOut").value = "";
+      return;
+    }
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("planOut").value = planMd();
+  }
+  function render(){
+    setPlatformButtons();
+    setPresetButtons();
+    renderStats();
+    renderList();
+    renderPlan();
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The planner still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        platform: platform,
+        preset: preset,
+        items: items,
+        nextId: nextId,
+        quietStart: quietStart,
+        quietEnd: quietEnd
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "This browser blocked saved progress. The planner still works until you close the page.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      platform = PLATFORMS[data.platform] ? data.platform : "grok";
+      preset = data.preset || "";
+      items = Array.isArray(data.items) ? data.items : [];
+      nextId = parseInt(data.nextId, 10) || (items.length + 1);
+      quietStart = clampHour(data.quietStart, 21);
+      quietEnd = clampHour(data.quietEnd, 7);
+      items.forEach(function(it){
+        it.hour = clampHour(it.hour, 7);
+        it.day = clampDay(it.day);
+        it.noisy = !!it.noisy;
+        if(!CADENCE[it.cadence]) it.cadence = "daily";
+        if(!PLATFORMS[it.platform]) it.platform = platform;
+      });
+      return true;
+    }catch(e){ return false; }
+  }
+  function clampHour(v, fallback){
+    var n = parseInt(v, 10);
+    if(!isFinite(n) || n < 0 || n > 23) return fallback;
+    return n;
+  }
+  function clampDay(v){
+    var n = parseInt(v, 10);
+    if(!isFinite(n) || n < 0 || n > 6) return 1;
+    return n;
+  }
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the rules, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function readEdit(card, item){
+    if(!card || !item) return;
+    var name = card.querySelector('[data-field="name"]');
+    var plat = card.querySelector('[data-field="platform"]');
+    var job = card.querySelector('[data-field="job"]');
+    var cadence = card.querySelector('[data-field="cadence"]');
+    var hour = card.querySelector('[data-field="hour"]');
+    var day = card.querySelector('[data-field="day"]');
+    var noisy = card.querySelector('[data-field="noisy"]');
+    if(name) item.name = name.value;
+    if(plat) item.platform = plat.value;
+    if(job) item.job = job.value;
+    if(cadence) item.cadence = cadence.value;
+    if(hour) item.hour = clampHour(hour.value, 7);
+    if(day) item.day = clampDay(day.value);
+    if(noisy) item.noisy = !!noisy.checked;
+    var wrap = card.querySelector("[data-day-wrap]");
+    if(wrap) wrap.hidden = item.cadence !== "weekly";
+  }
+
+  fillHours($("quietStart"), quietStart);
+  fillHours($("quietEnd"), quietEnd);
+
+  var loaded = loadState();
+  $("quietStart").value = String(quietStart);
+  $("quietEnd").value = String(quietEnd);
+  if(!loaded){
+    preset = "phone";
+    items = presetItems("phone");
+    $("presetNote").textContent = "Phone-Only Solo Stack loaded. Edit any routine, or tap another starter stack.";
+  } else if(items.length){
+    $("saveNote").textContent = "Progress saved on this phone.";
+  }
+  render();
+  if(!loaded) saveState();
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip[data-platform]"), function(btn){
+    btn.addEventListener("click", function(){
+      platform = btn.getAttribute("data-platform") || "grok";
+      setPlatformButtons();
+      saveState();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-preset");
+      preset = id;
+      editingId = "";
+      items = presetItems(id);
+      var label = btn.querySelector("strong");
+      $("presetNote").textContent = (label ? label.textContent : "Starter stack") + " loaded. Edit any routine and the load will update.";
+      $("copyNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+  $("resetAll").addEventListener("click", function(){
+    platform = "grok";
+    preset = "";
+    items = [];
+    editingId = "";
+    quietStart = 21;
+    quietEnd = 7;
+    $("quietStart").value = "21";
+    $("quietEnd").value = "7";
+    $("presetNote").textContent = "Planner cleared. Tap a starter preset or add a routine.";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+  });
+  $("quietStart").addEventListener("change", function(){
+    quietStart = clampHour($("quietStart").value, 21);
+    render();
+    saveState();
+  });
+  $("quietEnd").addEventListener("change", function(){
+    quietEnd = clampHour($("quietEnd").value, 7);
+    render();
+    saveState();
+  });
+  $("addRow").addEventListener("click", function(){
+    var item = blankItem();
+    items.push(item);
+    editingId = item.id;
+    preset = "";
+    $("presetNote").textContent = "";
+    render();
+    saveState();
+    var field = document.getElementById("name-" + item.id);
+    if(field) field.focus();
+  });
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    var editId = t.getAttribute("data-edit");
+    var delId = t.getAttribute("data-delete");
+    var saveId = t.getAttribute("data-save");
+    if(editId){
+      editingId = editId;
+      render();
+      var field = document.getElementById("name-" + editId);
+      if(field) field.focus();
+      return;
+    }
+    if(saveId){
+      var card = t.closest(".item");
+      var item = findItem(saveId);
+      readEdit(card, item);
+      if(item && !String(item.name).trim()) item.name = "Untitled routine";
+      editingId = "";
+      render();
+      saveState();
+      return;
+    }
+    if(delId){
+      items = items.filter(function(it){ return it.id !== delId; });
+      if(editingId === delId) editingId = "";
+      preset = "";
+      render();
+      saveState();
+    }
+  });
+  $("list").addEventListener("change", function(e){
+    var card = e.target && e.target.closest && e.target.closest(".item");
+    if(!card || card.getAttribute("data-id") !== editingId) return;
+    var item = findItem(editingId);
+    readEdit(card, item);
+    renderStats();
+    renderPlan();
+    saveState();
+  });
+  $("list").addEventListener("input", function(e){
+    var card = e.target && e.target.closest && e.target.closest(".item");
+    if(!card || card.getAttribute("data-id") !== editingId) return;
+    var item = findItem(editingId);
+    readEdit(card, item);
+    renderStats();
+    renderPlan();
+    saveState();
+  });
+  $("copyPlan").addEventListener("click", function(){
+    if(!items.length){ $("copyNote").textContent = "Add a routine or tap a starter preset first."; return; }
+    copyText(planMd(), $("copyNote"), "QUIET-HOURS-RULES.md copied. Paste it into SHARED-CONTEXT.md or your project notes.");
+  });
+  $("downloadPlan").addEventListener("click", function(){
+    if(!items.length){ $("copyNote").textContent = "Add a routine or tap a starter preset first."; return; }
+    downloadText("QUIET-HOURS-RULES.md", planMd());
+    $("copyNote").textContent = "QUIET-HOURS-RULES.md download started.";
+  });
+})();
+</script>
+</body>
+</html>
