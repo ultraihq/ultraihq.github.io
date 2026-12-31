@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Session Handoff Builder | @UltrAimerica</title>
+<meta name="description" content="Free Session Handoff Builder from Russell A Kaplan Jr (@UltrAimerica). Turn the chat you are leaving into a dated handoff note for the next chat or a different AI app. Local secret scan. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/session-handoff/">
+<meta property="og:title" content="Free Session Handoff Builder | @UltrAimerica">
+<meta property="og:description" content="Turn one chat you are leaving into a dated handoff note. Freshness warning, local secret scan, copy or download. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/session-handoff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/session-handoff.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Session Handoff Builder | @UltrAimerica">
+<meta name="twitter:description" content="Turn one chat you are leaving into a dated handoff note. Freshness warning, local secret scan, copy or download. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/session-handoff.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Session Handoff Builder",
+  "url": "https://ultraimerica.github.io/session-handoff/",
+  "description": "Free client-side builder that turns one chat session into a dated handoff note for the next chat or a different AI app, with a freshness warning and a local secret scan.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle,.warn,.fresh{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2,.warn h2,.fresh h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .fresh{margin:0 0 16px;border-left:5px solid var(--navy2);background:#EEF1F6}
+  .warn{margin:14px 0 0;border-left:5px solid var(--red);background:#FFF6F7}
+  .warn ul{margin:8px 0 0;padding-left:18px}
+  .warn li{margin:0 0 4px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],input[type="date"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],input[type="date"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,input[type="date"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Session Handoff Builder</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Turn the chat you are leaving into a dated handoff note for the next chat or a different AI app. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">This note is for one session you are leaving. It is not a standing project card. Tap a starter preset or fill the fields. List only work you verified. Point to files or URLs instead of pasting huge blobs. Copy the handoff into the next chat. Everything runs in this browser.</p>
+  </div>
+
+  <div class="fresh">
+    <h2>Freshness warning</h2>
+    <p class="muted">Every copied handoff starts with a warning. Claims in a handoff may be stale. The next chat should re-check files or live state before acting.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Project Memory Card Maker</h2>
+    <p class="muted">Use a memory card for the standing project. Use this handoff when you are leaving one specific chat and need the next chat to pick up that session.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../memory-card/">Open Project Memory Card Maker</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Local-Only AI Paste Scrubber</h2>
+    <p class="muted">If a field still holds a key, token, or password, scrub it on this phone first. This page also flags risky strings before you copy.</p>
+    <div class="btns">
+      <a class="btn" href="../paste-scrubber/">Open Paste Scrubber</a>
+    </div>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to load a working handoff. You can edit every field after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="pause" aria-pressed="false">
+        <strong>Phone Build Pause</strong>
+        <span>Pause a phone build and leave a dated note for the next chat.</span>
+      </button>
+      <button class="preset" type="button" data-preset="switch" aria-pressed="false">
+        <strong>Switch AI Apps Mid-Task</strong>
+        <span>Leave one AI app and hand the same task to another.</span>
+      </button>
+      <button class="preset" type="button" data-preset="eod" aria-pressed="false">
+        <strong>End-of-Day Ops Handoff</strong>
+        <span>Close the day with verified done work, open items, and the next tap.</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+    <noscript><p class="note">This builder needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>This session</h2>
+  <div class="panel">
+    <p class="muted">Keep this to one chat you are leaving. Empty fields stay marked as not filled.</p>
+    <div class="row">
+      <div class="field">
+        <label for="sessionTitle">Session title</label>
+        <span class="hint">Name this chat in a few words.</span>
+        <input id="sessionTitle" type="text" maxlength="80" placeholder="Phone build pause" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sessionDate">Date</label>
+        <span class="hint">Defaults to today. Change it if this session was earlier.</span>
+        <input id="sessionDate" type="date">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="fromAi">AI you are leaving</label>
+        <span class="hint">The app that holds this chat right now.</span>
+        <select id="fromAi">
+          <option value="Grok Bot">Grok Bot</option>
+          <option value="Claude">Claude</option>
+          <option value="ChatGPT">ChatGPT</option>
+          <option value="Google Gemini">Google Gemini</option>
+          <option value="Codex">Codex</option>
+          <option value="Any">Any</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="toAi">AI you are handing off to</label>
+        <span class="hint">The next chat, or Any if you have not picked yet.</span>
+        <select id="toAi">
+          <option value="Grok Bot">Grok Bot</option>
+          <option value="Claude">Claude</option>
+          <option value="ChatGPT">ChatGPT</option>
+          <option value="Google Gemini">Google Gemini</option>
+          <option value="Codex">Codex</option>
+          <option value="Any" selected>Any</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="doneWork">What got done, verified only</label>
+      <span class="hint">List only work you checked in a file or on a live page.</span>
+      <textarea id="doneWork" rows="4" placeholder="The first screen loads on my phone. I verified the check-in button on a 390px view."></textarea>
+    </div>
+    <div class="field">
+      <label for="openWork">What is still open or blocked</label>
+      <span class="hint">Name the unfinished work and anything waiting on a re-check.</span>
+      <textarea id="openWork" rows="4" placeholder="The public share link is not live yet. I have not checked the page after a refresh."></textarea>
+    </div>
+    <div class="field">
+      <label for="filePaths">File paths or URLs to open</label>
+      <span class="hint">Point to existing files or pages. Do not paste huge blobs here.</span>
+      <textarea id="filePaths" rows="3" placeholder="index.html on the repo root. Live preview is still local."></textarea>
+    </div>
+    <div class="field">
+      <label for="nextSteps">Next 1 or 2 concrete steps</label>
+      <span class="hint">The next tap, not a long roadmap.</span>
+      <textarea id="nextSteps" rows="3" placeholder="1. Recheck the page at 390px. 2. Publish the public link and open it on my phone."></textarea>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="resetBtn">Reset</button>
+    </div>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+    <p class="note" id="formNote" role="status"></p>
+    <div class="warn" id="secretWarn" hidden>
+      <h2>Secret scan warning</h2>
+      <p class="muted" id="secretLead">This handoff looks like it holds a secret or private number. Remove it before you copy.</p>
+      <ul id="secretList"></ul>
+    </div>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="lineCount">0</span><span class="l">Lines</span></div>
+    <div class="stat"><span class="n" id="wordCount">0</span><span class="l">Words</span></div>
+    <div class="stat"><span class="n" id="filledCount">0</span><span class="l">Fields filled</span></div>
+    <div class="stat"><span class="n" id="scanStat">Clear</span><span class="l">Secret scan</span></div>
+  </div>
+
+  <h2>Dated handoff note</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Tap a starter preset or fill a field to build the handoff.</p>
+    <div id="outWrap" hidden>
+      <p class="muted">The next chat should treat this as a snapshot. Re-check files or live state before acting.</p>
+      <label for="handoffOut">Session handoff</label>
+      <textarea id="handoffOut" class="out" rows="18" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyHandoff">Copy Handoff</button>
+        <button class="btn" type="button" id="downloadHandoff">Download .md</button>
+        <button class="btn btn-ghost" type="button" id="copyAnyway" hidden>Copy anyway</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your handoff on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-session-handoff";
+  var AIS = ["Grok Bot","Claude","ChatGPT","Google Gemini","Codex","Any"];
+  var FIELDS = ["sessionTitle","sessionDate","fromAi","toAi","doneWork","openWork","filePaths","nextSteps"];
+  var PRESETS = {
+    pause: {
+      label: "Phone Build Pause",
+      sessionTitle: "Phone build pause",
+      fromAi: "Grok Bot",
+      toAi: "Grok Bot",
+      doneWork: "The first screen loads on my phone. The check-in button records one tap. I verified both on a 390px view.",
+      openWork: "The public share link is not live yet. I have not checked the page after a refresh.",
+      filePaths: "index.html on the repo root. Live preview is still local.",
+      nextSteps: "1. Recheck the page at 390px. 2. Publish the public link and open it on my phone."
+    },
+    switch: {
+      label: "Switch AI Apps Mid-Task",
+      sessionTitle: "Switch AI apps mid-task",
+      fromAi: "Claude",
+      toAi: "ChatGPT",
+      doneWork: "I listed the files that already exist. I verified the current page still opens.",
+      openWork: "The next edit is not started. I still need a second look at the live page.",
+      filePaths: "The live page URL and the local index.html path.",
+      nextSteps: "1. Open the listed files before you change anything. 2. Continue from the open items only."
+    },
+    eod: {
+      label: "End-of-Day Ops Handoff",
+      sessionTitle: "End of day ops handoff",
+      fromAi: "Grok Bot",
+      toAi: "Any",
+      doneWork: "I finished the checks I named today. I verified each done claim against the live page or the file.",
+      openWork: "Two items are still open. One item is blocked until I recheck the live state tomorrow.",
+      filePaths: "The notes file and the live page URL.",
+      nextSteps: "1. Recheck live state before you act. 2. Take the first open item only."
+    }
+  };
+  var SCANS = [
+    {id:"sk", label:"sk- API key", re:/\b(?:sk|rk|pk)-[A-Za-z0-9_\-]{8,}\b/g},
+    {id:"ghp", label:"ghp_ GitHub token", re:/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g},
+    {id:"pat", label:"GitHub personal access token", re:/\bgithub_pat_[A-Za-z0-9_]{20,}\b/g},
+    {id:"aws", label:"AWS access key", re:/\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g},
+    {id:"slack", label:"Slack token", re:/\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g},
+    {id:"google", label:"Google API key", re:/\bAIza[0-9A-Za-z\-_]{20,}\b/g},
+    {id:"xai", label:"xAI API key", re:/\bxai-[A-Za-z0-9]{20,}\b/g},
+    {id:"bearer", label:"Bearer token", re:/\bBearer\s+[A-Za-z0-9\-._~+\/]+=*/gi},
+    {id:"apikey", label:"API key assignment", re:/(?:api[_-]?key|apikey|secret[_-]?key)\s*[=:]\s*['"]?[A-Za-z0-9_\-]{8,}/gi},
+    {id:"password", label:"Password", re:/(?:password|passwd|pwd)\s*[=:]\s*\S+/gi},
+    {id:"ssn", label:"US SSN", re:/\b\d{3}-\d{2}-\d{4}\b/g}
+  ];
+
+  var currentPreset = "";
+  var copyArmed = false;
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value.replace(/\r/g, "").trim(); }
+  function words(text){
+    var m = String(text).trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function lines(text){
+    if(!text) return 0;
+    return text.replace(/\r/g, "").split("\n").length;
+  }
+  function todayIso(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if(m.length < 2) m = "0" + m;
+    if(day.length < 2) day = "0" + day;
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function aiValue(id, fallback){
+    var v = $(id).value;
+    return AIS.indexOf(v) !== -1 ? v : fallback;
+  }
+  function filled(){
+    var n = 0;
+    if(val("sessionTitle")) n += 1;
+    if(val("sessionDate")) n += 1;
+    if(val("fromAi")) n += 1;
+    if(val("toAi")) n += 1;
+    if(val("doneWork")) n += 1;
+    if(val("openWork")) n += 1;
+    if(val("filePaths")) n += 1;
+    if(val("nextSteps")) n += 1;
+    return n;
+  }
+  function kitReady(){
+    return !!(val("sessionTitle") || val("doneWork") || val("openWork") || val("filePaths") || val("nextSteps") || currentPreset);
+  }
+  function allText(){
+    return FIELDS.map(function(id){ return $(id).value; }).join("\n");
+  }
+  function scanSecrets(text){
+    var hits = [];
+    SCANS.forEach(function(rule){
+      rule.re.lastIndex = 0;
+      if(rule.re.test(text)) hits.push(rule.label);
+    });
+    return hits;
+  }
+  function fieldOrEmpty(id){
+    return val(id) || "Not filled yet.";
+  }
+  function handoffMd(){
+    var date = val("sessionDate") || todayIso();
+    return [
+      "# Session Handoff",
+      "",
+      "FRESHNESS WARNING",
+      "This handoff is a snapshot from one chat. Claims in a handoff may be stale. Re-check files or live state before you act.",
+      "",
+      "Session title",
+      fieldOrEmpty("sessionTitle"),
+      "",
+      "Date",
+      date,
+      "",
+      "AI you are leaving",
+      aiValue("fromAi", "Any"),
+      "",
+      "AI you are handing off to",
+      aiValue("toAi", "Any"),
+      "",
+      "What got done, verified only",
+      fieldOrEmpty("doneWork"),
+      "",
+      "What is still open or blocked",
+      fieldOrEmpty("openWork"),
+      "",
+      "File paths or URLs to open",
+      fieldOrEmpty("filePaths"),
+      "",
+      "Next 1 or 2 concrete steps",
+      fieldOrEmpty("nextSteps"),
+      "",
+      "How to use this note",
+      "Open the listed files or URLs first. Do not invent missing details. If a field says Not filled yet, ask before you guess. Keep replies short enough to read on a phone. Do not post, reply, or send anything for me."
+    ].join("\n") + "\n";
+  }
+
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === currentPreset ? "true" : "false");
+    });
+  }
+  function renderScan(hits){
+    var warn = $("secretWarn");
+    var list = $("secretList");
+    if(!hits.length){
+      warn.hidden = true;
+      list.innerHTML = "";
+      $("copyAnyway").hidden = true;
+      copyArmed = false;
+      return;
+    }
+    warn.hidden = false;
+    list.innerHTML = hits.map(function(label){ return "<li>" + label + "</li>"; }).join("");
+  }
+  function render(){
+    var hits = scanSecrets(allText());
+    renderScan(hits);
+    if(!kitReady()){
+      $("stats").hidden = true;
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      $("handoffOut").value = "";
+      return;
+    }
+    var md = handoffMd();
+    $("stats").hidden = false;
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("handoffOut").value = md;
+    $("lineCount").textContent = String(lines(md));
+    $("wordCount").textContent = String(words(md));
+    $("filledCount").textContent = filled() + " of 8";
+    $("scanStat").textContent = hits.length ? "Flagged" : "Clear";
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The builder still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        preset: currentPreset,
+        sessionTitle: $("sessionTitle").value,
+        sessionDate: $("sessionDate").value,
+        fromAi: $("fromAi").value,
+        toAi: $("toAi").value,
+        doneWork: $("doneWork").value,
+        openWork: $("openWork").value,
+        filePaths: $("filePaths").value,
+        nextSteps: $("nextSteps").value
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save progress in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(data.preset && PRESETS[data.preset]) currentPreset = data.preset;
+      if(typeof data.sessionTitle === "string") $("sessionTitle").value = data.sessionTitle;
+      if(typeof data.sessionDate === "string" && data.sessionDate) $("sessionDate").value = data.sessionDate;
+      if(AIS.indexOf(data.fromAi) !== -1) $("fromAi").value = data.fromAi;
+      if(AIS.indexOf(data.toAi) !== -1) $("toAi").value = data.toAi;
+      if(typeof data.doneWork === "string") $("doneWork").value = data.doneWork;
+      if(typeof data.openWork === "string") $("openWork").value = data.openWork;
+      if(typeof data.filePaths === "string") $("filePaths").value = data.filePaths;
+      if(typeof data.nextSteps === "string") $("nextSteps").value = data.nextSteps;
+      return true;
+    }catch(e){ return false; }
+  }
+  function applyDefaults(){
+    currentPreset = "";
+    $("sessionTitle").value = "";
+    $("sessionDate").value = todayIso();
+    $("fromAi").value = "Grok Bot";
+    $("toAi").value = "Any";
+    $("doneWork").value = "";
+    $("openWork").value = "";
+    $("filePaths").value = "";
+    $("nextSteps").value = "";
+  }
+  function applyPreset(id){
+    var preset = PRESETS[id];
+    if(!preset) return;
+    currentPreset = id;
+    $("sessionTitle").value = preset.sessionTitle;
+    if(!$("sessionDate").value) $("sessionDate").value = todayIso();
+    $("fromAi").value = preset.fromAi;
+    $("toAi").value = preset.toAi;
+    $("doneWork").value = preset.doneWork;
+    $("openWork").value = preset.openWork;
+    $("filePaths").value = preset.filePaths;
+    $("nextSteps").value = preset.nextSteps;
+    setPresetButtons();
+    $("presetNote").textContent = preset.label + " loaded. Edit any field and the handoff will update.";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    copyArmed = false;
+    render();
+    saveState();
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the handoff, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function fileSlug(){
+    var title = val("sessionTitle").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    var date = val("sessionDate") || todayIso();
+    return "session-handoff-" + (title || "note") + "-" + date + ".md";
+  }
+  function tryCopy(force){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill a field first."; return; }
+    var hits = scanSecrets(allText());
+    if(hits.length && !force){
+      copyArmed = true;
+      $("copyAnyway").hidden = false;
+      $("copyNote").textContent = "Secret scan flagged this handoff. Remove the risky strings, or tap Copy anyway.";
+      $("secretWarn").hidden = false;
+      return;
+    }
+    copyText(handoffMd(), $("copyNote"), "Handoff copied. Paste it into the next chat.");
+    copyArmed = false;
+    $("copyAnyway").hidden = true;
+  }
+
+  var loaded = loadState();
+  if(!loaded) applyDefaults();
+  if(!$("sessionDate").value) $("sessionDate").value = todayIso();
+  setPresetButtons();
+  render();
+  if(loaded && kitReady()) $("saveNote").textContent = "Progress saved on this phone.";
+  else saveState();
+
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+  });
+  FIELDS.forEach(function(id){
+    $(id).addEventListener("input", function(){
+      currentPreset = "";
+      setPresetButtons();
+      $("formNote").textContent = "";
+      copyArmed = false;
+      render();
+      saveState();
+    });
+    $(id).addEventListener("change", function(){
+      currentPreset = "";
+      setPresetButtons();
+      render();
+      saveState();
+    });
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    applyDefaults();
+    setPresetButtons();
+    $("presetNote").textContent = "";
+    $("formNote").textContent = "Reset. Date is set to today.";
+    $("copyNote").textContent = "";
+    copyArmed = false;
+    render();
+    saveState();
+    $("sessionTitle").focus();
+  });
+
+  $("copyHandoff").addEventListener("click", function(){ tryCopy(false); });
+  $("copyAnyway").addEventListener("click", function(){ tryCopy(true); });
+  $("downloadHandoff").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill a field first."; return; }
+    var hits = scanSecrets(allText());
+    if(hits.length){
+      $("copyNote").textContent = "Secret scan flagged this handoff. The file still downloaded. Remove risky strings before you share it.";
+    } else {
+      $("copyNote").textContent = "Markdown file download started.";
+    }
+    downloadText(fileSlug(), handoffMd());
+  });
+})();
+</script>
+</body>
+</html>
