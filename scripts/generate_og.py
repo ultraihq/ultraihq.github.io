@@ -168,6 +168,12 @@ CARDS = [
         "title": "Skill Card Builder",
         "sub": "Build a SKILL.md file and a plain prompt",
     },
+    {
+        "file": "bot-link-checker.png",
+        "kicker": "FREE TOOL",
+        "title": "Link Check for Bot Files",
+        "sub": "Paste a bot file and review every link",
+    },
 ]
 
 
