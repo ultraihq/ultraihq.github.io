@@ -156,6 +156,18 @@ CARDS = [
         "title": "Year Wrapped Prompt Builder",
         "sub": "Copy a recap prompt that uses only real evidence",
     },
+    {
+        "file": "session-handoff.png",
+        "kicker": "FREE TOOL",
+        "title": "Session Handoff Builder",
+        "sub": "Turn one chat into a dated handoff note",
+    },
+    {
+        "file": "skill-builder.png",
+        "kicker": "FREE TOOL",
+        "title": "Skill Card Builder",
+        "sub": "Build a SKILL.md file and a plain prompt",
+    },
 ]
 
 

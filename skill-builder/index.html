@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Skill Card Builder | @UltrAimerica</title>
+<meta name="description" content="Free Skill Card Builder from Russell A Kaplan Jr (@UltrAimerica). Build a reusable AI skill on your phone in about 60 seconds. Copy a SKILL.md file or a plain paste-in prompt. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/skill-builder/">
+<meta property="og:title" content="Free Skill Card Builder | @UltrAimerica">
+<meta property="og:description" content="Build your own reusable AI skill on a phone. Get a SKILL.md file and a plain paste-in prompt. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/skill-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/skill-builder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Skill Card Builder | @UltrAimerica">
+<meta name="twitter:description" content="Build your own reusable AI skill on a phone. Get a SKILL.md file and a plain paste-in prompt. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/skill-builder.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Skill Card Builder",
+  "url": "https://ultraimerica.github.io/skill-builder/",
+  "description": "Free client-side builder that turns a skill name, trigger, inputs, workflow, never-do list, and done check into a SKILL.md file and a plain paste-in prompt.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"],select{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"],select{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus,select:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .preset{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-family:inherit;text-align:left;cursor:pointer}
+  .preset strong{font-size:15px}
+  .preset span{font-size:13px;color:var(--muted);font-weight:500}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .preset[aria-pressed="true"] span{color:#E4E8EF}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .tab{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2;overflow-wrap:anywhere}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .presets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Skill Card Builder</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Build your own reusable AI skill from a phone in about 60 seconds. Get a SKILL.md file and a plain paste-in prompt. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">This builder makes a skill you write. It is not the 3 Elemental Skills pack. Tap a starter preset or fill the fields. Copy SKILL.md into Grok Bot, Claude Code, Codex, Cursor, or Gemini CLI. Copy the plain prompt into ChatGPT, Claude web, or Gemini. Everything runs in this browser.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>3 Elemental Skills Starter Pack</h2>
+    <p class="muted">Use the starter pack when you want the 3 fixed skills. Use this builder when you want a skill of your own.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../elemental-skills/">Open 3 Elemental Skills</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Agent Rules and Skills Trim Checker</h2>
+    <p class="muted">After you copy a skill, you can paste it into the trim checker and see if the file is lean or bloated.</p>
+    <div class="btns">
+      <a class="btn" href="../rules-trim-checker/">Open Rules Trim Checker</a>
+    </div>
+  </div>
+
+  <h2>One-tap starter presets</h2>
+  <div class="panel">
+    <p class="muted">Tap one to load a working skill. You can edit every field after that.</p>
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button class="preset" type="button" data-preset="research" aria-pressed="false">
+        <strong>Morning Research Brief</strong>
+        <span>A short morning brief of named sources, with missing facts marked.</span>
+      </button>
+      <button class="preset" type="button" data-preset="receipt" aria-pressed="false">
+        <strong>Receipt &amp; Expense Check</strong>
+        <span>Check a receipt or expense list. Read-only. Never moves money.</span>
+      </button>
+      <button class="preset" type="button" data-preset="factcheck" aria-pressed="false">
+        <strong>Draft &amp; Fact-Check Pass</strong>
+        <span>Check a draft you wrote. You decide what to keep. Nothing posts for you.</span>
+      </button>
+    </div>
+    <p class="note" id="presetNote" role="status"></p>
+    <noscript><p class="note">This builder needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>Your skill</h2>
+  <div class="panel">
+    <p class="muted">Keep this to one skill and one job. The slug updates from the name until you edit it.</p>
+    <div class="row">
+      <div class="field">
+        <label for="skillName">Skill name</label>
+        <span class="hint">A short name you can say out loud on your phone.</span>
+        <input id="skillName" type="text" maxlength="80" placeholder="Morning Research Brief" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="skillSlug">Kebab-case slug</label>
+        <span class="hint">Used as the SKILL.md name. Auto-filled from the skill name. You can edit it.</span>
+        <input id="skillSlug" type="text" maxlength="64" placeholder="morning-research-brief" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="field">
+      <label for="whenUse">When to use it</label>
+        <span class="hint">The trigger that tells a chat to load this skill.</span>
+      <textarea id="whenUse" rows="3" placeholder="Use this when I ask for a short morning brief of named sources."></textarea>
+    </div>
+    <div class="field">
+      <label for="inputsNeeded">Inputs needed</label>
+      <span class="hint">What the chat must have before it starts.</span>
+      <textarea id="inputsNeeded" rows="3" placeholder="The source list. The date. Any notes I already saved."></textarea>
+    </div>
+    <div class="field">
+      <label for="workflow">Step-by-step workflow</label>
+      <span class="hint">One step per line. Numbers are added if you leave them off.</span>
+      <textarea id="workflow" rows="6" placeholder="Read the source list.&#10;Open each named source.&#10;Write a short brief with the source named on each item."></textarea>
+    </div>
+    <div class="field">
+      <label for="neverDo">Never-do list</label>
+      <span class="hint">Hard rules this skill must not cross.</span>
+      <textarea id="neverDo" rows="4" placeholder="Do not invent a source. Do not post or send anything."></textarea>
+    </div>
+    <div class="field">
+      <label for="doneCheck">Done check</label>
+      <span class="hint">How to verify the output before finishing.</span>
+      <textarea id="doneCheck" rows="3" placeholder="Every item names a source. Missing facts are marked missing. The brief is short enough to read on a phone."></textarea>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="resetBtn">Reset</button>
+    </div>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+    <p class="note" id="formNote" role="status"></p>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="slugStat">-</span><span class="l">Slug</span></div>
+    <div class="stat"><span class="n" id="stepCount">0</span><span class="l">Steps</span></div>
+    <div class="stat"><span class="n" id="wordCount">0</span><span class="l">Words</span></div>
+    <div class="stat"><span class="n" id="presetStat">Custom</span><span class="l">Starter</span></div>
+  </div>
+
+  <h2>Live dual output</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Tap a starter preset or fill the skill name to build both outputs.</p>
+    <div id="outWrap" hidden>
+      <div class="tabs" role="tablist" aria-label="Skill outputs">
+        <button class="tab" type="button" role="tab" id="tab-skill" data-out="skill" aria-controls="skillOut" aria-selected="true">SKILL.md file</button>
+        <button class="tab" type="button" role="tab" id="tab-plain" data-out="plain" aria-controls="plainOut" aria-selected="false">Plain paste-in prompt</button>
+      </div>
+      <div id="skillPane">
+        <p class="muted">Ready for Grok Bot, Claude Code, Codex, Cursor, or Gemini CLI.</p>
+        <label for="skillOut">SKILL.md file</label>
+        <textarea id="skillOut" class="out" rows="16" readonly></textarea>
+      </div>
+      <div id="plainPane" hidden>
+        <p class="muted">Ready for chat apps that do not load skill files, such as ChatGPT, Claude web, or Gemini.</p>
+        <label for="plainOut">Plain paste-in prompt</label>
+        <textarea id="plainOut" class="out" rows="16" readonly></textarea>
+      </div>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copySkill">Copy SKILL.md</button>
+        <button class="btn btn-red" type="button" id="copyPlain">Copy Plain Prompt</button>
+        <button class="btn" type="button" id="downloadSkill">Download SKILL.md</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, store your skill on a server, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraimerica-skill-builder";
+  var PRESETS = {
+    research: {
+      label: "Morning Research Brief",
+      short: "Research",
+      skillName: "Morning Research Brief",
+      skillSlug: "morning-research-brief",
+      whenUse: "Use this when I ask for a short morning brief of named sources.",
+      inputsNeeded: "The source list. The date. Any notes I already saved.",
+      workflow: "Read the source list and the date.\nOpen each named source I can actually reach.\nWrite one short item per source, with the source named.\nMark any missing fact as missing. Do not guess.",
+      neverDo: "Do not invent a source, quote, or number.\nDo not post, reply, or send anything.\nDo not pad the brief with filler.",
+      doneCheck: "Every item names a source. Missing facts are marked missing. The brief is short enough to read on a phone."
+    },
+    receipt: {
+      label: "Receipt and Expense Check",
+      short: "Receipt",
+      skillName: "Receipt and Expense Check",
+      skillSlug: "receipt-and-expense-check",
+      whenUse: "Use this when I paste a receipt or a short expense list and ask for a check.",
+      inputsNeeded: "The receipt text or notes. The date. The amount I expect, if I named one.",
+      workflow: "Read the receipt or expense list I pasted.\nList each line with the amount shown.\nAdd the lines and compare the total to the receipt total.\nFlag any line that is unclear or missing.",
+      neverDo: "Never move money, pay a bill, or buy anything.\nNever invent a total or a merchant.\nNever send the check to anyone unless I tap yes.",
+      doneCheck: "Each line matches the receipt. The totals add up. Anything unclear is flagged. No money moved."
+    },
+    factcheck: {
+      label: "Draft and Fact-Check Pass",
+      short: "Fact-check",
+      skillName: "Draft and Fact-Check Pass",
+      skillSlug: "draft-and-fact-check-pass",
+      whenUse: "Use this when I paste a draft I wrote and ask for a fact check.",
+      inputsNeeded: "The draft. The sources I named. Any claims I want checked.",
+      workflow: "Read the draft I pasted.\nList each claim that needs a source.\nMark each claim as checked, missing, or needs a source.\nReturn the draft unchanged unless I asked for edits.",
+      neverDo: "Do not post the draft. I press Post myself if I share it.\nDo not invent a source, quote, or number.\nDo not rewrite my voice unless I asked.",
+      doneCheck: "Each claim is marked checked, missing, or needs a source. The draft is still mine to keep or share."
+    }
+  };
+
+  var currentPreset = "";
+  var currentOut = "skill";
+  var slugTouched = false;
+  var pack = {skill:"", plain:""};
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ return $(id).value.replace(/\r/g, "").trim(); }
+  function words(text){
+    var m = String(text).trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+  function toSlug(name){
+    return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
+  }
+  function cleanSlug(raw){
+    var slug = toSlug(raw);
+    return slug || "untitled-skill";
+  }
+  function yamlQuote(text){
+    return '"' + String(text || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n+/g, " ") + '"';
+  }
+  function fieldOrEmpty(id){
+    return val(id) || "Not filled yet.";
+  }
+  function stepLines(){
+    var raw = val("workflow");
+    if(!raw) return [];
+    return raw.split("\n").map(function(line){ return line.replace(/^\s*\d+[\.\)]\s*/, "").trim(); }).filter(Boolean);
+  }
+  function numberedSteps(){
+    var steps = stepLines();
+    if(!steps.length) return "Not filled yet.";
+    return steps.map(function(step, i){ return (i + 1) + ". " + step; }).join("\n");
+  }
+  function neverLines(){
+    var raw = val("neverDo");
+    if(!raw) return "Not filled yet.";
+    return raw.split("\n").map(function(line){ return line.replace(/^\s*[-*]\s*/, "").trim(); }).filter(Boolean).map(function(line){
+      return "- " + line;
+    }).join("\n");
+  }
+  function kitReady(){ return !!(val("skillName") || currentPreset); }
+  function skillName(){ return val("skillName") || "Untitled skill"; }
+  function skillSlug(){ return cleanSlug(val("skillSlug") || val("skillName")); }
+  function descriptionText(){
+    var when = val("whenUse");
+    if(when) return when;
+    return "Use this skill when I ask for " + skillName() + ".";
+  }
+
+  function skillMd(){
+    return [
+      "---",
+      "name: " + skillSlug(),
+      "description: " + yamlQuote(descriptionText()),
+      "---",
+      "",
+      "# " + skillName(),
+      "",
+      "## When to use",
+      fieldOrEmpty("whenUse"),
+      "",
+      "## Inputs needed",
+      fieldOrEmpty("inputsNeeded"),
+      "",
+      "## Workflow",
+      numberedSteps(),
+      "",
+      "## Never do",
+      neverLines(),
+      "",
+      "## Done check",
+      fieldOrEmpty("doneCheck"),
+      "",
+      "Keep replies short enough to read on a phone. If a fact is missing, say so. Do not invent it. Do not post, reply, or send anything for me."
+    ].join("\n") + "\n";
+  }
+  function plainPrompt(){
+    return [
+      "Use this skill when the trigger below matches.",
+      "",
+      "Skill name",
+      skillName(),
+      "",
+      "When to use it",
+      fieldOrEmpty("whenUse"),
+      "",
+      "Inputs needed",
+      fieldOrEmpty("inputsNeeded"),
+      "",
+      "Step-by-step workflow",
+      numberedSteps(),
+      "",
+      "Never-do list",
+      neverLines(),
+      "",
+      "Done check",
+      fieldOrEmpty("doneCheck"),
+      "",
+      "Follow the workflow in order. Stop if an input is missing and ask me for it. Keep the reply short enough to read on a phone. Do not invent missing facts. Do not post, reply, or send anything for me."
+    ].join("\n") + "\n";
+  }
+
+  function setPresetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === currentPreset ? "true" : "false");
+    });
+  }
+  function setOutTabs(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab[data-out]"), function(btn){
+      btn.setAttribute("aria-selected", btn.getAttribute("data-out") === currentOut ? "true" : "false");
+    });
+    $("skillPane").hidden = currentOut !== "skill";
+    $("plainPane").hidden = currentOut !== "plain";
+  }
+  function syncSlugFromName(){
+    if(slugTouched) return;
+    $("skillSlug").value = toSlug($("skillName").value);
+  }
+  function render(){
+    if(!kitReady()){
+      $("stats").hidden = true;
+      $("outWrap").hidden = true;
+      $("emptyOut").hidden = false;
+      pack = {skill:"", plain:""};
+      $("skillOut").value = "";
+      $("plainOut").value = "";
+      return;
+    }
+    pack.skill = skillMd();
+    pack.plain = plainPrompt();
+    $("stats").hidden = false;
+    $("outWrap").hidden = false;
+    $("emptyOut").hidden = true;
+    $("skillOut").value = pack.skill;
+    $("plainOut").value = pack.plain;
+    $("slugStat").textContent = skillSlug();
+    $("stepCount").textContent = String(stepLines().length);
+    $("wordCount").textContent = String(words(pack.skill + "\n" + pack.plain));
+    $("presetStat").textContent = currentPreset && PRESETS[currentPreset] ? PRESETS[currentPreset].short : "Custom";
+    setOutTabs();
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The builder still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        preset: currentPreset,
+        out: currentOut,
+        slugTouched: slugTouched,
+        skillName: $("skillName").value,
+        skillSlug: $("skillSlug").value,
+        whenUse: $("whenUse").value,
+        inputsNeeded: $("inputsNeeded").value,
+        workflow: $("workflow").value,
+        neverDo: $("neverDo").value,
+        doneCheck: $("doneCheck").value
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save progress in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(data.preset && PRESETS[data.preset]) currentPreset = data.preset;
+      if(data.out === "plain" || data.out === "skill") currentOut = data.out;
+      slugTouched = !!data.slugTouched;
+      if(typeof data.skillName === "string") $("skillName").value = data.skillName;
+      if(typeof data.skillSlug === "string") $("skillSlug").value = data.skillSlug;
+      if(typeof data.whenUse === "string") $("whenUse").value = data.whenUse;
+      if(typeof data.inputsNeeded === "string") $("inputsNeeded").value = data.inputsNeeded;
+      if(typeof data.workflow === "string") $("workflow").value = data.workflow;
+      if(typeof data.neverDo === "string") $("neverDo").value = data.neverDo;
+      if(typeof data.doneCheck === "string") $("doneCheck").value = data.doneCheck;
+      return true;
+    }catch(e){ return false; }
+  }
+  function applyDefaults(){
+    currentPreset = "";
+    currentOut = "skill";
+    slugTouched = false;
+    $("skillName").value = "";
+    $("skillSlug").value = "";
+    $("whenUse").value = "";
+    $("inputsNeeded").value = "";
+    $("workflow").value = "";
+    $("neverDo").value = "";
+    $("doneCheck").value = "";
+  }
+  function applyPreset(id){
+    var preset = PRESETS[id];
+    if(!preset) return;
+    currentPreset = id;
+    slugTouched = false;
+    $("skillName").value = preset.skillName;
+    $("skillSlug").value = preset.skillSlug;
+    $("whenUse").value = preset.whenUse;
+    $("inputsNeeded").value = preset.inputsNeeded;
+    $("workflow").value = preset.workflow;
+    $("neverDo").value = preset.neverDo;
+    $("doneCheck").value = preset.doneCheck;
+    setPresetButtons();
+    $("presetNote").textContent = preset.label + " loaded. Edit any field and both outputs will update.";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    currentOut = "skill";
+    render();
+    saveState();
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the output, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  var loaded = loadState();
+  if(!loaded) applyDefaults();
+  setPresetButtons();
+  render();
+  if(loaded && kitReady()) $("saveNote").textContent = "Progress saved on this phone.";
+  else saveState();
+
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(btn){
+    btn.addEventListener("click", function(){
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+  });
+  $("skillName").addEventListener("input", function(){
+    currentPreset = "";
+    setPresetButtons();
+    syncSlugFromName();
+    $("formNote").textContent = "";
+    render();
+    saveState();
+  });
+  $("skillSlug").addEventListener("input", function(){
+    slugTouched = true;
+    currentPreset = "";
+    setPresetButtons();
+    $("skillSlug").value = $("skillSlug").value.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    $("formNote").textContent = "";
+    render();
+    saveState();
+  });
+  ["whenUse","inputsNeeded","workflow","neverDo","doneCheck"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      currentPreset = "";
+      setPresetButtons();
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-out]"), function(btn){
+    btn.addEventListener("click", function(){
+      currentOut = btn.getAttribute("data-out") || "skill";
+      $("copyNote").textContent = "";
+      setOutTabs();
+      saveState();
+    });
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    applyDefaults();
+    setPresetButtons();
+    $("presetNote").textContent = "";
+    $("formNote").textContent = "Reset. The slug will follow the skill name again.";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+    $("skillName").focus();
+  });
+
+  $("copySkill").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill the skill name first."; return; }
+    copyText(pack.skill || skillMd(), $("copyNote"), "SKILL.md copied.");
+  });
+  $("copyPlain").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill the skill name first."; return; }
+    copyText(pack.plain || plainPrompt(), $("copyNote"), "Plain prompt copied. Paste it into the chat app you already use.");
+  });
+  $("downloadSkill").addEventListener("click", function(){
+    if(!kitReady()){ $("copyNote").textContent = "Tap a starter preset or fill the skill name first."; return; }
+    downloadText("SKILL.md", pack.skill || skillMd());
+    $("copyNote").textContent = "SKILL.md download started.";
+  });
+})();
+</script>
+</body>
+</html>
