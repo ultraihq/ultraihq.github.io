@@ -217,7 +217,7 @@ def render(card: dict[str, str]) -> None:
     title_font = font(FONT_BOLD, 58)
     sub_font = font(FONT_MED, 30)
     foot_font = font(FONT_MED, 24)
-    draw.text((128, 46), "@UltrAimerica", font=brand_font, fill=WHITE)
+    draw.text((128, 46), "@UltrAiHQ", font=brand_font, fill=WHITE)
     draw.text((56, 168), card["kicker"], font=kicker_font, fill=RED)
     y = 214
     for line in wrap(draw, card["title"], title_font, 1080):
@@ -227,7 +227,7 @@ def render(card: dict[str, str]) -> None:
     for line in wrap(draw, card["sub"], sub_font, 1080):
         draw.text((56, y), line, font=sub_font, fill=MUTED)
         y += 40
-    draw.text((56, 548), "ultraimerica.github.io", font=foot_font, fill=INK)
+    draw.text((56, 548), "ultraihq.github.io", font=foot_font, fill=INK)
     OUT.mkdir(parents=True, exist_ok=True)
     img.save(OUT / card["file"], "PNG", optimize=True)
 

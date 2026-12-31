@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlparse
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://ultraimerica.github.io"
+SITE = "https://ultraihq.github.io"
 DATA_FILE = ROOT / "blocklist-checker" / "data.txt"
 SKIP_DIRS = {".git", "scripts", "__pycache__"}
 REQUIRED_META = (
@@ -221,8 +221,8 @@ def check_html_pages(errors: list[str]) -> list[Path]:
             fail(errors, f"{rel}: og:url {og_url!r} does not match {expected!r}.")
 
         creator = meta_content(parser, "name", "twitter:creator")
-        if creator and creator != "@UltrAimerica":
-            fail(errors, f"{rel}: twitter:creator must be @UltrAimerica.")
+        if creator and creator != "@UltrAiHQ":
+            fail(errors, f"{rel}: twitter:creator must be @UltrAiHQ.")
 
         card = meta_content(parser, "name", "twitter:card")
         if card and card != "summary_large_image":
@@ -308,8 +308,8 @@ def check_robots_and_sitemap(errors: list[str], pages: list[Path]) -> None:
         fail(errors, "robots.txt is missing from the repo root.")
     else:
         text = robots.read_text(encoding="utf-8")
-        if "Sitemap: https://ultraimerica.github.io/sitemap.xml" not in text:
-            fail(errors, "robots.txt must point to https://ultraimerica.github.io/sitemap.xml.")
+        if "Sitemap: https://ultraihq.github.io/sitemap.xml" not in text:
+            fail(errors, "robots.txt must point to https://ultraihq.github.io/sitemap.xml.")
         if "Allow: /" not in text and "Disallow:" not in text:
             fail(errors, "robots.txt should allow crawling of the public site.")
 
