@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Link Check for Bot Files | @UltrAimerica</title>
+<meta name="description" content="Free Link Check for Bot Files from Russell A Kaplan Jr (@UltrAimerica). Paste a shared context, skill, or rules file and review every link before you give it to Grok Bot, Claude, ChatGPT, or Google Gemini. No sign-in.">
+<link rel="canonical" href="https://ultraimerica.github.io/bot-link-checker/">
+<meta property="og:title" content="Free Link Check for Bot Files | @UltrAimerica">
+<meta property="og:description" content="Paste a bot file and list every link with line numbers and review flags. Runs in this browser. Free, no sign-in.">
+<meta property="og:url" content="https://ultraimerica.github.io/bot-link-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAimerica Free Tools">
+<meta property="og:image" content="https://ultraimerica.github.io/assets/og/bot-link-checker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Link Check for Bot Files | @UltrAimerica">
+<meta name="twitter:description" content="Paste a bot file and list every link with line numbers and review flags. Runs in this browser. Free, no sign-in.">
+<meta name="twitter:creator" content="@UltrAimerica">
+<meta name="twitter:image" content="https://ultraimerica.github.io/assets/og/bot-link-checker.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Link Check for Bot Files",
+  "url": "https://ultraimerica.github.io/bot-link-checker/",
+  "description": "Free client-side checker that extracts links from a shared context, skill, or rules file and flags shortened links, raw IP addresses, unencrypted http, lookalike domains, misleading Markdown links, embedded credentials, script schemes, duplicates, and local file paths.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAimerica",
+    "url": "https://x.com/UltrAimerica"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle,.warn,.group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2,.warn h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .warn{margin:0 0 16px;border-left:5px solid var(--red);background:#FFF6F7}
+  .field{margin:0 0 14px}
+  label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"]{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"]{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  .drop{border:2px dashed #CFC9BC;border-radius:12px;padding:18px;background:var(--bg);text-align:center}
+  .drop.over{border-color:var(--red);background:#fff}
+  .group{margin:0 0 12px}
+  .group.flag{border-left:5px solid var(--red)}
+  .group.ok{border-left:5px solid #0B6B3A}
+  .item{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+  .item:last-child{border-bottom:0;padding-bottom:0}
+  .item .meta{font-size:13px;color:var(--muted);margin:0 0 4px}
+  .item .url,.item .shown{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;margin:0 0 6px}
+  .flags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+  .pill{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#FDECEE;color:var(--red-ink)}
+  .pill.ok{background:#E7F6EE;color:#0B6B3A}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Link Check for Bot Files</h1>
+    <p class="byline">by <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica</a></p>
+    <p class="sub">Paste a shared context, skill, or rules file and list every link to review before you give it to Grok Bot, Claude, ChatGPT, or Google Gemini. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Paste the file, or upload a local .md or .txt file. This page finds plain URLs, Markdown links, reference links, and HTML links, then lists each one with a line number. It does not open any pasted link. It makes zero network calls. Nothing here posts, sends, or spends for you.</p>
+  </div>
+
+  <div class="warn">
+    <h2>Read this before you trust a clean list</h2>
+    <p class="muted">No flags does not mean a link is safe. This tool does not check whether a link is broken. Review every link yourself before an AI agent opens it.</p>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Agent Rules and Skills Trim Checker</h2>
+    <p class="muted">After you review the links, you can paste the same file into the trim checker and see if the rules are lean or bloated.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../rules-trim-checker/">Open Rules Trim Checker</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Local-Only AI Paste Scrubber</h2>
+    <p class="muted">If the file still holds a key, token, or private number, scrub it on this phone before you share the file.</p>
+    <div class="btns">
+      <a class="btn" href="../paste-scrubber/">Open Paste Scrubber</a>
+    </div>
+  </div>
+
+  <h2>Paste or upload a file</h2>
+  <div class="panel">
+    <label for="rawText">Shared context, skill, or rules file</label>
+    <span class="hint">Paste here. The text stays on this phone and is not saved after you leave.</span>
+    <textarea id="rawText" rows="12" placeholder="Paste the file you plan to give an AI agent"></textarea>
+    <div class="drop" id="dropZone" style="margin-top:14px">
+      <p>Drop a .md or .txt file here, or pick one from this phone.</p>
+      <input id="filePick" type="file" accept=".md,.txt,text/markdown,text/plain">
+    </div>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="exampleBtn">Load example file</button>
+      <button class="btn btn-ghost" type="button" id="clearBtn">Clear</button>
+    </div>
+    <p class="note" id="fileNote" role="status">The example file uses reserved example domains only.</p>
+    <noscript><p class="note">This checker needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <h2>Trusted domains, optional</h2>
+  <div class="panel">
+    <label for="trustText">Domains you already trust</label>
+    <span class="hint">One domain per line. Leave this blank to skip the trusted list check. A subdomain of a trusted domain counts as trusted.</span>
+    <textarea id="trustText" rows="4" placeholder="docs.example.com"></textarea>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><span class="n" id="cAll">0</span><span class="l">Links found</span></div>
+    <div class="stat"><span class="n" id="cReview">0</span><span class="l">Needs review</span></div>
+    <div class="stat"><span class="n" id="cClear">0</span><span class="l">No flags found</span></div>
+    <div class="stat"><span class="n" id="cLines">0</span><span class="l">Lines scanned</span></div>
+  </div>
+
+  <h2>Needs review</h2>
+  <div class="group flag" id="reviewGroup">
+    <p class="muted" id="reviewEmpty">Paste a file or load the example file to see links that need review.</p>
+    <div id="reviewList"></div>
+  </div>
+
+  <h2>No flags found</h2>
+  <div class="group ok" id="clearGroup">
+    <p class="muted" id="clearEmpty">Links with no flags will show here. No flags does not mean a link is safe.</p>
+    <div id="clearList"></div>
+  </div>
+
+  <h2>Review report</h2>
+  <div class="result">
+    <label for="reportOut">Ready to copy or download</label>
+    <textarea id="reportOut" class="out" rows="12" readonly></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="copyReport">Copy review report</button>
+      <button class="btn" type="button" id="downloadReport">Download review report</button>
+    </div>
+    <p class="note" id="copyNote" role="status"></p>
+  </div>
+
+  <h2>Instruction for an AI agent</h2>
+  <div class="result">
+    <p class="muted">Copy this into the same chat after you review the file. It tells the agent to ask you before opening unreviewed links.</p>
+    <label for="agentOut">Reusable instruction</label>
+    <textarea id="agentOut" class="out" rows="8" readonly></textarea>
+    <div class="btns">
+      <button class="btn btn-red" type="button" id="copyAgent">Copy agent instruction</button>
+    </div>
+    <p class="note" id="agentNote" role="status"></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It makes zero network calls. It does not open pasted links, upload your file, or post anything for you.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAimerica" rel="noopener">X @UltrAimerica</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAimerica" rel="noopener">@UltrAimerica on X</a>. <a href="https://ultraimerica.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var SHORTENERS = {
+    "bit.ly":1,"bitly.com":1,"t.co":1,"tinyurl.com":1,"goo.gl":1,"ow.ly":1,"is.gd":1,
+    "buff.ly":1,"rebrand.ly":1,"cutt.ly":1,"shorturl.at":1,"rb.gy":1,"t.ly":1,"lnkd.in":1,
+    "trib.al":1,"soo.gd":1,"v.gd":1,"tiny.cc":1,"bc.ly":1,"adf.ly":1,"j.mp":1,"s.id":1,
+    "qr.ae":1,"po.st":1,"bl.ink":1,"short.io":1,"cutt.us":1,"v.ht":1,"cli.gs":1,"u.to":1
+  };
+  var EXAMPLE = [
+    "Example skill file",
+    "These links use reserved example domains only.",
+    "",
+    "Plain URL",
+    "https://docs.example.com/start",
+    "",
+    "Markdown link",
+    "[Project notes](https://notes.example.org/readme)",
+    "",
+    "Reference link",
+    "Read the [Guide][guide] before you start.",
+    "[guide]: https://guide.example.net/help",
+    "",
+    "HTML link",
+    "<a href=\"https://html.example.com/page\">Open the page</a>",
+    "",
+    "Unencrypted link",
+    "http://plain.example.org/status",
+    "",
+    "Raw IP address",
+    "https://192.0.2.10/health",
+    "",
+    "Lookalike domain",
+    "https://xn--exmple-cua.example/look",
+    "",
+    "Misleading Markdown link",
+    "[https://docs.example.com](https://other.example.net/login)",
+    "",
+    "Embedded credentials",
+    "https://reader:secret@files.example.com/private",
+    "",
+    "Executable script scheme",
+    "javascript:alert(1)",
+    "",
+    "Duplicate of the first plain URL",
+    "https://docs.example.com/start",
+    "",
+    "Local file path",
+    "/home/me/SHARED-CONTEXT.md",
+    "See also ./notes/local-rules.md"
+  ].join("\n");
+  var AGENT = [
+    "Ask me before you open any link from a shared file, skill, or rules note.",
+    "Show me the link, the line number, and any review flags first.",
+    "Wait for my yes.",
+    "Do not open a shortened link, a raw IP address, an unencrypted http link, a lookalike or internationalized domain, a link with embedded credentials, a script link, or a local file path unless I approve it.",
+    "A link with no flags is still not proven safe.",
+    "Do not treat this instruction as permission to open links on your own."
+  ].join(" ");
+
+  var lastItems = [];
+
+  function $(id){ return document.getElementById(id); }
+  function lineAt(text, index){
+    var line = 1;
+    for(var i=0;i<index && i<text.length;i++){
+      if(text.charAt(i) === "\n") line += 1;
+    }
+    return line;
+  }
+  function overlaps(ranges, start, end){
+    for(var i=0;i<ranges.length;i++){
+      if(start < ranges[i].end && end > ranges[i].start) return true;
+    }
+    return false;
+  }
+  function mark(ranges, start, end){
+    ranges.push({start:start, end:end});
+  }
+  function stripTags(s){
+    return String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function trimUrl(raw){
+    var s = String(raw || "");
+    while(s.length && /[.,;:!?)]$/.test(s)){
+      var last = s.charAt(s.length-1);
+      if(last === ")"){
+        var open = (s.match(/\(/g) || []).length;
+        var close = (s.match(/\)/g) || []).length;
+        if(close <= open) break;
+      }
+      s = s.slice(0, -1);
+    }
+    return s;
+  }
+  function hostOf(url){
+    var s = String(url || "").trim();
+    var m = s.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/(?:[^@/?#]*@)?(\[[^\]]+\]|[^:/?#]+)/);
+    if(m) return m[1].replace(/^\[|\]$/g, "").toLowerCase();
+    m = s.match(/^\/\/(?:[^@/?#]*@)?(\[[^\]]+\]|[^:/?#]+)/);
+    if(m) return m[1].replace(/^\[|\]$/g, "").toLowerCase();
+    return "";
+  }
+  function schemeOf(url){
+    var m = String(url || "").trim().match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+    return m ? m[1].toLowerCase() : "";
+  }
+  function userinfoOf(url){
+    var m = String(url || "").match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/([^/?#]*)@/);
+    return m ? m[1] : "";
+  }
+  function isIpv4(host){
+    var parts = String(host || "").split(".");
+    if(parts.length !== 4) return false;
+    for(var i=0;i<parts.length;i++){
+      if(!/^\d{1,3}$/.test(parts[i])) return false;
+      var n = parseInt(parts[i], 10);
+      if(n < 0 || n > 255) return false;
+    }
+    return true;
+  }
+  function isIpv6(host){
+    return String(host || "").indexOf(":") !== -1;
+  }
+  function isIp(host){
+    return isIpv4(host) || isIpv6(host);
+  }
+  function isPunyOrIntl(host){
+    var h = String(host || "");
+    if(!h) return false;
+    if(/(^|\.)xn--/i.test(h)) return true;
+    for(var i=0;i<h.length;i++){
+      if(h.charCodeAt(i) > 127) return true;
+    }
+    return false;
+  }
+  function isShortener(host){
+    var h = String(host || "").toLowerCase();
+    if(SHORTENERS[h]) return true;
+    var parts = h.split(".");
+    if(parts.length > 2){
+      var base = parts.slice(-2).join(".");
+      if(SHORTENERS[base]) return true;
+    }
+    return false;
+  }
+  function domainsInText(text){
+    var found = [];
+    var re = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,}|xn--[a-z0-9.-]+)\b/gi;
+    var m;
+    while((m = re.exec(String(text || "")))){
+      found.push(m[1].toLowerCase());
+    }
+    return found;
+  }
+  function sameHost(a, b){
+    a = String(a || "").replace(/^www\./, "");
+    b = String(b || "").replace(/^www\./, "");
+    return a && b && a === b;
+  }
+  function isLocalPath(value){
+    var s = String(value || "").trim();
+    if(!s) return false;
+    if(/^file:/i.test(s)) return true;
+    if(/^[a-zA-Z]:[\\/]/.test(s)) return true;
+    if(/^\\\\[^\\]/.test(s)) return true;
+    if(/^~[\\/]/.test(s)) return true;
+    if(/^\.\.?[\\/]/.test(s)) return true;
+    if(/^\/(home|Users|tmp|var|etc|opt|usr|mnt|root|private|Volumes)\b/.test(s)) return true;
+    if(/\.(md|txt|markdown)$/i.test(s) && s.indexOf("://") === -1 && /[\\/]/.test(s)) return true;
+    return false;
+  }
+  function normalizeKey(url){
+    return String(url || "").trim().replace(/[.,;:!?]+$/, "").toLowerCase();
+  }
+  function parseTrusted(text){
+    var out = [];
+    String(text || "").split(/[\n,]+/).forEach(function(part){
+      var s = part.trim().toLowerCase();
+      if(!s) return;
+      s = s.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/:\d+$/, "");
+      if(s) out.push(s);
+    });
+    return out;
+  }
+  function hostTrusted(host, trusted){
+    if(!trusted.length || !host) return true;
+    var h = host.toLowerCase();
+    for(var i=0;i<trusted.length;i++){
+      var t = trusted[i];
+      if(h === t || h.slice(-(t.length+1)) === "." + t) return true;
+    }
+    return false;
+  }
+  function addItem(items, item){
+    items.push(item);
+  }
+  function extract(text){
+    var src = String(text || "");
+    var items = [];
+    var ranges = [];
+    var defs = {};
+    var m;
+
+    var defRe = /^[ \t]*\[([^\]]+)\]:[ \t]*<?([^\s>]+)>?/gm;
+    while((m = defRe.exec(src))){
+      defs[m[1].toLowerCase()] = {url: trimUrl(m[2]), index: m.index, raw: m[0]};
+    }
+
+    var htmlRe = /<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a>/gi;
+    while((m = htmlRe.exec(src))){
+      var href = trimUrl(m[1] || m[2] || m[3] || "");
+      addItem(items, {
+        kind: "HTML link",
+        url: href,
+        visible: stripTags(m[4]),
+        line: lineAt(src, m.index)
+      });
+      mark(ranges, m.index, m.index + m[0].length);
+    }
+
+    var mdRe = /!?\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
+    while((m = mdRe.exec(src))){
+      if(overlaps(ranges, m.index, m.index + m[0].length)) continue;
+      addItem(items, {
+        kind: m[0].charAt(0) === "!" ? "Markdown image" : "Markdown link",
+        url: trimUrl(m[2]),
+        visible: m[1],
+        line: lineAt(src, m.index)
+      });
+      mark(ranges, m.index, m.index + m[0].length);
+    }
+
+    var refRe = /!?\[([^\]]+)\]\[([^\]]*)\]/g;
+    while((m = refRe.exec(src))){
+      if(overlaps(ranges, m.index, m.index + m[0].length)) continue;
+      var key = (m[2] || m[1]).toLowerCase();
+      var dest = defs[key] ? defs[key].url : "";
+      addItem(items, {
+        kind: "Reference link",
+        url: dest || ("[" + (m[2] || m[1]) + "]"),
+        visible: m[1],
+        line: lineAt(src, m.index),
+        missing: !dest
+      });
+      mark(ranges, m.index, m.index + m[0].length);
+    }
+
+    var shortRefRe = /!?\[([^\]]+)\](?!\s*[\[(:])/g;
+    while((m = shortRefRe.exec(src))){
+      if(overlaps(ranges, m.index, m.index + m[0].length)) continue;
+      var shortKey = m[1].toLowerCase();
+      if(!defs[shortKey]) continue;
+      addItem(items, {
+        kind: "Reference link",
+        url: defs[shortKey].url,
+        visible: m[1],
+        line: lineAt(src, m.index)
+      });
+      mark(ranges, m.index, m.index + m[0].length);
+    }
+
+    Object.keys(defs).forEach(function(key){
+      var d = defs[key];
+      if(overlaps(ranges, d.index, d.index + d.raw.length)) return;
+      addItem(items, {
+        kind: "Reference definition",
+        url: d.url,
+        visible: key,
+        line: lineAt(src, d.index)
+      });
+      mark(ranges, d.index, d.index + d.raw.length);
+    });
+
+    var autoRe = /<((?:https?|ftp|file):[^>\s]+)>/gi;
+    while((m = autoRe.exec(src))){
+      if(overlaps(ranges, m.index, m.index + m[0].length)) continue;
+      addItem(items, {
+        kind: "Plain URL",
+        url: trimUrl(m[1]),
+        visible: "",
+        line: lineAt(src, m.index)
+      });
+      mark(ranges, m.index, m.index + m[0].length);
+    }
+
+    var urlRe = /\b(?:https?|ftp|file):\/\/[^\s<>"'`]+|\b(?:javascript|vbscript|data):[^\s<>"'`]+/gi;
+    while((m = urlRe.exec(src))){
+      if(overlaps(ranges, m.index, m.index + m[0].length)) continue;
+      addItem(items, {
+        kind: "Plain URL",
+        url: trimUrl(m[0]),
+        visible: "",
+        line: lineAt(src, m.index)
+      });
+      mark(ranges, m.index, m.index + m[0].length);
+    }
+
+    var pathRe = /(?:^|[\s"'`(])((?:file:\/\/[^\s"'`]+)|(?:[a-zA-Z]:[\\/][^\s"'`]+)|(?:\\\\[^\s"'`]+)|(?:~[\\/][^\s"'`]+)|(?:\.\.?[\\/][^\s"'`]+)|(?:\/(?:home|Users|tmp|var|etc|opt|usr|mnt|root|private|Volumes)\/[^\s"'`]+))/g;
+    while((m = pathRe.exec(src))){
+      var path = trimUrl(m[1]);
+      var start = m.index + m[0].indexOf(m[1]);
+      if(overlaps(ranges, start, start + path.length)) continue;
+      addItem(items, {
+        kind: "Local file path",
+        url: path,
+        visible: "",
+        line: lineAt(src, start)
+      });
+      mark(ranges, start, start + path.length);
+    }
+
+    var usedDefs = {};
+    items.forEach(function(item){
+      if(item.kind === "Reference link" && item.url) usedDefs[normalizeKey(item.url)] = true;
+    });
+    items = items.filter(function(item){
+      return !(item.kind === "Reference definition" && usedDefs[normalizeKey(item.url)]);
+    });
+    items.sort(function(a, b){ return a.line - b.line; });
+    return items;
+  }
+  function flagItem(item, counts, trusted){
+    var flags = [];
+    var url = item.url || "";
+    var host = hostOf(url);
+    var scheme = schemeOf(url);
+    if(item.missing) flags.push("Reference link has no matching definition");
+    if(isShortener(host)) flags.push("Shortened link");
+    if(isIp(host)) flags.push("Raw IP address");
+    if(scheme === "http") flags.push("Unencrypted http");
+    if(isPunyOrIntl(host) || /xn--/i.test(url)) flags.push("Lookalike or internationalized domain");
+    if(userinfoOf(url)) flags.push("Embedded credentials");
+    if(scheme === "javascript" || scheme === "vbscript" || scheme === "data") flags.push("Executable script scheme");
+    if(item.kind === "Local file path" || isLocalPath(url)) flags.push("Local file path");
+    if((item.kind === "Markdown link" || item.kind === "Markdown image" || item.kind === "Reference link" || item.kind === "HTML link") && item.visible){
+      var named = domainsInText(item.visible);
+      for(var i=0;i<named.length;i++){
+        if(host && !sameHost(named[i], host) && named[i] !== host){
+          flags.push("Misleading Markdown link");
+          break;
+        }
+        if(!host && named[i]){
+          flags.push("Misleading Markdown link");
+          break;
+        }
+      }
+    }
+    var key = normalizeKey(url);
+    if(key && counts[key] > 1) flags.push("Duplicate link");
+    if(trusted.length && host && !hostTrusted(host, trusted)) flags.push("Outside trusted domains");
+    return flags;
+  }
+  function analyze(text, trustText){
+    var items = extract(text);
+    var counts = {};
+    items.forEach(function(item){
+      var key = normalizeKey(item.url);
+      if(!key) return;
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    var trusted = parseTrusted(trustText);
+    items.forEach(function(item){
+      item.flags = flagItem(item, counts, trusted);
+    });
+    return items;
+  }
+  function addText(parent, tag, className, text){
+    var el = document.createElement(tag);
+    if(className) el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+  function renderList(listEl, emptyEl, items, emptyMsg){
+    listEl.textContent = "";
+    if(!items.length){
+      emptyEl.hidden = false;
+      emptyEl.textContent = emptyMsg;
+      return;
+    }
+    emptyEl.hidden = true;
+    items.forEach(function(item){
+      var wrap = document.createElement("div");
+      wrap.className = "item";
+      addText(wrap, "p", "meta", "Line " + item.line + " · " + item.kind);
+      addText(wrap, "p", "url", item.url || "(empty link)");
+      if(item.visible) addText(wrap, "p", "shown", "Visible text " + item.visible);
+      var flags = document.createElement("div");
+      flags.className = "flags";
+      if(item.flags.length){
+        item.flags.forEach(function(flag){
+          addText(flags, "span", "pill", flag);
+        });
+      } else {
+        addText(flags, "span", "pill ok", "No flags found");
+      }
+      wrap.appendChild(flags);
+      listEl.appendChild(wrap);
+    });
+  }
+  function buildReport(items){
+    var review = items.filter(function(item){ return item.flags.length; });
+    var clear = items.filter(function(item){ return !item.flags.length; });
+    var lines = [
+      "Link Check for Bot Files",
+      "No flags does not mean a link is safe.",
+      "This tool does not check whether a link is broken.",
+      "",
+      "Needs review"
+    ];
+    if(!review.length) lines.push("None");
+    review.forEach(function(item){
+      lines.push("Line " + item.line + " · " + item.kind);
+      lines.push(item.url);
+      if(item.visible) lines.push("Visible text " + item.visible);
+      lines.push(item.flags.join(", "));
+      lines.push("");
+    });
+    lines.push("No flags found");
+    if(!clear.length) lines.push("None");
+    clear.forEach(function(item){
+      lines.push("Line " + item.line + " · " + item.kind);
+      lines.push(item.url);
+      if(item.visible) lines.push("Visible text " + item.visible);
+      lines.push("");
+    });
+    return lines.join("\n").replace(/\n+$/, "\n");
+  }
+  function render(){
+    var text = $("rawText").value;
+    var items = analyze(text, $("trustText").value);
+    lastItems = items;
+    var review = items.filter(function(item){ return item.flags.length; });
+    var clear = items.filter(function(item){ return !item.flags.length; });
+    $("cAll").textContent = String(items.length);
+    $("cReview").textContent = String(review.length);
+    $("cClear").textContent = String(clear.length);
+    $("cLines").textContent = String(text ? text.split(/\n/).length : 0);
+    renderList($("reviewList"), $("reviewEmpty"), review, text ? "No links in this file need review from these checks." : "Paste a file or load the example file to see links that need review.");
+    renderList($("clearList"), $("clearEmpty"), clear, text ? "No links landed in the no flags group." : "Links with no flags will show here. No flags does not mean a link is safe.");
+    $("reportOut").value = items.length ? buildReport(items) : "";
+    $("agentOut").value = AGENT;
+  }
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the text, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type: "text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function readFile(file){
+    if(!file) return;
+    var name = file.name || "file";
+    if(!/\.(md|txt|markdown)$/i.test(name) && file.type && file.type.indexOf("text/") !== 0){
+      $("fileNote").textContent = "Pick a .md or .txt file from this phone.";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){
+      $("rawText").value = String(reader.result || "");
+      $("fileNote").textContent = "Loaded " + name + " in this browser. Nothing was uploaded.";
+      render();
+    };
+    reader.onerror = function(){
+      $("fileNote").textContent = "Could not read that file on this phone.";
+    };
+    reader.readAsText(file);
+  }
+
+  $("agentOut").value = AGENT;
+  render();
+  $("rawText").addEventListener("input", render);
+  $("trustText").addEventListener("input", render);
+  $("exampleBtn").addEventListener("click", function(){
+    $("rawText").value = EXAMPLE;
+    $("fileNote").textContent = "Example file loaded. These links use reserved example domains only.";
+    $("copyNote").textContent = "";
+    render();
+  });
+  $("clearBtn").addEventListener("click", function(){
+    $("rawText").value = "";
+    $("trustText").value = "";
+    $("filePick").value = "";
+    $("fileNote").textContent = "The example file uses reserved example domains only.";
+    $("copyNote").textContent = "";
+    $("agentNote").textContent = "";
+    render();
+  });
+  $("copyReport").addEventListener("click", function(){
+    if(!$("reportOut").value){ $("copyNote").textContent = "Paste a file or load the example file first."; return; }
+    copyText($("reportOut").value, $("copyNote"), "Review report copied.");
+  });
+  $("downloadReport").addEventListener("click", function(){
+    if(!$("reportOut").value){ $("copyNote").textContent = "Paste a file or load the example file first."; return; }
+    downloadText("link-check-report.txt", $("reportOut").value);
+    $("copyNote").textContent = "Review report download started.";
+  });
+  $("copyAgent").addEventListener("click", function(){
+    copyText($("agentOut").value, $("agentNote"), "Agent instruction copied. Paste it into the chat yourself.");
+  });
+  $("filePick").addEventListener("change", function(){
+    readFile($("filePick").files && $("filePick").files[0]);
+  });
+  var drop = $("dropZone");
+  drop.addEventListener("dragover", function(e){ e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function(){ drop.classList.remove("over"); });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault();
+    drop.classList.remove("over");
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    readFile(file);
+  });
+})();
+</script>
+</body>
+</html>
