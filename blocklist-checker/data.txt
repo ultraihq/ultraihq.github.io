@@ -1,4 +1,4 @@
-#K 2026-12-31T14:08:45Z
+#K 2027-01-01T14:16:43Z
 cn04pqi46fia|
 57z9or|
 dw4z67xwpiww|
@@ -28,12 +28,19 @@ ak0735gzjapv|
 |papitrumpo
 84oi0j1iklj4|
 |veryansin_tv
-#L 2026-12-31T12:31:09Z
+#L 2027-01-01T11:32:57Z
+g8ag82v71ts0|PegYardApps|C|1z1
+a24wd5f6vi82|justAnotherDevv|C|1z1
+7bpb2f|TheArqamJ|C|1z1
+g8noaf831qm9|AIWorthCheck|C|1z0
+g75cbh5j2lfl|TapeTokensAI|C|1z0
 g5nd4u790rgg|TNTBoomv5|C|1z0
 fpslcer3gf7k|Krutivijay|C|1z0
 flqj0ng2aiv4|zolescoagency|C|1z0
 fcxint0mm6f4|Revelionai|C|1z0
 epjq661casqp|Timhrt_|C|1z0
+cxpfhdn8gb29|theanurag219|C|1z0
+6z8seeu4dd6o|kapir0v|C|1z0
 15drl1h|quantolix|C|1z0
 mrmewv|Amarilewissimps|C|1z0
 mkascc|TheArslanNasir|C|1z0
@@ -946,7 +953,6 @@ e9bu8cs34a9s|cuemnee|C|1y1
 e8yee149ih37|sofiar8587025|C|1y1
 e8hxxe68fsw0|superdapp|C|1y1
 e6tcpefg8pog|Teevs7678|C|1y1
-e3tvdmm21m2o|evrendag1284|C|1y1
 e3qphnekadq8|PingYea155948|C|1y1
 e30yty13ta80|Teazelbtc|C|1y1
 e2roignspog0|hello_amani|C|1y1
@@ -1148,7 +1154,6 @@ a3eh7x51ciyo|satvikmaker|C|1y1
 1e6i9wu|99perceptions|C|1y1
 1d5bx4t|amranihicham5|C|1y1
 1cvqvn8|doctorwasif|C|1y1
-1bpmu1c|ShetolIslam|C|1y1
 15uqkjk|arrrslannn|C|1y1
 12vx4f5|vitverb|C|1y1
 11jiurk|MissDelulu9|C|1y1
@@ -1853,12 +1858,12 @@ adf085gkpm2q|SRKDAN|C|1xy
 aczh1n0zjapu|Jerry94_HC|C|1xy
 act8sl2hv7cx|samongaro_|C|1xy
 acp7g11pfdog|itethanguo|C|1xy
+#L 2027-01-01T11:32:57Z
 accasno1f9q9|Vision33X|C|1xy
 aas2m6in5pmy|ASIHubHQ|C|1xy
 aak9xp64cu82|Sherazzhs|C|1xy
 aa6l2epmigw0|victor_bigfield|C|1xy
 a91x7dwnx8gc|PazarkerShon|C|1xy
-#L 2026-12-31T12:31:09Z
 a7dj0c7anbi9|xdezzyy|C|1xy
 a71mw153rytd|BoumboNoKen|C|1xy
 a6qwz24gd62o|Pepecash_sol|C|1xy
@@ -2902,7 +2907,7 @@ a5npls|atharcrypto|F|
 16irap|vpodugu|F|
 zemst|hisashikomiya|U|
 romr1|raulnogales|F|
-#R 2026-12-31T12:31:09Z
+#R 2027-01-01T11:32:57Z
 dttn2ezfftvk|benzigar_alvin|q|1xu
 16cq2ri|AGI_Tiramisu|a|1xw
 bwi4u6|AhuraDeus|a|1xw
@@ -3804,12 +3809,12 @@ bdhdhzn5qolc|caothongdev01|q|1y1
 17j5h0|carcass666|q|1y1
 4ixhmq|carlborgly|q|1y1
 92m8wc061gjk|Carlosdavila007|q|1y1
+#R 2027-01-01T11:32:57Z
 cdacx9uaujgg|cdl_concerts|q|1y1
 ejo3f9l0w3y8|cengotengo|q|1y1
 9jpw8mq4b30g|ChandlerSupple|q|1y1
 jjp6a7|chandrahasM1|q|1y1
 dunhsuj7cw00|Chewbacca_Clan|q|1y1
-#R 2026-12-31T12:31:09Z
 7d1w75|chih98|q|1y1
 8ksdagni7tog|chiitan7407|q|1y1
 b7eho5s3ttz4|chillenow|q|1y1
@@ -4999,7 +5004,7 @@ crd8t3ykw8p4|shinokamixx|a|1yb
 e3izwn0adwjl|chriscompiles|a|1yi
 clsmj8gxpzb5|inc_ongi|a|1yi
 730l3x|itsKamadh|a|1yi
-#C 2026-12-31T14:08:42Z
+#C 2027-01-01T14:16:40Z
 16pe5|fishjar|11|6|12|85|85
 3nsgc|dkubb|1|0|1|85|
 6ujzm|ladyxtel|1|0|26|70|
@@ -5656,12 +5661,12 @@ zy4jh8|s3a1r0a3|2|0|2|95|
 8wrnzkt3pf5s|devameer0|2|0|2|70|
 8x3ik3qc5ibl|dens_club|36|0|36|73|
 8xi9bpq5hxc5|nftchains|1|0|1|65|
+#C 2027-01-01T14:16:40Z
 8y3itnqbrgn6|i_amshiti|41|7|41|90|85
 8yg1j6uxineo|trathoa|44|41|44|85|85
 8yj7cnaxrv9c|hironobu_puti|2|0|2|70|
 8ykm5r266rr6|maxwell_lenoir|8|0|9|90|
 8zv33pr6z0n4|cheuk_baby|7|0|7|73|
-#C 2026-12-31T14:08:42Z
 90597d57zugy|karlarboledas|10|0|10|90|
 909rs7ddcjrb|mughal3_1_3|1|0|19|86|
 90hns2wynv9c|yasulog2|17|0|18|70|
@@ -7197,12 +7202,12 @@ f2cmaimki70g|fumihikoota2|1|0|1|65|
 f2d8iax8g004|jack1191484|1|0|1|70|
 f2g6msj4u41s|0xkaifx|1|1|1|70|70
 f2mdgnnntx50|x_research_kr|3|0|3|80|
+#C 2027-01-01T14:16:40Z
 f2mkdhz6xm2o|kabelsalat_info|2|1|3|85|85
 f2w1thzr6dc8|im___saraaa|15|0|15|85|
 f33rdd1mypkz|0xm4sud|1|0|1|80|
 f39t2eu7bf2c|jonson_coder|2|0|2|65|
 f3hcjxf2yv40|itsshara_ai|32|0|32|90|
-#C 2026-12-31T14:08:42Z
 f3ir7ysbn11c|notbenavides|7|0|8|85|
 f3j1tsp5ntvk|3bblb|26|0|26|85|
 f3m3vjzfrrpc|krishnasai3647|1|0|1|65|
@@ -7900,13 +7905,20 @@ g4aw189abv29|boom4kce|1|1|3|70|70
 g521sn8qysqo|benjamine_2018|1|0|1|93|
 g5vxdtphkikg|morpakocoin|4|0|14|88|
 g6x22wi3da80|dls_c9|1|1|1|75|75
-#G 2026-12-31T14:08:45Z
+#G 2027-01-01T14:16:43Z
 since b=1xk c=1ye k=1ye
+b|A|g8ag82v71ts0|1z1||
+b|A|a24wd5f6vi82|1z1||
+b|A|7bpb2f|1z1||
+b|A|g8noaf831qm9|1z0||
+b|A|g75cbh5j2lfl|1z0||
 b|A|g5nd4u790rgg|1z0||
 b|A|fpslcer3gf7k|1z0||
 b|A|flqj0ng2aiv4|1z0||
 b|A|fcxint0mm6f4|1z0||
 b|A|epjq661casqp|1z0||
+b|A|cxpfhdn8gb29|1z0||
+b|A|6z8seeu4dd6o|1z0||
 b|A|15drl1h|1z0||
 b|A|mrmewv|1z0||
 b|A|mkascc|1z0||
@@ -8988,34 +9000,3 @@ b|A|9k1wos3k6l1d|1y7||
 b|A|8mcjgt2r14hs|1y7||
 b|A|16nrp5k|1y7||
 b|A|dnp6d|1y7||
-b|A|g59h5a0lk2rk|1y6||
-b|A|g5728bkwz11c|1y6||
-b|A|g3xlxczvwidc|1y6||
-b|A|g0vd04459a0w|1y6||
-b|A|fzo3wnkrbj0g|1y6||
-b|A|fvgi5tf0j2m8|1y6||
-b|A|fsmcfs8m2igw|1y6||
-b|A|fgrvhlgax7uo|1y6||
-b|A|eg44vqpil4hs|1y6||
-b|A|e9649fmvb75s|1y6||
-b|A|e5urfmvrywhv|1y6||
-b|A|dyhaiamy57nn|1y6||
-b|A|dwdocypz63up|1y6||
-b|A|dpth3h1julmo|1y6||
-b|A|djbr2mnc07wg|1y6||
-b|A|cn87ujj0l9mo|1y6||
-b|A|c81g8hzv1s77|1y6||
-b|A|b8jbfuqoyrk5|1y6||
-b|A|b5uax4anft38|1y6||
-b|A|9vh14gbog1kw|1y6||
-b|A|6foalbz6gxkw|1y6||
-b|A|1v58isn|1y6||
-b|A|13fxem7|1y6||
-b|A|p1pwdo|1y6||
-b|A|a41hh4|1y6||
-b|A|5h9tlq|1y6||
-b|A|1bj05w|1y6||
-b|A|wxhnt|1y6||
-b|A|c51at|1y6||
-b|A|6j0dy|1y6||
-b|A|3rbfq|1y6||
