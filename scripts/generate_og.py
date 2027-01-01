@@ -174,6 +174,12 @@ CARDS = [
         "title": "Link Check for Bot Files",
         "sub": "Paste a bot file and review every link",
     },
+    {
+        "file": "ai-task-sorter.png",
+        "kicker": "FREE TOOL",
+        "title": "Which of my daily tasks can AI take",
+        "sub": "Copy a prompt that sorts automate, assist, or keep",
+    },
 ]
 
 

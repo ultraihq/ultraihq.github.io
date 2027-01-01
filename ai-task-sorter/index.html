@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Daily Task Sorter | @UltrAiHQ</title>
+<meta name="description" content="Free daily task sorter from Russell A Kaplan Jr (@UltrAiHQ). List your own tasks and copy a prompt that asks ChatGPT, Claude, Google Gemini, or Grok Bot to sort them into automate, assist, and keep. No sign-in.">
+<link rel="canonical" href="https://ultraihq.github.io/ai-task-sorter/">
+<meta property="og:title" content="Free AI Daily Task Sorter | @UltrAiHQ">
+<meta property="og:description" content="List your daily tasks and copy a prompt that asks any AI to sort them into automate, assist, and keep, with a short reason and a starting point. Free, no sign-in, works on a phone or PC.">
+<meta property="og:url" content="https://ultraihq.github.io/ai-task-sorter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UltrAiHQ Free Tools">
+<meta property="og:image" content="https://ultraihq.github.io/assets/og/ai-task-sorter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI Daily Task Sorter | @UltrAiHQ">
+<meta name="twitter:description" content="List your daily tasks and copy a prompt that asks any AI to sort them into automate, assist, and keep, with a short reason and a starting point. Free, no sign-in, works on a phone or PC.">
+<meta name="twitter:creator" content="@UltrAiHQ">
+<meta name="twitter:image" content="https://ultraihq.github.io/assets/og/ai-task-sorter.png">
+<meta name="theme-color" content="#0B1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Which of my daily tasks can AI take?",
+  "url": "https://ultraihq.github.io/ai-task-sorter/",
+  "description": "Free client-side builder that turns a list of your own daily tasks into a copy-paste prompt. The prompt asks ChatGPT, Claude, Google Gemini, or Grok Bot to sort each task into automate, assist, or keep, with a short reason and a suggested starting point.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Russell A Kaplan Jr",
+    "alternateName": "@UltrAiHQ",
+    "url": "https://x.com/UltrAiHQ"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Crect x='7' y='19' width='5' height='7' fill='%23F7F5F0'/%3E%3Crect x='14' y='13' width='5' height='13' fill='%23F7F5F0'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23D7263D'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F5F0; --paper:#FFFFFF; --navy:#0B1F3A; --navy2:#16345C;
+    --ink:#14213A; --muted:#55617A; --line:#E3DFD6; --red:#C8102E; --red-ink:#A50D26;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  a{color:var(--navy2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--navy);padding:12px 0 0}
+  .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+  header.hero{background:var(--navy);color:#fff;padding:14px 0 32px;border-bottom:4px solid var(--red)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F3B9C2;font-weight:600;margin:0 0 10px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 10px;font-weight:800}
+  .byline{margin:0 0 14px;color:#E4E8EF;font-size:15px}
+  .byline a{color:#fff}
+  .sub{margin:0;font-size:17px;color:#E4E8EF}
+  main{padding:24px 0 40px}
+  h2{font-size:21px;margin:32px 0 10px;color:var(--navy);font-weight:800}
+  h3{font-size:17px;margin:0 0 8px;color:var(--navy);font-weight:800}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .help,.panel,.result,.bundle{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .help{margin:0 0 16px}
+  .help h2,.bundle h2{font-size:18px;margin:0 0 8px}
+  .bundle{margin:0 0 12px;border-left:5px solid var(--red)}
+  .bundle.alt{border-left-color:var(--navy2)}
+  .bundle .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);margin-bottom:6px}
+  .field{margin:0 0 14px}
+  label,.legend{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .hint{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+  textarea,input[type="text"]{width:100%;min-width:0;font-size:16px;line-height:1.5;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid #CFC9BC;border-radius:12px;font-family:inherit}
+  input[type="text"]{min-height:46px}
+  textarea{resize:vertical}
+  textarea:focus,input[type="text"]:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+  textarea.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;font-family:inherit;cursor:pointer;max-width:100%;text-align:center;line-height:1.25}
+  .btn-red{background:var(--red);border-color:var(--red)}
+  .btn-ghost{background:var(--paper);color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #CFC9BC;background:var(--paper);color:var(--navy);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .buckets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 4px}
+  .bucket{background:var(--bg);border-radius:12px;padding:12px}
+  .bucket strong{display:block;color:var(--navy);margin:0 0 4px}
+  .bucket span{display:block;color:var(--muted);font-size:14px}
+  .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+  .stat .n{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .stat .l{display:block;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy);font-weight:600}
+  .weekline{margin:12px 0 0;font-size:14px;line-height:1.45}
+  :focus-visible{outline:3px solid rgba(200,16,46,.45);outline-offset:2px}
+  .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+  [hidden]{display:none!important}
+  @media (min-width:640px){
+    h1{font-size:36px}
+    .buckets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="back" href="../">&larr; All Free Tools</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1>Which of my daily tasks can AI take?</h1>
+    <p class="byline">by <a href="https://x.com/UltrAiHQ" rel="noopener">@UltrAiHQ</a></p>
+    <p class="sub">List the tasks you actually do. Copy a prompt that asks ChatGPT, Claude, Google Gemini, or Grok Bot to sort each one into automate, assist, or keep. Free, no sign-in, and nothing leaves this browser.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="help">
+    <h2>How to use this</h2>
+    <p class="muted">Type one task per line, or load the sample list and edit it. Copy the prompt into the AI you already use. The AI does the sorting. This page only builds the prompt. Nothing here signs in, sends, posts, or spends for you.</p>
+    <noscript><p class="note">This builder needs JavaScript turned on in your browser.</p></noscript>
+  </div>
+
+  <div class="bundle">
+    <p class="tag">Works with</p>
+    <h2>Local-Only AI Paste Scrubber</h2>
+    <p class="muted">If a task line includes a key, email, phone number, or other private detail, scrub the list on this phone first. Then paste the clean text here.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="../paste-scrubber/">Open Paste Scrubber</a>
+    </div>
+  </div>
+
+  <div class="bundle alt">
+    <p class="tag">Works with</p>
+    <h2>Approval-Gate Builder</h2>
+    <p class="muted">If a task lands in automate or assist, set spend caps and hard blocks before you let a bot draft, send, or buy anything.</p>
+    <div class="btns">
+      <a class="btn" href="../approval-gate-builder/">Open Approval-Gate Builder</a>
+    </div>
+  </div>
+
+  <h2>What the three buckets mean</h2>
+  <div class="panel">
+    <div class="buckets">
+      <div class="bucket"><strong>Automate</strong><span>A bot, routine, or template could do most of this after you set it up. You still review the result.</span></div>
+      <div class="bucket"><strong>Assist</strong><span>AI can draft, sort, remind, or outline. You still decide, edit, and finish.</span></div>
+      <div class="bucket"><strong>Keep</strong><span>You should do this yourself. It needs your judgment, presence, a private talk, money, or a post you send.</span></div>
+    </div>
+  </div>
+
+  <h2>Your daily tasks</h2>
+  <div class="panel">
+    <p class="muted">Use your own words. Skip passwords, account numbers, and anything you would not paste into a chat.</p>
+    <div class="field">
+      <span class="legend" id="sampleLabel">Optional sample tasks</span>
+      <span class="hint">Tap a sample to fill the list. You can edit every line after that.</span>
+      <div class="chips" role="group" aria-labelledby="sampleLabel">
+        <button class="chip" type="button" data-sample="work" aria-pressed="false">Workday</button>
+        <button class="chip" type="button" data-sample="home" aria-pressed="false">Home admin</button>
+        <button class="chip" type="button" data-sample="creator" aria-pressed="false">Creator day</button>
+      </div>
+      <p class="note" id="sampleNote" role="status"></p>
+    </div>
+
+    <div class="field">
+      <label for="tasks">Tasks, one per line</label>
+      <span class="hint">Keep each line short. Blank lines are skipped.</span>
+      <textarea id="tasks" rows="10" placeholder="Reply to routine emails&#10;Draft the weekly update&#10;Pay the phone bill&#10;Call my sister"></textarea>
+    </div>
+
+    <div class="field">
+      <span class="legend" id="aiLabel">AI you will paste into</span>
+      <span class="hint">The prompt works in any of these. Pick one if you want the first line to name it.</span>
+      <div class="chips" role="group" aria-labelledby="aiLabel">
+        <button class="chip" type="button" data-ai="any" aria-pressed="true">Any of these</button>
+        <button class="chip" type="button" data-ai="chatgpt" aria-pressed="false">ChatGPT</button>
+        <button class="chip" type="button" data-ai="claude" aria-pressed="false">Claude</button>
+        <button class="chip" type="button" data-ai="gemini" aria-pressed="false">Google Gemini</button>
+        <button class="chip" type="button" data-ai="grokbot" aria-pressed="false">Grok Bot</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="context">Context, optional</label>
+      <span class="hint">Hours, tools you already use, or rules such as never send without my tap.</span>
+      <textarea id="context" rows="3" placeholder="I work from my phone. Do not post, send, buy, or spend for me."></textarea>
+    </div>
+
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" id="resetBtn">Clear list</button>
+    </div>
+    <p class="note" id="saveNote" role="status">Progress saves on this phone.</p>
+    <p class="note" id="formNote" role="status"></p>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><span class="n" id="statTasks">0</span><span class="l">Tasks listed</span></div>
+    <div class="stat"><span class="n" id="statAi">Any</span><span class="l">Paste into</span></div>
+  </div>
+
+  <h2>Copyable sort prompt</h2>
+  <div class="result">
+    <p class="muted" id="emptyOut">Add at least one task to build the prompt.</p>
+    <div id="outWrap" hidden>
+      <p class="muted">Paste this into ChatGPT, Claude, Google Gemini, or Grok Bot. It asks for a short reason and a starting point for every task you listed.</p>
+      <label for="promptOut">Daily task sort prompt</label>
+      <textarea id="promptOut" class="out" rows="18" readonly></textarea>
+      <div class="btns">
+        <button class="btn btn-red" type="button" id="copyPrompt">Copy prompt</button>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>This page stays in your browser. It does not open a chat, ask for a password, store your tasks on a server, or post anything for you. The AI you paste into does the sorting. You decide what to try.</p>
+    <p>Made by Russell A Kaplan Jr. <a href="../">&larr; All Free Tools</a> · <a href="https://x.com/UltrAiHQ" rel="noopener">X @UltrAiHQ</a></p>
+    <p class="weekline">New free tool every week. Follow <a href="https://x.com/UltrAiHQ" rel="noopener">@UltrAiHQ on X</a>. <a href="https://ultraihq.github.io">Back to the hub</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var STORE_KEY = "ultraihq-ai-task-sorter";
+  var AIS = {
+    any: {label:"Any", pasteInto:"Paste this into ChatGPT, Claude, Google Gemini, or Grok Bot."},
+    chatgpt: {label:"ChatGPT", pasteInto:"Paste this into ChatGPT."},
+    claude: {label:"Claude", pasteInto:"Paste this into Claude."},
+    gemini: {label:"Google Gemini", pasteInto:"Paste this into Google Gemini."},
+    grokbot: {label:"Grok Bot", pasteInto:"Paste this into Grok Bot."}
+  };
+  var SAMPLES = {
+    work: {
+      label: "Workday",
+      tasks: [
+        "Sort my inbox and flag what needs a reply today",
+        "Draft a short status update from my notes",
+        "List prep for the three meetings on my calendar",
+        "Pay the office supply invoice",
+        "Decide whether to take a new project",
+        "Call a client about a delayed order"
+      ]
+    },
+    home: {
+      label: "Home admin",
+      tasks: [
+        "Make a grocery list from what is running low",
+        "Remind me which bills are due this week",
+        "Draft a reply to a family group chat",
+        "Book a dentist appointment",
+        "Help with homework after school",
+        "Sort photos from the weekend"
+      ]
+    },
+    creator: {
+      label: "Creator day",
+      tasks: [
+        "Collect three AI news items with official sources",
+        "Draft a short post from those notes",
+        "Reply to comments on yesterday's post",
+        "Plan tomorrow's posting times",
+        "Decide which draft is ready to share",
+        "Press Post on the one I choose"
+      ]
+    }
+  };
+  var currentAi = "any";
+  var currentSample = "";
+
+  function $(id){ return document.getElementById(id); }
+
+  function taskLines(){
+    return $("tasks").value.split(/\r?\n/).map(function(line){
+      return line.replace(/^\s+|\s+$/g, "");
+    }).filter(function(line){ return line.length > 0; });
+  }
+
+  function promptText(){
+    var tasks = taskLines();
+    var ai = AIS[currentAi] || AIS.any;
+    var context = $("context").value.replace(/^\s+|\s+$/g, "");
+    var lines = [
+      ai.pasteInto,
+      "",
+      "Which of my daily tasks can AI take?",
+      "",
+      "Sort every task I listed into exactly one bucket:",
+      "- Automate: a bot, routine, or template could do most of this after I set it up. I still review the result.",
+      "- Assist: you can draft, sort, remind, or outline. I still decide, edit, and finish.",
+      "- Keep: I should do this myself. It needs my judgment, presence, a private conversation, money I move, or a post I send.",
+      "",
+      "For each task, give:",
+      "1. The task, copied from my list",
+      "2. The bucket: Automate, Assist, or Keep",
+      "3. A short reason",
+      "4. A suggested starting point I can try today",
+      "",
+      "Then give a short recap with three headings: Automate, Assist, and Keep.",
+      "",
+      "Rules:",
+      "- Use only the tasks I listed. Do not invent extra tasks.",
+      "- If a task is unclear, put it in Keep and say what you would need to know.",
+      "- Do not send, post, buy, spend, or reply for me.",
+      "- Keep the reply short enough to read on a phone.",
+      "- If a starting point needs a login, payment, or a message, tell me the first tap I should take myself."
+    ];
+    if(context){
+      lines.push("", "Context I want you to use:", context);
+    }
+    lines.push("", "My tasks:");
+    tasks.forEach(function(task, i){
+      lines.push((i + 1) + ". " + task);
+    });
+    return lines.join("\n");
+  }
+
+  function setAiButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ai]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-ai") === currentAi ? "true" : "false");
+    });
+  }
+  function setSampleButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sample]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-sample") === currentSample ? "true" : "false");
+    });
+  }
+
+  function render(){
+    var tasks = taskLines();
+    var ready = tasks.length > 0;
+    $("emptyOut").hidden = ready;
+    $("outWrap").hidden = !ready;
+    $("stats").hidden = !ready;
+    $("statTasks").textContent = String(tasks.length);
+    $("statAi").textContent = (AIS[currentAi] || AIS.any).label;
+    $("promptOut").value = ready ? promptText() : "";
+  }
+
+  function storeOk(){
+    try{
+      var ls = window.localStorage;
+      ls.setItem(STORE_KEY + "-probe", "1");
+      ls.removeItem(STORE_KEY + "-probe");
+      return true;
+    }catch(e){ return false; }
+  }
+  function saveState(){
+    if(!storeOk()){
+      $("saveNote").textContent = "This browser blocked saved progress. The builder still works until you close the page.";
+      return;
+    }
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        tasks: $("tasks").value,
+        context: $("context").value,
+        ai: currentAi,
+        sample: currentSample
+      }));
+      $("saveNote").textContent = "Progress saved on this phone.";
+    }catch(e){
+      $("saveNote").textContent = "Could not save progress in this browser.";
+    }
+  }
+  function loadState(){
+    if(!storeOk()) return false;
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      if(typeof data.tasks === "string") $("tasks").value = data.tasks;
+      if(typeof data.context === "string") $("context").value = data.context;
+      if(AIS[data.ai]) currentAi = data.ai;
+      if(SAMPLES[data.sample]) currentSample = data.sample;
+      return true;
+    }catch(e){ return false; }
+  }
+  function applySample(id){
+    var sample = SAMPLES[id];
+    if(!sample) return;
+    currentSample = id;
+    $("tasks").value = sample.tasks.join("\n");
+    setSampleButtons();
+    $("sampleNote").textContent = sample.label + " sample loaded. Edit any line and the prompt will update.";
+    $("formNote").textContent = "";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+  }
+
+  function copyText(text, note, okMsg){
+    var done = function(ok){ note.textContent = ok ? okMsg : "Copy failed. Press and hold the prompt, then Copy."; };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(x){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  }
+
+  var loaded = loadState();
+  setAiButtons();
+  setSampleButtons();
+  render();
+  if(loaded && taskLines().length) $("saveNote").textContent = "Progress saved on this phone.";
+  else if(!loaded) $("saveNote").textContent = "Progress saves on this phone.";
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sample]"), function(btn){
+    btn.addEventListener("click", function(){
+      applySample(btn.getAttribute("data-sample"));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ai]"), function(btn){
+    btn.addEventListener("click", function(){
+      currentAi = btn.getAttribute("data-ai") || "any";
+      setAiButtons();
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+  ["tasks","context"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if(id === "tasks"){
+        currentSample = "";
+        setSampleButtons();
+        $("sampleNote").textContent = "";
+      }
+      $("formNote").textContent = "";
+      render();
+      saveState();
+    });
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    $("tasks").value = "";
+    $("context").value = "";
+    currentAi = "any";
+    currentSample = "";
+    setAiButtons();
+    setSampleButtons();
+    $("sampleNote").textContent = "";
+    $("formNote").textContent = "List cleared.";
+    $("copyNote").textContent = "";
+    render();
+    saveState();
+    $("tasks").focus();
+  });
+
+  $("copyPrompt").addEventListener("click", function(){
+    if(!taskLines().length){ $("copyNote").textContent = "Add at least one task first."; return; }
+    copyText(promptText(), $("copyNote"), "Prompt copied. Paste it into ChatGPT, Claude, Google Gemini, or Grok Bot.");
+  });
+})();
+</script>
+</body>
+</html>
